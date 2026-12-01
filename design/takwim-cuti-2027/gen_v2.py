@@ -1,7 +1,7 @@
 import calendar, sys
 Y=2027
-H_SM={(1,1):'h',(2,8):'h',(3,9):'t',(3,10):'h',(3,11):'h',(3,12):'h',(5,1):'h',(5,17):'h',(6,7):'h',(8,31):'h',(9,16):'h',(10,28):'h',(12,25):'h'}
-SEN_SM=[(1,"1","Jum","Tahun Baru"),(2,"8","Isn","Tahun Baru Cina"),(3,"9","Sel","Cuti Tambahan Aidilfitri"),(3,"10–11","Rab–Kha","Hari Raya Aidilfitri"),(3,"12","Jum","Hari Raya Aidilfitri"),(5,"1","Sab","Hari Pekerja"),(5,"17","Isn","Hari Raya Aidiladha"),(6,"7","Isn","Keputeraan Agong"),(8,"31","Sel","Hari Kebangsaan"),(9,"16","Kha","Hari Malaysia"),(10,"28","Kha","Deepavali"),(12,"25","Sab","Krismas")]
+H_SM={(1,1):'h',(2,8):'h',(3,9):'t',(3,10):'h',(3,11):'h',(3,12):'h',(5,1):'h',(5,17):'h',(6,7):'h',(8,31):'h',(9,16):'h',(10,28):'h',(12,10):'h',(12,25):'h'}
+SEN_SM=[(1,"1","Jum","Tahun Baru"),(2,"8","Isn","Tahun Baru Cina"),(3,"9","Sel","Cuti Tambahan Aidilfitri"),(3,"10–11","Rab–Kha","Hari Raya Aidilfitri"),(3,"12","Jum","Hari Raya Aidilfitri"),(5,"1","Sab","Hari Pekerja"),(5,"17","Isn","Hari Raya Aidiladha"),(6,"7","Isn","Keputeraan Agong"),(8,"31","Sel","Hari Kebangsaan"),(9,"16","Kha","Hari Malaysia"),(10,"28","Kha","Deepavali"),(12,"10","Jum","Keputeraan Sultan Selangor"),(12,"25","Sab","Krismas")]
 BLN=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"]
 BS=["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogos","Sep","Okt","Nov","Dis"]
 THEMES={"biru":dict(dark="#0F2A5C",acc="#E11D2E",tam="#1E63E9",soft="#EEF3FB",wk="#8A96AD"),
