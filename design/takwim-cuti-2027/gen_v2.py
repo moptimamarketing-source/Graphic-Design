@@ -25,7 +25,7 @@ def build(t,out):
     html=f'''<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>:root{{--dark:{T["dark"]};--acc:{T["acc"]};--tam:{T["tam"]};--soft:{T["soft"]};--wk:{T["wk"]}}}
-*{{box-sizing:border-box;margin:0;padding:0}}html,body{{width:100vw;height:100vh;overflow:hidden;font-family:Poppins,Arial,sans-serif;color:#1b2333;background:#fff}}
+@page{{size:297mm 210mm;margin:0}}*{{box-sizing:border-box;margin:0;padding:0}}html,body{{width:297mm;height:210mm;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:Poppins,Arial,sans-serif;color:#1b2333;background:#fff}}
 body{{padding:22px 26px;display:flex;flex-direction:column}}
 header{{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:3px solid var(--dark);margin-bottom:14px}}
 .tt small{{display:block;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--acc)}}
