@@ -4,12 +4,12 @@ Y=2027
 # u=cuti umum, g=cuti ganti, t=cuti tambahan, k=cuti umum jatuh hari rehat (Jumaat)
 H={(1,1):'xk',(1,30):'xg',(1,31):'xg',(2,6):'xu',(2,7):'xu',(3,9):'xt',(3,10):'xu',(3,11):'xu',(3,13):'xt',(3,14):'xt',
    (5,1):'xu',(5,15):'xt',(5,16):'xt',(5,17):'xu',(5,30):'xg',(6,7):'xu',(8,31):'xu',(9,16):'xu',(10,28):'xu',
-   (12,10):'xk',(12,25):'xu',(12,29):'xg',(12,30):'xg'}
+   (12,10):'xk',(12,29):'xg',(12,30):'xg'}
 SEN=[(1,"1","Jum","Tahun Baru","xk"),(1,"30–31","Sab–Ahd","Cuti Ganti Tahun Baru","xg"),(2,"6–7","Sab–Ahd","Tahun Baru Cina","xu"),
  (3,"9","Sel","Cuti Tambahan Aidilfitri","xt"),(3,"10–11","Rab–Kha","Hari Raya Aidilfitri","xu"),(3,"13–14","Sab–Ahd","Cuti Tambahan Aidilfitri","xt"),
  (5,"1","Sab","Hari Pekerja","xu"),(5,"15–16","Sab–Ahd","Cuti Tambahan Raya Haji","xt"),(5,"17","Isn","Hari Raya Aidiladha","xu"),(5,"30","Ahd","Cuti Ganti Hari Pekerja","xg"),
  (6,"7","Isn","Keputeraan Agong","xu"),(8,"31","Sel","Hari Kebangsaan","xu"),(9,"16","Kha","Hari Malaysia","xu"),(10,"28","Kha","Deepavali","xu"),
- (12,"10","Jum","Keputeraan Sultan Selangor","xk"),(12,"25","Sab","Krismas","xu"),(12,"29","Rab","Cuti Ganti Keputeraan Selangor","xg"),(12,"30","Kha","Cuti Ganti Krismas","xg")]
+ (12,"10","Jum","Keputeraan Sultan Selangor","xk"),(12,"29","Rab","Cuti Ganti Keputeraan Selangor","xg"),(12,"30","Kha","Cuti Ganti Krismas","xg")]
 BLN=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"]
 BS=["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogos","Sep","Okt","Nov","Dis"]
 def W(k,v):  # nilai hari cuti: Sab/Ahd separuh hari kerja -> 1/2; cuti pada Jumaat (k) -> 0
