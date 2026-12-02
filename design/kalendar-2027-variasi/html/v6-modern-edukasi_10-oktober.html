@@ -1,0 +1,93 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><title>OKTOBER 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Fredoka:wght@600;700&display=swap">
+<style>@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:794px;height:1122px;overflow:hidden}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:794px;height:1122px;overflow:hidden;display:flex;flex-direction:column}
+
+:root{--navy:#13285C;--ink:#1C2333;--mute:#6B7487;--hair:#E4E7EE;--yel:#F2B630;--yel-s:#FFF6DD;--red:#D63F3A;--red-s:#FDECEA;--acc:#C0602E}
+body{font-family:'Manrope',sans-serif;color:var(--ink);background:#fff}
+.page{padding:58px 60px 40px}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:3.2px;color:var(--navy);display:flex;align-items:center;gap:12px}
+.eyebrow:after{content:'';width:46px;height:2px;background:var(--yel)}
+.logo{width:132px;height:auto;display:block;margin-top:-10px}
+h1{margin-top:22px;font-weight:800;font-size:68px;letter-spacing:-1.5px;line-height:.92;color:var(--navy)}
+h1 span{font-weight:300;color:var(--acc);letter-spacing:-1px;margin-left:12px}
+.tag{margin-top:16px;font-size:16px;font-weight:500;color:var(--mute)}
+.cal{flex:1;margin-top:34px;display:flex;flex-direction:column}
+.wd,.row{display:grid;grid-template-columns:repeat(7,1fr)}
+.wd div{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--mute);padding:0 0 10px 12px}
+.wd div.we{color:var(--acc)}
+.grid{flex:1;display:grid;grid-template-columns:repeat(7,1fr);border-top:2px solid var(--navy)}
+.c{position:relative;border-bottom:1px solid var(--hair);border-left:1px solid var(--hair);padding:10px 12px}
+.c:nth-child(7n+1){border-left:none}
+.c.we{background:#F7F8FB}
+.c .n{font-size:21px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;min-width:0}
+.c.we .n{color:var(--acc)}
+.c.cuti{background:var(--yel-s)}
+.c.cuti .n,.c.m5 .n{width:34px;height:34px;border-radius:50%;margin:-5px 0 0 -6px}
+.c.cuti .n{background:var(--yel);color:var(--navy)}
+.c.m5{background:var(--red-s)}
+.c.m5 .n{background:var(--red);color:#fff}
+.c .lab{position:absolute;left:12px;bottom:8px;font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.c.cuti .lab{color:#9A6B00}.c.m5 .lab{color:var(--red)}
+.sec{margin-top:26px;font-size:11px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase;color:var(--navy)}
+.weeks{margin-top:12px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.wk{position:relative;padding:14px 14px 14px;border-left:1px solid var(--hair);min-height:96px}
+.wk:first-child{border-left:none;padding-left:0}
+.wk .big{font-size:26px;font-weight:300;color:var(--acc);line-height:1}
+.wk b{display:block;margin-top:6px;font-size:13px;font-weight:800;color:var(--navy)}
+.wk small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--mute)}
+.wk .badge{display:inline-block;margin-top:7px;font-size:10px;font-weight:700;color:#8A5E00;background:var(--yel-s);border-radius:99px;padding:2px 9px}
+.wk.w5:before{content:'';position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--red)}
+.wk.w5 .big,.wk.w5 b{color:var(--red)}
+.wk.w5 .badge{background:var(--red);color:#fff}
+.wk.none{display:flex;align-items:center;font-size:12px;font-weight:600;color:var(--mute);font-style:italic}
+.notes{margin-top:18px;display:grid;grid-template-columns:160px 1fr 1fr;gap:16px;padding-left:16px;border-left:3px solid var(--yel)}
+.notes .t{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--navy)}
+.notes .t span{display:block;font-weight:500;letter-spacing:0;color:var(--mute);font-size:11.5px;margin-top:3px}
+.notes b{display:block;font-size:13px;font-weight:800}.notes .it span{font-size:12.5px;color:var(--mute)}
+.foot{margin-top:18px;display:flex;gap:24px;font-size:11px;font-weight:600;color:var(--mute)}
+.foot i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+
+.page{padding:56px 60px 38px}
+.deco{position:absolute;pointer-events:none}
+.page>*:not(.deco){position:relative;z-index:1}
+.eyebrow{position:relative}
+.tag:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--yel);margin-right:10px;vertical-align:1px}
+.c .n{font-feature-settings:'tnum'}
+.weeks{border-top:none;position:relative;padding-top:6px}
+.weeks:before{content:'';position:absolute;left:0;right:0;top:0;height:9px;
+  background:linear-gradient(var(--hair),var(--hair)) 0 0/100% 1px no-repeat,
+  repeating-linear-gradient(90deg,#C6CCD8 0 1px,transparent 1px 10px) 0 0/100% 5px no-repeat,
+  repeating-linear-gradient(90deg,#9AA3B5 0 1.4px,transparent 1.4px 50px) 0 0/100% 9px no-repeat}
+.wk{padding-top:16px}
+.wk .big{font-family:'Fredoka';font-weight:600;font-size:15px;color:#fff;width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)}
+.wk.w5 .big{background:var(--red)!important;color:#fff}
+.wk .ico{position:absolute;right:12px;top:16px;width:30px;height:30px;opacity:.9}
+.sec{display:flex;align-items:center;gap:10px}
+.sec svg{width:22px;height:22px}
+.foot{align-items:center}
+h1{width:max-content}
+.foot .crayons{margin-left:auto;width:150px;height:47px;margin-top:-20px}
+</style></head><body><div class="page" data-month="10"><svg class="deco" style="left:330px;top:44px" width="190" height="44" viewBox="0 0 190 44">
+<path d="M4 34 C 40 40 70 10 110 22 S 150 30 158 20" fill="none" stroke="#9AA3B5" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round"/>
+<g transform="translate(160 6) rotate(-8)"><path d="M0 14 L28 0 L18 26 L13 17Z" fill="#2F6BD8"/><path d="M0 14 L13 17 L28 0Z" fill="#7FA6EE"/><path d="M13 17 L18 26 L16 16Z" fill="#1F4DAA"/></g></svg><svg class="deco" style="left:538px;top:140px" width="206" height="136" viewBox="0 0 206 136">
+<g fill="none" stroke-linecap="round" stroke-width="7" opacity=".9">
+ <path d="M28 120 A62 62 0 0 1 152 120" stroke="#E2554B"/><path d="M38 120 A52 52 0 0 1 142 120" stroke="#F2B630"/>
+ <path d="M48 120 A42 42 0 0 1 132 120" stroke="#22A37A"/><path d="M58 120 A32 32 0 0 1 122 120" stroke="#2F6BD8"/></g>
+<ellipse cx="22" cy="118" rx="16" ry="9" fill="#fff"/><ellipse cx="34" cy="114" rx="11" ry="9" fill="#fff"/><ellipse cx="14" cy="114" rx="9" ry="7" fill="#fff"/>
+<g opacity=".95"><polygon points="92,88 126,88 135.52,78.48 101.52,78.48" fill="#7FA6EE"/><polygon points="126,88 135.52,78.48 135.52,112.48 126,122" fill="#1F4DAA"/><rect x="92" y="88" width="34" height="34" rx="4" fill="#2F6BD8"/><rect x="96" y="92" width="26" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><text x="109.0" y="112.82" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="21" fill="#fff">A</text><polygon points="130,88 164,88 173.52,78.48 139.52,78.48" fill="#F09A93"/><polygon points="164,88 173.52,78.48 173.52,112.48 164,122" fill="#B73A31"/><rect x="130" y="88" width="34" height="34" rx="4" fill="#E2554B"/><rect x="134" y="92" width="26" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><text x="147.0" y="112.82" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="21" fill="#fff">B</text><polygon points="110,50 144,50 153.52,40.48 119.52,40.48" fill="#F8D47A"/><polygon points="144,50 153.52,40.48 153.52,74.48 144,84" fill="#C98F12"/><rect x="110" y="50" width="34" height="34" rx="4" fill="#F2B630"/><rect x="114" y="54" width="26" height="26" rx="3" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><text x="127.0" y="74.82" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="21" fill="#fff">C</text></g>
+<g transform="translate(176 40) rotate(70)"><rect x="0" y="-5.5" width="40" height="11" rx="2.5" fill="#22A37A"/><rect x="7" y="-5.5" width="20" height="11" fill="#fff" opacity=".28"/><rect x="9" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><rect x="26" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><path d="M40 -5.5 L53 -1.5 L53 1.5 L40 5.5Z" fill="#22A37A"/><path d="M40 -5.5 L53 -1.5 L53 1.5 L40 5.5Z" fill="#000" opacity=".12"/></g><g transform="translate(190 46) rotate(82)"><rect x="0" y="-5.5" width="36" height="11" rx="2.5" fill="#8A5CD0"/><rect x="6" y="-5.5" width="18" height="11" fill="#fff" opacity=".28"/><rect x="8" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><rect x="23" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><path d="M36 -5.5 L49 -1.5 L49 1.5 L36 5.5Z" fill="#8A5CD0"/><path d="M36 -5.5 L49 -1.5 L49 1.5 L36 5.5Z" fill="#000" opacity=".12"/></g>
+<g fill="#F2B630"><path d="M62 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g><path d="M186 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#2F6BD8"/>
+<circle cx="88" cy="36" r="3.5" fill="#E2554B"/><circle cx="196" cy="92" r="3" fill="#22A37A"/>
+</svg>
+<div class="top"><div class="eyebrow">TAKWIM KELAS 2027</div><img class="logo" src="../assets/logo.png" alt="Minda Optima"></div>
+<h1>OKTOBER<span>2027</span></h1><div class="tag">Yakin membaca, berani bercerita!</div>
+<div class="cal"><div class="wd"><div class="">I</div><div class="">S</div><div class="">R</div><div class="">K</div><div class="">J</div><div class="we">S</div><div class="we">A</div></div><div class="grid" style="grid-template-rows:repeat(5,1fr)"><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c" data-day="1" data-wd="4" data-kind=""><span class="n">1</span></div><div class="c we" data-day="2" data-wd="5" data-kind=""><span class="n">2</span></div><div class="c we" data-day="3" data-wd="6" data-kind=""><span class="n">3</span></div><div class="c" data-day="4" data-wd="0" data-kind=""><span class="n">4</span></div><div class="c" data-day="5" data-wd="1" data-kind=""><span class="n">5</span></div><div class="c" data-day="6" data-wd="2" data-kind=""><span class="n">6</span></div><div class="c" data-day="7" data-wd="3" data-kind=""><span class="n">7</span></div><div class="c" data-day="8" data-wd="4" data-kind=""><span class="n">8</span></div><div class="c we" data-day="9" data-wd="5" data-kind=""><span class="n">9</span></div><div class="c we" data-day="10" data-wd="6" data-kind=""><span class="n">10</span></div><div class="c" data-day="11" data-wd="0" data-kind=""><span class="n">11</span></div><div class="c" data-day="12" data-wd="1" data-kind=""><span class="n">12</span></div><div class="c" data-day="13" data-wd="2" data-kind=""><span class="n">13</span></div><div class="c" data-day="14" data-wd="3" data-kind=""><span class="n">14</span></div><div class="c" data-day="15" data-wd="4" data-kind=""><span class="n">15</span></div><div class="c we" data-day="16" data-wd="5" data-kind=""><span class="n">16</span></div><div class="c we" data-day="17" data-wd="6" data-kind=""><span class="n">17</span></div><div class="c" data-day="18" data-wd="0" data-kind=""><span class="n">18</span></div><div class="c" data-day="19" data-wd="1" data-kind=""><span class="n">19</span></div><div class="c" data-day="20" data-wd="2" data-kind=""><span class="n">20</span></div><div class="c" data-day="21" data-wd="3" data-kind=""><span class="n">21</span></div><div class="c" data-day="22" data-wd="4" data-kind=""><span class="n">22</span></div><div class="c we" data-day="23" data-wd="5" data-kind=""><span class="n">23</span></div><div class="c we" data-day="24" data-wd="6" data-kind=""><span class="n">24</span></div><div class="c" data-day="25" data-wd="0" data-kind=""><span class="n">25</span></div><div class="c" data-day="26" data-wd="1" data-kind=""><span class="n">26</span></div><div class="c" data-day="27" data-wd="2" data-kind=""><span class="n">27</span></div><div class="c cuti" data-day="28" data-wd="3" data-kind="cuti"><span class="n">28</span><span class="lab">Cuti umum</span></div><div class="c m5" data-day="29" data-wd="4" data-kind="m5"><span class="n">29</span><span class="lab">Tiada kelas</span></div><div class="c we m5" data-day="30" data-wd="5" data-kind="m5"><span class="n">30</span><span class="lab">Tiada kelas</span></div><div class="c we m5" data-day="31" data-wd="6" data-kind="m5"><span class="n">31</span><span class="lab">Tiada kelas</span></div></div></div>
+<div class="sec"><svg viewBox="0 0 30 30"><path d="M15 6C11 3 5 3 2 4v18c3-1 9-1 13 2 4-3 10-3 13-2V4c-3-1-9-1-13 2z" fill="#E8EEFB" stroke="#2F6BD8" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 6v18" stroke="#2F6BD8" stroke-width="1.8"/></svg>Perjalanan bulan ini</div><div class="weeks"><div class="wk" data-week="1"><div class="big" style="background:#2F6BD8">1</div><svg class="ico" viewBox="0 0 30 30"><path d="M15 6C11 3 5 3 2 4v18c3-1 9-1 13 2 4-3 10-3 13-2V4c-3-1-9-1-13 2z" fill="#E8EEFB" stroke="#2F6BD8" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 6v18" stroke="#2F6BD8" stroke-width="1.8"/></svg><b>Minggu 1</b><small>1 – 7 Okt</small></div><div class="wk" data-week="2"><div class="big" style="background:#F2B630">2</div><svg class="ico" viewBox="0 0 30 30"><g transform="rotate(-40 15 15)"><rect x="3" y="11" width="20" height="8" rx="1.5" fill="#F2B630"/><path d="M23 11 L29 15 L23 19Z" fill="#F6D7AE"/><path d="M27 13.7 L29 15 L27 16.3Z" fill="#1C2333"/><rect x="0" y="11" width="4" height="8" rx="1.5" fill="#E2554B"/></g></svg><b>Minggu 2</b><small>8 – 14 Okt</small></div><div class="wk" data-week="3"><div class="big" style="background:#E2554B">3</div><svg class="ico" viewBox="0 0 30 30"><rect x="4" y="9" width="22" height="13" rx="2" fill="#FCE7E5" stroke="#E2554B" stroke-width="1.8"/><path d="M8 9v5M12 9v3M16 9v5M20 9v3M24 9v5" stroke="#E2554B" stroke-width="1.5"/></svg><b>Minggu 3</b><small>15 – 21 Okt</small></div><div class="wk" data-week="4"><div class="big" style="background:#22A37A">4</div><svg class="ico" viewBox="0 0 30 30"><path d="M15 3l3.6 7.6 8.2 1-6 5.7 1.6 8.2L15 21.6 7.6 25.5l1.6-8.2-6-5.7 8.2-1z" fill="#DFF3EC" stroke="#22A37A" stroke-width="1.8" stroke-linejoin="round"/></svg><b>Minggu 4</b><small>22 – 28 Okt</small><span class="badge">1 hari cuti</span></div><div class="wk w5" data-week="5"><div class="big" style="background:#8A5CD0">5</div><svg class="ico" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11.5" fill="#FDECEA" stroke="#D63F3A" stroke-width="1.8"/><path d="M10.5 12.5h.1M19.5 12.5h.1" stroke="#D63F3A" stroke-width="3" stroke-linecap="round"/><path d="M10 17.5c2.8 3.2 7.2 3.2 10 0" stroke="#D63F3A" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg><b>Minggu 5</b><small>29 – 31 Okt</small><span class="badge">Rehat · tiada kelas</span></div></div><div class="notes"><div class="t">CUTI UMUM<span>(cuti berganti)</span></div><div class="it" data-note="28 Okt (Kha)|Hari Deepavali"><b>28 Okt (Kha)</b><span>Hari Deepavali</span></div></div>
+<div class="foot"><span><i style="background:var(--yel)"></i>Cuti umum (cuti berganti)</span><span><i style="background:var(--red)"></i>Minggu ke-5: tiada kelas</span><svg class="crayons" viewBox="0 0 190 60"><g transform="translate(14 58) rotate(-100.0)"><rect x="0" y="-5.5" width="28" height="11" rx="2.5" fill="#2F6BD8"/><rect x="5" y="-5.5" width="14" height="11" fill="#fff" opacity=".28"/><rect x="6" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><rect x="18" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><path d="M28 -5.5 L41 -1.5 L41 1.5 L28 5.5Z" fill="#2F6BD8"/><path d="M28 -5.5 L41 -1.5 L41 1.5 L28 5.5Z" fill="#000" opacity=".12"/></g><g transform="translate(44 58) rotate(-96.0)"><rect x="0" y="-5.5" width="34" height="11" rx="2.5" fill="#F2B630"/><rect x="6" y="-5.5" width="17" height="11" fill="#fff" opacity=".28"/><rect x="7" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><rect x="22" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><path d="M34 -5.5 L47 -1.5 L47 1.5 L34 5.5Z" fill="#F2B630"/><path d="M34 -5.5 L47 -1.5 L47 1.5 L34 5.5Z" fill="#000" opacity=".12"/></g><g transform="translate(74 58) rotate(-92.0)"><rect x="0" y="-5.5" width="40" height="11" rx="2.5" fill="#E2554B"/><rect x="7" y="-5.5" width="20" height="11" fill="#fff" opacity=".28"/><rect x="9" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><rect x="26" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><path d="M40 -5.5 L53 -1.5 L53 1.5 L40 5.5Z" fill="#E2554B"/><path d="M40 -5.5 L53 -1.5 L53 1.5 L40 5.5Z" fill="#000" opacity=".12"/></g><g transform="translate(104 58) rotate(-88.0)"><rect x="0" y="-5.5" width="28" height="11" rx="2.5" fill="#22A37A"/><rect x="5" y="-5.5" width="14" height="11" fill="#fff" opacity=".28"/><rect x="6" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><rect x="18" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><path d="M28 -5.5 L41 -1.5 L41 1.5 L28 5.5Z" fill="#22A37A"/><path d="M28 -5.5 L41 -1.5 L41 1.5 L28 5.5Z" fill="#000" opacity=".12"/></g><g transform="translate(134 58) rotate(-84.0)"><rect x="0" y="-5.5" width="34" height="11" rx="2.5" fill="#8A5CD0"/><rect x="6" y="-5.5" width="17" height="11" fill="#fff" opacity=".28"/><rect x="7" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><rect x="22" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><path d="M34 -5.5 L47 -1.5 L47 1.5 L34 5.5Z" fill="#8A5CD0"/><path d="M34 -5.5 L47 -1.5 L47 1.5 L34 5.5Z" fill="#000" opacity=".12"/></g><g transform="translate(164 58) rotate(-80.0)"><rect x="0" y="-5.5" width="40" height="11" rx="2.5" fill="#F28C38"/><rect x="7" y="-5.5" width="20" height="11" fill="#fff" opacity=".28"/><rect x="9" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><rect x="26" y="-5.5" width="2" height="11" fill="#fff" opacity=".6"/><path d="M40 -5.5 L53 -1.5 L53 1.5 L40 5.5Z" fill="#F28C38"/><path d="M40 -5.5 L53 -1.5 L53 1.5 L40 5.5Z" fill="#000" opacity=".12"/></g></svg></div>
+</div>
+<script>/* shrink the month title so it never reaches the illustration (max 470px wide) */
+document.fonts.ready.then(()=>{const h=document.querySelector('h1');let s=parseFloat(getComputedStyle(h).fontSize);
+while(h.getBoundingClientRect().width>470&&s>40){s-=1;h.style.fontSize=s+'px'}document.body.dataset.fit=s});</script></body></html>
