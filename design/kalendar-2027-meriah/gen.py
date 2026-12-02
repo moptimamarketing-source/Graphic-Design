@@ -20,7 +20,7 @@ BULAN = [
     ("JUN", "Jun", "Separuh perjalanan, semangat terus membara!", ("#0F766E", "#2DD4BF", "#CCFBF1"), ["👑", "🔥", "⭐"]),
     ("JULAI", "Jul", "Makin lancar, makin seronok membaca!", ("#BE185D", "#F472B6", "#FCE7F3"), ["🌈", "🦋", "📚"]),
     ("OGOS", "Ogos", "Membaca dengan bangga, merdekakan minda!", ("#1E3A8A", "#3B82F6", "#DBEAFE"), ["🇲🇾", "🎆", "⭐"]),
-    ("SEPTEMBER", "Sep", "Setiap halaman, satu penemuan baharu.", ("#0369A1", "#38BDF8", "#E0F2FE"), ["🇲🇾", "🔍", "🌏"]),
+    ("SEPTEMBER", "Sep", "Setiap halaman, satu penemuan baharu.", ("#0369A1", "#38BDF8", "#E0F2FE"), ["📖", "🔍", "🌏"]),
     ("OKTOBER", "Okt", "Yakin membaca, berani bercerita!", ("#A21CAF", "#F59E0B", "#FAE8FF"), ["🪔", "🌺", "✨"]),
     ("NOVEMBER", "Nov", "Sikit lagi, destinasi makin dekat!", ("#4338CA", "#818CF8", "#E0E7FF"), ["🎯", "🏁", "💪"]),
     ("DISEMBER", "Dis", "Tahniah, pengembara cilik! Jom raikan!", ("#15803D", "#FACC15", "#DCFCE7"), ["🎉", "🏆", "🎊"]),
