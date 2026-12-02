@@ -73,4 +73,4 @@ li.xg .dt strong{{color:var(--cg)}}li.xt .dt strong{{color:var(--ct)}}li.xk .dt 
 <aside><h2>Senarai Cuti {Y}</h2><div class="tot"><b>{fmt(tot)}</b> hari cuti setahun</div><ul>{rows}</ul>
 <div class="note">Cuti pada Sabtu/Ahad dikira ½ hari (Sab + Ahd = 1 hari). Cuti umum yang jatuh hari Jumaat tidak dikira kerana diganti.</div></aside></main>
 </body></html>'''
-open("admin-ops-2027.html","w").write(html)
+open("admin-operation-2027.html","w").write(html)
