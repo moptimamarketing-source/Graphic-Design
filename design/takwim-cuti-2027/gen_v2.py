@@ -66,4 +66,4 @@ footer{{font-size:9.5px;color:#8590a6;margin-top:8px;display:flex;justify-conten
 H_AO={(1,30):'h',(1,31):'h',(2,6):'h',(2,7):'h',(3,9):'t',(3,10):'h',(3,11):'h',(3,13):'t',(3,14):'t',(5,1):'h',(5,30):'h',(5,17):'h',(6,7):'h',(8,31):'h',(9,16):'h',(10,28):'h',(12,30):'h',(12,31):'h'}
 SEN_AO=[(1,"30–31","Sab–Ahd · 1 hari","Cuti Ganti Tahun Baru"),(2,"6–7","Sab–Ahd · 1 hari","Tahun Baru Cina"),(3,"9","Sel","Cuti Tambahan Aidilfitri"),(3,"10–11","Rab–Kha","Hari Raya Aidilfitri"),(3,"13–14","Sab–Ahd · 1 hari","Cuti Tambahan Aidilfitri"),(5,"1","Sab · ½ hari","Hari Pekerja"),(5,"17","Isn","Hari Raya Aidiladha"),(5,"30","Ahd · ½ hari","Hari Pekerja"),(6,"7","Isn","Keputeraan Agong"),(8,"31","Sel","Hari Kebangsaan"),(9,"16","Kha","Hari Malaysia"),(10,"28","Kha","Deepavali"),(12,"30–31","Kha–Jum","Krismas")]
 build("biru","v2-biru.html",H_SM,SEN_SM,"Sales &amp; Marketing");build("hijau","v2-hijau.html",H_SM,SEN_SM,"Sales &amp; Marketing")
-build("ungu","admin-ops-2027.html",H_AO,SEN_AO,"Admin Operation",True,"<i>Sabtu &amp; Ahad kerja separuh hari — cuti pada Sab/Ahd dikira ½ hari.</i>")
+# Admin Operation kini dijana oleh gen_admin.py
