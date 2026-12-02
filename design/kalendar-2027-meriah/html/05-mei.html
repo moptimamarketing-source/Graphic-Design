@@ -1,0 +1,156 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--dk:#6D28D9;--br:#C084FC;--lt:#EDE9FE;--ink:#1F2350;--u:calc(100vw/794)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100vw;height:100vh;overflow:hidden}
+body{font-family:'Nunito',sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 15%,var(--br) 0,transparent 55%),radial-gradient(circle at 90% 95%,var(--br) 0,transparent 50%),linear-gradient(160deg,var(--dk),var(--br));position:relative}
+.page{position:absolute;inset:0;width:794px;height:1123px}
+svg.bg{position:absolute;inset:0}
+.rays{position:absolute;left:-200px;top:-260px;width:900px;height:900px;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.09) 0 8deg,transparent 8deg 16deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.head{position:absolute;left:44px;top:92px;right:44px}
+.pill{display:inline-block;background:#FFD23F;color:var(--ink);font:800 13px 'Nunito';letter-spacing:2px;padding:6px 14px;border-radius:30px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
+h1{font-family:'Fredoka';font-weight:700;font-size:82px;line-height:1;color:#fff;margin-top:12px;letter-spacing:1px;text-shadow:4px 4px 0 var(--ink),-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),6px 7px 0 rgba(0,0,0,.18)}
+h1 .yr{display:inline-block;background:#FFD23F;color:var(--ink);text-shadow:none;font-size:.55em;padding:4px 16px 2px;border-radius:18px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);vertical-align:middle;transform:rotate(4deg);margin-left:6px}
+.tag{display:inline-block;margin-top:16px;background:#fff;color:var(--dk);font:900 17px 'Nunito';padding:8px 20px;border-radius:12px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.logo{position:absolute;right:30px;top:78px;width:170px;height:170px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-shadow:5px 6px 0 var(--ink);display:flex;align-items:center;justify-content:center}
+.logo img{width:138px}
+.logo:before{content:'';position:absolute;inset:-14px;border-radius:50%;border:3px dashed rgba(255,255,255,.8)}
+.st{position:absolute;font-size:44px;filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 3px 0 rgba(0,0,0,.25))}
+.st0{right:200px;top:110px;transform:rotate(-12deg)}
+.st1{right:16px;top:240px;transform:rotate(14deg);font-size:40px}
+.st2{right:205px;top:205px;font-size:30px;transform:rotate(10deg)}
+.cal{position:absolute;left:36px;right:36px;top:320px;background:#fff;border:4px solid var(--ink);border-radius:30px;box-shadow:8px 9px 0 var(--ink);padding:18px 20px 16px}
+.rings{position:absolute;top:-22px;left:0;right:0;display:flex;justify-content:space-around;padding:0 70px}
+.rings i{width:20px;height:40px;border-radius:12px;background:linear-gradient(#fff,#ddd);border:3.5px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.hd{text-align:center;font:700 20px 'Fredoka';color:#fff;padding:5px 0;border-radius:12px;border:2.5px solid var(--ink)}
+.hd0{background:#FF5D8F}.hd1{background:#FF8C42}.hd2{background:#FFC53D;color:var(--ink)}.hd3{background:#3BCEAC}.hd4{background:#4D96FF}.hd5{background:#B983FF}.hd6{background:#F15BB5}
+.cell{height:46px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--lt)}
+.cell:empty{background:transparent;border:2px dashed #E5E7EB}
+.cell span{font:600 27px 'Fredoka';color:var(--ink)}
+.cell.we span{color:var(--dk)}
+.cell.cuti{background:#FFD23F;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);position:relative}
+.cell.cuti:after{content:'★';position:absolute;top:1px;right:6px;font-size:14px;color:#E11D48}
+.cell.m5{background:#FF4D3D;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);position:relative;background-image:radial-gradient(circle at 20% 25%,#FFD23F 0 3px,transparent 3.5px),radial-gradient(circle at 80% 75%,#fff 0 2.5px,transparent 3px),radial-gradient(circle at 78% 20%,#7CF5D5 0 2.5px,transparent 3px)}
+.cell.m5 span{color:#fff;font-weight:700}
+.lower{position:absolute;left:36px;right:36px;top:748px}
+.lt{font:700 21px 'Fredoka';color:#fff;text-shadow:2px 2px 0 var(--ink);margin-bottom:26px}
+.weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
+.weeks:before{content:'';position:absolute;left:30px;right:30px;top:50%;border-top:4px dashed rgba(255,255,255,.7)}
+.wk{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);text-align:center;padding:24px 4px 10px;min-height:98px}
+.wk .num{position:absolute;top:-17px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);font:700 18px/28px 'Fredoka';color:#fff}
+.wk1 .num{background:#FF5D8F}.wk2 .num{background:#FF8C42}.wk3 .num{background:#3BCEAC}.wk4 .num{background:#4D96FF}
+.wk b{display:block;font:700 17px 'Fredoka'}
+.wk small{display:block;font:800 12px 'Nunito';color:#555;margin-top:2px}
+.badge{display:inline-block;margin-top:6px;background:#FFD23F;border:2px solid var(--ink);border-radius:10px;font:900 10.5px 'Nunito';padding:2px 8px}
+.wk5{background:#FF4D3D;color:#fff;transform:rotate(2deg)}
+.wk5 .num{background:#FFD23F;color:var(--ink)}
+.wk5 small{color:#fff}
+.wk5 em{display:block;font:900 11px 'Nunito';font-style:normal;margin-top:4px;background:rgba(0,0,0,.18);border-radius:8px;padding:2px 4px}
+.wk.none{background:var(--dk);border:3px dashed #fff;box-shadow:none;display:flex;align-items:center;justify-content:center;padding:8px;color:#fff;font:900 12px 'Nunito'}
+.cutibox{margin-top:16px;background:#FFD23F;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:10px 18px;position:relative}
+.ct{font:700 16px 'Fredoka';letter-spacing:.5px}
+.ct small{font:800 12px 'Nunito'}
+.cis{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;margin-top:4px}
+.ci b{display:block;font:900 14px 'Nunito'}
+.ci span{font:700 13px 'Nunito'}
+.legend{position:absolute;left:36px;right:36px;bottom:26px;display:flex;justify-content:center;gap:16px}
+.legend div{background:#fff;border:2.5px solid var(--ink);border-radius:30px;padding:5px 14px 5px 8px;font:800 13px 'Nunito';display:flex;align-items:center;gap:8px;box-shadow:3px 3px 0 var(--ink)}
+.legend i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+</style></head><body><div class="page">
+<div class="rays"></div>
+<svg class="bg" viewBox="0 0 794 1123" width="794" height="1123"><rect x="111" y="854" width="7" height="14" rx="2" fill="#4D96FF" opacity="0.69" transform="rotate(311 111 854)"/>
+<circle cx="395" cy="107" r="3.5" fill="#4D96FF" opacity="0.88"/>
+<rect x="183" y="286" width="5" height="15" rx="2" fill="#FFD23F" opacity="0.84" transform="rotate(295 183 286)"/>
+<polygon points="66.1,1095.7 67.7,1100.0 72.3,1100.2 68.7,1103.0 70.0,1107.4 66.1,1104.9 62.3,1107.4 63.6,1103.0 60.0,1100.2 64.5,1100.0" fill="#4D96FF" opacity="0.79"/>
+<polygon points="34.9,345.1 36.4,349.2 40.9,349.4 37.4,352.2 38.6,356.5 34.9,354.0 31.2,356.5 32.4,352.2 28.9,349.4 33.3,349.2" fill="#FFFFFF" opacity="0.88"/>
+<circle cx="88" cy="1051" r="4.1" fill="#FFFFFF" opacity="0.60"/>
+<path d="M70 642 q5 -8 10 0 t10 0 t10 0" stroke="#FF8C42" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.57" transform="rotate(200 70 642)"/>
+<circle cx="789" cy="349" r="3.2" fill="#FF8C42" opacity="0.90"/>
+<path d="M773 218 q5 -8 10 0 t10 0 t10 0" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.67" transform="rotate(242 773 218)"/>
+<circle cx="6" cy="228" r="3.0" fill="#3BCEAC" opacity="0.80"/>
+<path d="M544 930 q5 -8 10 0 t10 0 t10 0" stroke="#3BCEAC" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.61" transform="rotate(274 544 930)"/>
+<polygon points="600.9,198.2 602.9,203.5 608.5,203.8 604.1,207.3 605.6,212.8 600.9,209.6 596.2,212.8 597.7,207.3 593.2,203.8 598.9,203.5" fill="#FF5D8F" opacity="0.75"/>
+<rect x="150" y="24" width="9" height="14" rx="2" fill="#4D96FF" opacity="0.67" transform="rotate(324 150 24)"/>
+<polygon points="388.1,483.4 389.6,487.5 393.9,487.7 390.5,490.3 391.7,494.5 388.1,492.1 384.5,494.5 385.6,490.3 382.2,487.7 386.5,487.5" fill="#FF5D8F" opacity="0.74"/>
+<polygon points="450.4,719.3 452.4,724.7 458.1,724.9 453.7,728.5 455.2,734.0 450.4,730.8 445.7,734.0 447.2,728.5 442.8,724.9 448.4,724.7" fill="#FF5D8F" opacity="0.56"/>
+<circle cx="388" cy="775" r="2.8" fill="#3BCEAC" opacity="0.91"/>
+<rect x="200" y="536" width="6" height="12" rx="2" fill="#FFFFFF" opacity="0.76" transform="rotate(154 200 536)"/>
+<circle cx="374" cy="875" r="4.2" fill="#FF5D8F" opacity="0.81"/>
+<circle cx="767" cy="474" r="3.7" fill="#FF5D8F" opacity="0.56"/>
+<rect x="666" y="905" width="6" height="16" rx="2" fill="#4D96FF" opacity="0.77" transform="rotate(149 666 905)"/>
+<circle cx="729" cy="121" r="4.5" fill="#FF5D8F" opacity="0.62"/>
+<path d="M695 954 q5 -8 10 0 t10 0 t10 0" stroke="#FFD23F" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.76" transform="rotate(220 695 954)"/>
+<circle cx="42" cy="387" r="4.3" fill="#4D96FF" opacity="0.75"/>
+<circle cx="384" cy="651" r="4.6" fill="#4D96FF" opacity="0.56"/>
+<polygon points="441.1,312.3 442.5,316.0 446.5,316.1 443.4,318.6 444.4,322.4 441.1,320.2 437.8,322.4 438.9,318.6 435.8,316.1 439.7,316.0" fill="#FFFFFF" opacity="0.82"/>
+<rect x="137" y="467" width="6" height="11" rx="2" fill="#FF5D8F" opacity="0.63" transform="rotate(143 137 467)"/>
+<circle cx="719" cy="777" r="4.2" fill="#3BCEAC" opacity="0.85"/>
+<circle cx="697" cy="832" r="3.5" fill="#B983FF" opacity="0.75"/>
+<polygon points="745.9,242.1 747.7,247.0 752.9,247.2 748.8,250.4 750.2,255.4 745.9,252.6 741.6,255.4 743.0,250.4 738.9,247.2 744.1,247.0" fill="#B983FF" opacity="0.87"/>
+<polygon points="249.7,991.3 251.7,996.7 257.5,997.0 253.0,1000.6 254.5,1006.1 249.7,1003.0 244.9,1006.1 246.5,1000.6 241.9,997.0 247.7,996.7" fill="#FFD23F" opacity="0.70"/>
+<rect x="471" y="578" width="7" height="14" rx="2" fill="#4D96FF" opacity="0.66" transform="rotate(143 471 578)"/>
+<path d="M88 1049 q5 -8 10 0 t10 0 t10 0" stroke="#4D96FF" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.68" transform="rotate(6 88 1049)"/>
+<circle cx="401" cy="707" r="4.5" fill="#4D96FF" opacity="0.58"/>
+<circle cx="320" cy="149" r="2.7" fill="#B983FF" opacity="0.85"/>
+<polygon points="555.0,785.8 557.2,791.7 563.4,791.9 558.5,795.9 560.2,801.9 555.0,798.4 549.7,801.9 551.4,795.9 546.5,791.9 552.8,791.7" fill="#B983FF" opacity="0.84"/>
+<rect x="27" y="546" width="8" height="16" rx="2" fill="#FFD23F" opacity="0.66" transform="rotate(307 27 546)"/>
+<path d="M408 875 q5 -8 10 0 t10 0 t10 0" stroke="#B983FF" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.74" transform="rotate(70 408 875)"/>
+<polygon points="343.4,654.1 345.3,659.4 351.0,659.7 346.6,663.1 348.1,668.6 343.4,665.5 338.7,668.6 340.2,663.1 335.8,659.7 341.4,659.4" fill="#FF8C42" opacity="0.88"/>
+<circle cx="673" cy="331" r="5.0" fill="#FF5D8F" opacity="0.63"/>
+<path d="M180 527 q5 -8 10 0 t10 0 t10 0" stroke="#FF5D8F" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.94" transform="rotate(252 180 527)"/>
+<circle cx="50" cy="262" r="2.9" fill="#FF8C42" opacity="0.69"/>
+<rect x="246" y="951" width="7" height="12" rx="2" fill="#FFD23F" opacity="0.75" transform="rotate(299 246 951)"/>
+<circle cx="657" cy="15" r="4.8" fill="#FFD23F" opacity="0.85"/>
+<path d="M323 274 q5 -8 10 0 t10 0 t10 0" stroke="#4D96FF" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.70" transform="rotate(59 323 274)"/>
+<path d="M168 423 q5 -8 10 0 t10 0 t10 0" stroke="#FF5D8F" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.89" transform="rotate(164 168 423)"/>
+<rect x="347" y="689" width="7" height="13" rx="2" fill="#B983FF" opacity="0.78" transform="rotate(93 347 689)"/>
+<path d="M722 958 q5 -8 10 0 t10 0 t10 0" stroke="#4D96FF" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.93" transform="rotate(33 722 958)"/>
+<polygon points="533.2,633.1 534.8,637.4 539.4,637.6 535.8,640.4 537.0,644.9 533.2,642.3 529.3,644.9 530.6,640.4 527.0,637.6 531.6,637.4" fill="#FFFFFF" opacity="0.83"/>
+<path d="M329 43 q5 -8 10 0 t10 0 t10 0" stroke="#FF5D8F" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.81" transform="rotate(65 329 43)"/>
+<path d="M263 1024 q5 -8 10 0 t10 0 t10 0" stroke="#FFD23F" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.71" transform="rotate(33 263 1024)"/>
+<polygon points="358.4,601.1 359.8,604.9 363.9,605.1 360.7,607.6 361.8,611.6 358.4,609.3 355.0,611.6 356.1,607.6 352.9,605.1 357.0,604.9" fill="#4D96FF" opacity="0.93"/>
+<rect x="200" y="296" width="8" height="12" rx="2" fill="#FF5D8F" opacity="0.90" transform="rotate(5 200 296)"/>
+<rect x="358" y="358" width="5" height="12" rx="2" fill="#4D96FF" opacity="0.86" transform="rotate(325 358 358)"/>
+<path d="M472 757 q5 -8 10 0 t10 0 t10 0" stroke="#4D96FF" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.85" transform="rotate(299 472 757)"/>
+<rect x="487" y="1015" width="5" height="12" rx="2" fill="#B983FF" opacity="0.85" transform="rotate(125 487 1015)"/>
+<circle cx="309" cy="858" r="4.1" fill="#B983FF" opacity="0.64"/>
+<rect x="558" y="417" width="9" height="13" rx="2" fill="#FF8C42" opacity="0.87" transform="rotate(117 558 417)"/>
+<rect x="717" y="75" width="6" height="12" rx="2" fill="#FFD23F" opacity="0.78" transform="rotate(327 717 75)"/>
+<circle cx="777" cy="247" r="5.0" fill="#FF5D8F" opacity="0.83"/>
+<path d="M433 711 q5 -8 10 0 t10 0 t10 0" stroke="#FFD23F" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.92" transform="rotate(67 433 711)"/>
+<circle cx="729" cy="682" r="4.7" fill="#B983FF" opacity="0.57"/>
+<path d="M641 116 q5 -8 10 0 t10 0 t10 0" stroke="#FF5D8F" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.67" transform="rotate(348 641 116)"/>
+<polygon points="417.2,687.7 418.5,691.2 422.3,691.4 419.4,693.7 420.4,697.3 417.2,695.2 414.1,697.3 415.1,693.7 412.2,691.4 415.9,691.2" fill="#4D96FF" opacity="0.66"/>
+<polygon points="226.9,246.9 228.3,250.8 232.6,251.0 229.3,253.7 230.4,257.8 226.9,255.4 223.3,257.8 224.4,253.7 221.1,251.0 225.4,250.8" fill="#FF8C42" opacity="0.68"/>
+<rect x="617" y="631" width="7" height="13" rx="2" fill="#FF8C42" opacity="0.95" transform="rotate(26 617 631)"/>
+<circle cx="719" cy="227" r="4.7" fill="#B983FF" opacity="0.59"/>
+<circle cx="110" cy="111" r="3.7" fill="#FFD23F" opacity="0.61"/>
+<path d="M409 688 q5 -8 10 0 t10 0 t10 0" stroke="#FF8C42" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.60" transform="rotate(295 409 688)"/>
+<rect x="291" y="754" width="6" height="12" rx="2" fill="#B983FF" opacity="0.86" transform="rotate(154 291 754)"/>
+<circle cx="137" cy="279" r="3.4" fill="#B983FF" opacity="0.89"/><path d="M-10 18 Q397 78 804 18" stroke="#1F2350" stroke-width="2.5" fill="none"/>
+<path d="M-3 20 L37 20 L17 60Z" fill="#FF5D8F" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="34" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M51 27 L91 27 L71 67Z" fill="#FFD23F" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="71" cy="41" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M106 33 L146 33 L126 73Z" fill="#3BCEAC" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="126" cy="47" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M160 37 L200 37 L180 77Z" fill="#4D96FF" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="180" cy="51" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M214 41 L254 41 L234 81Z" fill="#FF8C42" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="234" cy="55" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M268 44 L308 44 L288 84Z" fill="#B983FF" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="288" cy="58" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M323 45 L363 45 L343 85Z" fill="#FF5D8F" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="343" cy="59" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M377 46 L417 46 L397 86Z" fill="#FFD23F" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="397" cy="60" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M431 45 L471 45 L451 85Z" fill="#3BCEAC" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="451" cy="59" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M486 44 L526 44 L506 84Z" fill="#4D96FF" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="506" cy="58" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M540 41 L580 41 L560 81Z" fill="#FF8C42" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="560" cy="55" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M594 37 L634 37 L614 77Z" fill="#B983FF" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="614" cy="51" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M648 33 L688 33 L668 73Z" fill="#FF5D8F" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="668" cy="47" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M703 27 L743 27 L723 67Z" fill="#FFD23F" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="723" cy="41" r="3.5" fill="#fff" opacity=".85"/>
+<path d="M757 20 L797 20 L777 60Z" fill="#3BCEAC" stroke="#1F2350" stroke-width="2" stroke-linejoin="round"/><circle cx="777" cy="34" r="3.5" fill="#fff" opacity=".85"/></svg>
+<div class="head"><div class="pill">★ TAKWIM KELAS 2027 ★</div>
+<h1>MEI <span class="yr">2027</span></h1>
+<div class="tag">Suku kata bersambung, cerita pun bermula!</div></div>
+<div class="logo"><img src="../logo.png"></div><div class="st st0">🌼</div><div class="st st1">🕌</div><div class="st st2">🧩</div>
+<div class="cal"><div class="rings"><i></i><i></i><i></i><i></i></div>
+<div class="grid"><div class="hd hd0">I</div><div class="hd hd1">S</div><div class="hd hd2">R</div><div class="hd hd3">K</div><div class="hd hd4">J</div><div class="hd hd5">S</div><div class="hd hd6">A</div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell cuti"><span>1</span></div><div class="cell we"><span>2</span></div><div class="cell"><span>3</span></div><div class="cell"><span>4</span></div><div class="cell"><span>5</span></div><div class="cell"><span>6</span></div><div class="cell"><span>7</span></div><div class="cell we"><span>8</span></div><div class="cell we"><span>9</span></div><div class="cell"><span>10</span></div><div class="cell"><span>11</span></div><div class="cell"><span>12</span></div><div class="cell"><span>13</span></div><div class="cell"><span>14</span></div><div class="cell we"><span>15</span></div><div class="cell we"><span>16</span></div><div class="cell cuti"><span>17</span></div><div class="cell"><span>18</span></div><div class="cell"><span>19</span></div><div class="cell"><span>20</span></div><div class="cell"><span>21</span></div><div class="cell we"><span>22</span></div><div class="cell we"><span>23</span></div><div class="cell"><span>24</span></div><div class="cell"><span>25</span></div><div class="cell"><span>26</span></div><div class="cell"><span>27</span></div><div class="cell"><span>28</span></div><div class="cell m5"><span>29</span></div><div class="cell m5"><span>30</span></div><div class="cell m5"><span>31</span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div></div>
+<div class="lower"><div class="lt">📖 Perjalanan bulan ini</div><div class="weeks"><div class="wk wk1"><div class="num">1</div><b>Minggu 1</b><small>1 – 7 Mei</small><div class="badge">1 hari cuti</div></div><div class="wk wk2"><div class="num">2</div><b>Minggu 2</b><small>8 – 14 Mei</small></div><div class="wk wk3"><div class="num">3</div><b>Minggu 3</b><small>15 – 21 Mei</small><div class="badge">1 hari cuti</div></div><div class="wk wk4"><div class="num">4</div><b>Minggu 4</b><small>22 – 28 Mei</small></div><div class="wk wk5"><div class="num">5</div><b>Minggu 5</b><small>29 – 31 Mei</small><em>Rehat · tiada kelas</em></div></div><div class="cutibox"><div class="ct">🎉 CUTI UMUM <small>(cuti berganti)</small></div><div class="cis"><div class="ci"><b>1 Mei (Sab)</b><span>Hari Pekerja</span></div><div class="ci"><b>17 Mei (Isn)</b><span>Hari Raya Haji</span></div></div></div></div>
+<div class="legend"><div><i style="background:#FFD23F"></i>Cuti umum (cuti berganti)</div><div><i style="background:#FF4D3D"></i>Minggu ke-5: tiada kelas</div></div>
+</div></body></html>
