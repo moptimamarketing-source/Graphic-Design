@@ -5,6 +5,11 @@
 - `final/png/`: 12 pratonton PNG (1588 x 2244)
 - `VALIDATION_REPORT.md`: semakan tarikh, hari, sorotan, kotak minggu, nota cuti, logo
 
+## Kalendar lengkap (cover + ucapan + 12 bulan + catatan penting), 15 halaman
+- `final/Minda_Optima_Kalendar_2027_Lengkap.pdf`: susunan biasa (cover, ucapan, Jan → Dis, catatan)
+- `final/Minda_Optima_Kalendar_2027_Cetak_Selang-Seli.pdf`: susunan cetak (cover, ucapan, Jan, Dis, Feb, Nov, Mac, Okt, Apr, Sep, Mei, Ogos, Jun, Jul, catatan)
+- Cover, ucapan dan catatan: imej asal tanpa ubahan (`final/extra/`). Jana semula: `python3 src/assemble.py`
+
 ## Peringkat pemilihan
 - `Perbandingan_5_Variasi_Januari.png`: 5 konsep Januari sebelah-menyebelah
 - `png/v1..v5-*_01-januari.png`, `pdf/v1..v5-*_01-januari.pdf`
