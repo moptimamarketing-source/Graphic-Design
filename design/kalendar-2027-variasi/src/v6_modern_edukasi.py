@@ -6,6 +6,8 @@ paper plane trail, ruler ticks and crayon-coloured week markers. Calendar grid s
 from common import DATA, YEAR, LOGO, e, model, rng, cell_attrs, doc
 import v1_modern_premium as v1
 
+DY = 0          # vertical shift of header decorations (px); build_typeA.py sets this
+
 FONTS = v1.FONTS + "&family=Fredoka:wght@600;700"
 CRAYON = ["#2F6BD8", "#F2B630", "#E2554B", "#22A37A", "#8A5CD0", "#F28C38"]
 
@@ -54,7 +56,7 @@ def crayon(x, y, L, col, ang):
 
 def hero_illo():
     """ABC blocks + rainbow + crayons + stars. 200x130 box."""
-    return f"""<svg class="deco" style="left:538px;top:140px" width="206" height="136" viewBox="0 0 206 136">
+    return f"""<svg class="deco" style="left:538px;top:{140 + DY}px" width="206" height="136" viewBox="0 0 206 136">
 <g fill="none" stroke-linecap="round" stroke-width="7" opacity=".9">
  <path d="M28 120 A62 62 0 0 1 152 120" stroke="#E2554B"/><path d="M38 120 A52 52 0 0 1 142 120" stroke="#F2B630"/>
  <path d="M48 120 A42 42 0 0 1 132 120" stroke="#22A37A"/><path d="M58 120 A32 32 0 0 1 122 120" stroke="#2F6BD8"/></g>
@@ -66,7 +68,7 @@ def hero_illo():
 </svg>"""
 
 
-PLANE = """<svg class="deco" style="left:330px;top:44px" width="190" height="44" viewBox="0 0 190 44">
+PLANE = """<svg class="deco" style="left:330px;top:{top}px" width="190" height="44" viewBox="0 0 190 44">
 <path d="M4 34 C 40 40 70 10 110 22 S 150 30 158 20" fill="none" stroke="#9AA3B5" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round"/>
 <g transform="translate(160 6) rotate(-8)"><path d="M0 14 L28 0 L18 26 L13 17Z" fill="#2F6BD8"/><path d="M0 14 L13 17 L28 0Z" fill="#7FA6EE"/><path d="M13 17 L18 26 L16 16Z" fill="#1F4DAA"/></g></svg>"""
 
@@ -110,7 +112,7 @@ def page(mo):
     if md["notes"]:
         its = "".join(f'<div class="it" data-note="{e(h["label"])}|{e(h["desc"])}"><b>{e(h["label"])}</b><span>{e(h["desc"])}</span></div>' for h in md["notes"])
         notes = f'<div class="notes"><div class="t">{e(DATA["holiday_title"])}<span>{e(DATA["holiday_subtitle"])}</span></div>{its}</div>'
-    body = f"""<div class="page" data-month="{mo['m']}">{PLANE}{hero_illo()}
+    body = f"""<div class="page" data-month="{mo['m']}">{PLANE.replace("{top}", str(44 + DY))}{hero_illo()}
 <div class="top"><div class="eyebrow">{e(DATA['eyebrow'])}</div><img class="logo" src="{LOGO}" alt="Minda Optima"></div>
 <h1>{e(mo['name'])}<span>{YEAR}</span></h1><div class="tag">{e(mo['tagline'])}</div>
 <div class="cal"><div class="wd">{wd}</div><div class="grid" style="grid-template-rows:repeat({md['rows']},1fr)">{''.join(cells)}</div></div>

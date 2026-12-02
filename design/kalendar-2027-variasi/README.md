@@ -26,3 +26,12 @@ python3 src/validate.py              # -> VALIDATION_REPORT.md
 cp png/v6-*.png final/png/
 ```
 `assets/logo.png` = logo asal tanpa ubahan. `backup/` = salinan PDF sumber.
+
+## Templat pencetak `calendar_blank_typeA.ai` (155 x 212 mm, wire-o atas)
+- `typeA/Minda_Optima_Kalendar_2027_TypeA_Cetak.pdf`: 16 halaman ikut slot templat, saiz trim sama (439.37 x 600.945 pt)
+- `typeA/PROOF_dengan_garis_panduan.pdf`: sama, dengan garis panduan templat ditindih (untuk semakan sahaja, jangan cetak)
+- Halaman bulan dijana semula terus pada saiz templat (vektor), kandungan dalam kawasan selamat dan bawah zon lubang 12 mm.
+
+```bash
+python3 src/build_typeA.py && node src/render_typeA.js && python3 src/assemble_typeA.py
+```

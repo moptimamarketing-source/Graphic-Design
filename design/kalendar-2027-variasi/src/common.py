@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "src/data.json").read_text(encoding="utf-8"))
 YEAR = DATA["year"]
 LOGO = "../assets/logo.png"
+# page geometry in CSS px; build_typeA.py overrides this for the printer template (155 x 212 mm)
+PAGE = {"w": 794, "h": 1122, "page_css": "size:A4;margin:0", "extra_css": ""}
 e = html.escape
 
 
@@ -53,7 +55,7 @@ def cell_attrs(c):
 def doc(title, fonts, css, body):
     return f"""<!doctype html><html lang="ms"><head><meta charset="utf-8"><title>{e(title)}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{fonts}&display=swap">
-<style>@page{{size:A4;margin:0}}*{{box-sizing:border-box;margin:0;padding:0}}
-html,body{{width:794px;height:1122px;overflow:hidden}}body{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.page{{position:relative;width:794px;height:1122px;overflow:hidden;display:flex;flex-direction:column}}
-{css}</style></head><body>{body}</body></html>"""
+<style>@page{{{PAGE["page_css"]}}}*{{box-sizing:border-box;margin:0;padding:0}}
+html,body{{width:{PAGE["w"]}px;height:{PAGE["h"]}px;overflow:hidden}}body{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.page{{position:relative;width:{PAGE["w"]}px;height:{PAGE["h"]}px;overflow:hidden;display:flex;flex-direction:column}}
+{css}{PAGE["extra_css"]}</style></head><body>{body}</body></html>"""
