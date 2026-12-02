@@ -1,0 +1,67 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><title>JANUARI 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Black&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&display=swap">
+<style>@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:794px;height:1122px;overflow:hidden}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:794px;height:1122px;overflow:hidden;display:flex;flex-direction:column}
+
+:root{--navy:#0F2152;--ink:#141A2B;--mute:#6A7083;--yel:#FFC12E;--red:#E2412F;--paper:#F7F5F0;--rule:#D9D5CB;--acc:#2F6BD8}
+body{font-family:'Archivo',sans-serif;color:var(--ink);background:var(--paper)}
+.page{padding:40px 50px 34px}
+.bar{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
+.bar .k{font-size:11px;font-weight:800;letter-spacing:3px}
+.bar img{width:112px;height:auto;display:block}
+.hero{position:relative;height:262px;display:flex;align-items:flex-end;border-bottom:1.5px solid var(--ink)}
+.num{position:relative;width:318px;height:100%;}
+.num .circle{position:absolute;left:96px;top:26px;width:200px;height:200px;border-radius:50%;background:var(--yel)}
+.num .sq{position:absolute;left:0;bottom:0;width:84px;height:84px;background:var(--red)}
+.num .tri{position:absolute;left:250px;bottom:0;width:0;height:0;border-left:56px solid transparent;border-bottom:56px solid var(--acc)}
+.num b{position:absolute;left:14px;bottom:-18px;font-family:'Archivo Black';font-weight:400;font-size:250px;line-height:1;letter-spacing:-14px;color:var(--navy)}
+.ttl{flex:1;padding:0 0 22px 22px;border-left:1.5px solid var(--ink);margin-left:12px;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.ttl .yr{font-family:'Archivo';font-weight:800;font-size:15px;letter-spacing:6px;color:var(--red)}
+h1{margin-top:6px;font-family:'Archivo Black';font-weight:400;font-size:60px;line-height:.9;color:var(--navy);letter-spacing:-1px}
+.tag{margin-top:14px;font-family:'Fraunces';font-style:italic;font-weight:400;font-size:22px;line-height:1.2;color:var(--ink);max-width:330px}
+.cal{flex:1;margin-top:20px;display:flex;flex-direction:column}
+.wd,.grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.wd{border-top:6px solid var(--navy)}
+.wd div{font-size:11px;font-weight:900;letter-spacing:2px;padding:9px 10px;border-bottom:1.5px solid var(--ink)}
+.wd div.we{color:var(--red)}
+.grid{flex:1}
+.c{position:relative;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:8px 10px}
+.c:nth-child(7n){border-right:none}
+.c .n{font-weight:700;font-size:25px;letter-spacing:-.5px;line-height:1}
+.c.we .n{color:var(--red)}
+.c.cuti{background:var(--yel)}
+.c.m5{background:var(--red);background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 9px)}
+.c.m5 .n{color:#fff}
+.c .lab{position:absolute;left:10px;bottom:8px;font-size:9px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
+.c.cuti .lab{color:var(--navy)}.c.m5 .lab{color:#fff}
+.sec{margin-top:20px;display:flex;align-items:baseline;gap:12px}
+.sec b{font-family:'Archivo Black';font-weight:400;font-size:20px;letter-spacing:-.3px;color:var(--navy)}
+.sec span{flex:1;height:1.5px;background:var(--ink)}
+.weeks{margin-top:10px;display:grid;grid-template-columns:repeat(5,1fr)}
+.wk{position:relative;padding:4px 12px 12px;border-left:1.5px solid var(--ink);min-height:92px}
+.wk:first-child{border-left:none;padding-left:0}
+.wk .ix{font-family:'Archivo Black';font-size:40px;line-height:1;color:transparent;-webkit-text-stroke:1.4px var(--navy)}
+.wk b{display:block;margin-top:4px;font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+.wk small{display:block;font-family:'Fraunces';font-style:italic;font-size:15px;color:var(--mute)}
+.wk .badge{display:inline-block;white-space:nowrap;margin-top:5px;font-size:9px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;background:var(--yel);padding:2px 7px}
+.wk.w5 .ix{color:var(--red);-webkit-text-stroke:0}
+.wk.w5 b{color:var(--red)}
+.wk.w5 .badge{background:var(--red);color:#fff}
+.wk.none{display:flex;align-items:center;font-family:'Fraunces';font-style:italic;font-size:15px;color:var(--mute)}
+.notes{margin-top:12px;display:grid;grid-template-columns:150px 1fr 1fr;gap:14px;border-top:1.5px solid var(--ink);padding-top:10px}
+.notes .t{font-size:11px;font-weight:900;letter-spacing:2px}
+.notes .t span{display:block;font-family:'Fraunces';font-style:italic;font-weight:400;letter-spacing:0;font-size:14px;color:var(--mute)}
+.notes b{display:block;font-size:13px;font-weight:800}.notes .it span{font-family:'Fraunces';font-style:italic;font-size:15px;color:var(--mute)}
+.foot{margin-top:14px;padding-top:10px;border-top:1.5px solid var(--ink);display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--ink)}
+.foot .lg{display:flex;gap:22px}
+.foot i{display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-2px}
+.foot .pg{font-weight:900;letter-spacing:2px}
+</style></head><body><div class="page" data-month="1">
+<div class="bar"><span class="k">TAKWIM KELAS 2027</span><img src="../assets/logo.png" alt="Minda Optima"></div>
+<div class="hero"><div class="num"><div class="circle"></div><div class="sq"></div><div class="tri"></div><b>01</b></div>
+<div class="ttl"><div class="yr">2027</div><h1>JANUARI</h1><div class="tag">Jom mulakan pengembaraan membaca!</div></div></div>
+<div class="cal"><div class="wd"><div class="">I</div><div class="">S</div><div class="">R</div><div class="">K</div><div class="">J</div><div class="we">S</div><div class="we">A</div></div><div class="grid" style="grid-template-rows:repeat(5,1fr)"><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c" data-day="1" data-wd="4" data-kind=""><span class="n">1</span></div><div class="c we" data-day="2" data-wd="5" data-kind=""><span class="n">2</span></div><div class="c we" data-day="3" data-wd="6" data-kind=""><span class="n">3</span></div><div class="c" data-day="4" data-wd="0" data-kind=""><span class="n">4</span></div><div class="c" data-day="5" data-wd="1" data-kind=""><span class="n">5</span></div><div class="c" data-day="6" data-wd="2" data-kind=""><span class="n">6</span></div><div class="c" data-day="7" data-wd="3" data-kind=""><span class="n">7</span></div><div class="c" data-day="8" data-wd="4" data-kind=""><span class="n">8</span></div><div class="c we" data-day="9" data-wd="5" data-kind=""><span class="n">9</span></div><div class="c we" data-day="10" data-wd="6" data-kind=""><span class="n">10</span></div><div class="c" data-day="11" data-wd="0" data-kind=""><span class="n">11</span></div><div class="c" data-day="12" data-wd="1" data-kind=""><span class="n">12</span></div><div class="c" data-day="13" data-wd="2" data-kind=""><span class="n">13</span></div><div class="c" data-day="14" data-wd="3" data-kind=""><span class="n">14</span></div><div class="c" data-day="15" data-wd="4" data-kind=""><span class="n">15</span></div><div class="c we" data-day="16" data-wd="5" data-kind=""><span class="n">16</span></div><div class="c we" data-day="17" data-wd="6" data-kind=""><span class="n">17</span></div><div class="c" data-day="18" data-wd="0" data-kind=""><span class="n">18</span></div><div class="c" data-day="19" data-wd="1" data-kind=""><span class="n">19</span></div><div class="c" data-day="20" data-wd="2" data-kind=""><span class="n">20</span></div><div class="c" data-day="21" data-wd="3" data-kind=""><span class="n">21</span></div><div class="c" data-day="22" data-wd="4" data-kind=""><span class="n">22</span></div><div class="c we" data-day="23" data-wd="5" data-kind=""><span class="n">23</span></div><div class="c we" data-day="24" data-wd="6" data-kind=""><span class="n">24</span></div><div class="c" data-day="25" data-wd="0" data-kind=""><span class="n">25</span></div><div class="c" data-day="26" data-wd="1" data-kind=""><span class="n">26</span></div><div class="c" data-day="27" data-wd="2" data-kind=""><span class="n">27</span></div><div class="c" data-day="28" data-wd="3" data-kind=""><span class="n">28</span></div><div class="c m5" data-day="29" data-wd="4" data-kind="m5"><span class="n">29</span><span class="lab">Tiada kelas</span></div><div class="c m5" data-day="30" data-wd="5" data-kind="m5"><span class="n">30</span><span class="lab">Tiada kelas</span></div><div class="c m5" data-day="31" data-wd="6" data-kind="m5"><span class="n">31</span><span class="lab">Tiada kelas</span></div></div></div>
+<div class="sec"><b>Perjalanan bulan ini</b><span></span></div><div class="weeks"><div class="wk" data-week="1"><div class="ix">01</div><b>Minggu 1</b><small>1 – 7 Jan</small></div><div class="wk" data-week="2"><div class="ix">02</div><b>Minggu 2</b><small>8 – 14 Jan</small></div><div class="wk" data-week="3"><div class="ix">03</div><b>Minggu 3</b><small>15 – 21 Jan</small></div><div class="wk" data-week="4"><div class="ix">04</div><b>Minggu 4</b><small>22 – 28 Jan</small></div><div class="wk w5" data-week="5"><div class="ix">05</div><b>Minggu 5</b><small>29 – 31 Jan</small><span class="badge">Rehat · tiada kelas</span></div></div>
+<div class="foot"><div class="lg"><span><i style="background:var(--yel)"></i>Cuti umum (cuti berganti)</span><span><i style="background:var(--red)"></i>Minggu ke-5: tiada kelas</span></div><span class="pg">01 / 12</span></div>
+</div></body></html>

@@ -1,0 +1,27 @@
+{
+  "_provenance": "Content transcribed from source PDF Kalendar_2027_Meriah_Cetak_Selang-Seli.pdf (pages 3-14), cross-checked visually. Edit text here, then run build.py.",
+  "year": 2027,
+  "weekdays": ["I", "S", "R", "K", "J", "S", "A"],
+  "eyebrow": "TAKWIM KELAS 2027",
+  "section_weeks": "Perjalanan bulan ini",
+  "holiday_title": "CUTI UMUM",
+  "holiday_subtitle": "(cuti berganti)",
+  "legend_holiday": "Cuti umum (cuti berganti)",
+  "legend_week5": "Minggu ke-5: tiada kelas",
+  "week5_note": "Rehat · tiada kelas",
+  "no_week5": "Bulan ini tiada minggu ke-5",
+  "months": [
+    {"m": 1,  "name": "JANUARI",   "abbr": "Jan",  "source_page": 3,  "tagline": "Jom mulakan pengembaraan membaca!",           "accent": "#2F6BD8", "tint": "#EAF1FD", "holidays": []},
+    {"m": 2,  "name": "FEBRUARI",  "abbr": "Feb",  "source_page": 5,  "tagline": "Setiap huruf, satu langkah baharu.",          "accent": "#B0457A", "tint": "#F8EAF1", "holidays": [{"from": 6, "to": 7, "label": "6–7 Feb (Sab–Ahd)", "desc": "Tahun Baharu Cina"}]},
+    {"m": 3,  "name": "MAC",       "abbr": "Mac",  "source_page": 7,  "tagline": "Baca sikit setiap hari, jauh perjalanan kita!", "accent": "#23926F", "tint": "#E6F4EE", "holidays": [{"from": 9, "to": 11, "label": "9–11 Mac (Sel–Kha)", "desc": "Hari Raya Aidilfitri"}, {"from": 13, "to": 14, "label": "13–14 Mac (Sab–Ahd)", "desc": "Hari Raya Aidilfitri"}]},
+    {"m": 4,  "name": "APRIL",     "abbr": "Apr",  "source_page": 9,  "tagline": "Buku ialah tiket ke dunia baharu.",           "accent": "#E07B2A", "tint": "#FDF0E4", "holidays": []},
+    {"m": 5,  "name": "MEI",       "abbr": "Mei",  "source_page": 11, "tagline": "Suku kata bersambung, cerita pun bermula!",   "accent": "#7457C4", "tint": "#F0ECFA", "holidays": [{"from": 1, "to": 1, "label": "1 Mei (Sab)", "desc": "Hari Pekerja"}, {"from": 15, "to": 17, "label": "15–17 Mei (Sab–Isn)", "desc": "Hari Raya Haji"}]},
+    {"m": 6,  "name": "JUN",       "abbr": "Jun",  "source_page": 13, "tagline": "Separuh perjalanan, semangat terus membara!", "accent": "#17929E", "tint": "#E3F3F4", "holidays": [{"from": 7, "to": 7, "label": "7 Jun (Isn)", "desc": "Hari Keputeraan YDP Agong"}]},
+    {"m": 7,  "name": "JULAI",     "abbr": "Jul",  "source_page": 14, "tagline": "Makin lancar, makin seronok membaca!",        "accent": "#CC4F7E", "tint": "#FAE9F0", "holidays": []},
+    {"m": 8,  "name": "OGOS",      "abbr": "Ogos", "source_page": 12, "tagline": "Membaca dengan bangga, merdekakan minda!",    "accent": "#3150B8", "tint": "#E9EDFA", "holidays": []},
+    {"m": 9,  "name": "SEPTEMBER", "abbr": "Sep",  "source_page": 10, "tagline": "Setiap halaman, satu penemuan baharu.",       "accent": "#2C88C9", "tint": "#E6F2FA", "holidays": [{"from": 16, "to": 16, "label": "16 Sep (Kha)", "desc": "Hari Malaysia"}]},
+    {"m": 10, "name": "OKTOBER",   "abbr": "Okt",  "source_page": 8,  "tagline": "Yakin membaca, berani bercerita!",            "accent": "#C0602E", "tint": "#FAEDE5", "holidays": [{"from": 28, "to": 28, "label": "28 Okt (Kha)", "desc": "Hari Deepavali"}]},
+    {"m": 11, "name": "NOVEMBER",  "abbr": "Nov",  "source_page": 6,  "tagline": "Sikit lagi, destinasi makin dekat!",          "accent": "#5A5FC4", "tint": "#ECEDFA", "holidays": []},
+    {"m": 12, "name": "DISEMBER",  "abbr": "Dis",  "source_page": 4,  "tagline": "Tahniah, pengembara cilik! Jom raikan!",      "accent": "#2F8F55", "tint": "#E6F3EB", "holidays": []}
+  ]
+}
