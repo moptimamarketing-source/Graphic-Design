@@ -5,14 +5,14 @@ Template: 16 pages, trim 155 x 212 mm (439.37 x 600.945 pt), wire-o hole zone = 
 safe area = 5 mm from left/right/bottom edges and 12 mm from the top.
 
 Slot order (template page labels):
- 1 Front Cover        -> cover            9 Page 4 Front -> April
+ 1 Front Cover        -> cover (white margin)           9 Page 4 Front -> April
  2 Inside Front Cover -> ucapan          10 Page 4 Back  -> September
  3 Page 1 Front -> Januari               11 Page 5 Front -> Mei
  4 Page 1 Back  -> Disember              12 Page 5 Back  -> Ogos
  5 Page 2 Front -> Februari              13 Page 6 Front -> Jun
  6 Page 2 Back  -> November              14 Page 6 Back  -> Julai
  7 Page 3 Front -> Mac                   15 Inside Back Cover -> Catatan Penting
- 8 Page 3 Back  -> Oktober               16 Back Cover   -> (blank, no artwork supplied)
+ 8 Page 3 Back  -> Oktober               16 Back Cover   -> Catatan Penting (again)
 """
 import io
 from pathlib import Path
@@ -32,7 +32,7 @@ def fit_onto_blank(src_page):
     pg.merge_transformed_page(src_page, Transformation().scale(s).translate((W - sw * s) / 2, (H - sh * s) / 2))
     return pg
 
-def raster_page(png, blur_fill=False):
+def raster_page(png, blur_fill=False, white=False):
     """Fit the artwork inside the safe area below the hole zone (x 5-150 mm, y 12-207 mm)."""
     im = Image.open(png).convert("RGB")
     bx, by, bw, bh = 5 * MM, 12 * MM, 145 * MM, 195 * MM
@@ -45,7 +45,7 @@ def raster_page(png, blur_fill=False):
         canvas = bg.filter(ImageFilter.GaussianBlur(40))
         canvas = Image.blend(canvas, Image.new("RGB", canvas.size, "white"), .35)
     else:
-        canvas = Image.new("RGB", (PW, PH), im.getpixel((3, 3)))
+        canvas = Image.new("RGB", (PW, PH), "white" if white else im.getpixel((3, 3)))
     canvas.paste(art, (round(bx + (bw - art.width) / 2), round(by + (bh - art.height) / 2)))
     canvas.save(T / "png" / ("slot-" + Path(png).name))
     buf = io.BytesIO(); canvas.save(buf, "PDF", resolution=300)
@@ -54,9 +54,9 @@ def raster_page(png, blur_fill=False):
 E = ROOT / "final" / "extra"
 month_pdf = {int(p.name[:2]): PdfReader(str(p)).pages[0] for p in sorted((T / "pdf").glob("[01][0-9]-*.pdf"))}
 assert len(month_pdf) == 12
-slots = ([raster_page(E / "00-cover.png", blur_fill=True), raster_page(E / "00b-ucapan.png")]
+slots = ([raster_page(E / "00-cover.png", white=True), raster_page(E / "00b-ucapan.png")]
          + [fit_onto_blank(month_pdf[m]) for m in [1, 12, 2, 11, 3, 10, 4, 9, 5, 8, 6, 7]]
-         + [raster_page(E / "13-catatan.png"), PageObject.create_blank_page(width=W, height=H)])
+         + [raster_page(E / "13-catatan.png"), raster_page(E / "13-catatan.png")])
 w = PdfWriter()
 for pg in slots: w.add_page(pg)
 w.add_metadata({"/Title": "Minda Optima - Kalendar 2027 (calendar_blank_typeA)", "/Author": "Minda Optima"})
