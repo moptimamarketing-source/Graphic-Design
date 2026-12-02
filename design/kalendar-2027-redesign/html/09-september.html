@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><title>SEPTEMBER 2027 – Minda Optima</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>/* Minda Optima — Kalendar 2027 (redesign). One page = A4 portrait, 794 x 1123 CSS px. */
+@page { size: A4; margin: 0; }
+:root {
+  --navy: #152A5C;
+  --ink: #1E2A44;
+  --muted: #5B6680;
+  --line: #E3E7EF;
+  --paper: #FBFAF6;
+  --yellow: #F5B82E;
+  --yellow-soft: #FFF3D1;
+  --red: #D9443A;
+  --red-soft: #FCE6E3;
+  /* --accent and --tint are set per month inline */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 794px; height: 1122px; overflow: hidden; background: var(--paper); }
+body { font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif; color: var(--ink);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page { position: relative; width: 794px; height: 1122px; padding: 44px 48px 34px;
+  display: flex; flex-direction: column; overflow: hidden; }
+
+/* header band */
+.band { position: absolute; left: 0; top: 0; right: 0; height: 252px; background: var(--tint);
+  border-radius: 0 0 40px 40px; overflow: hidden; }
+.band .dots { position: absolute; inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1.4px, transparent 1.6px);
+  background-size: 18px 18px; -webkit-mask: linear-gradient(100deg, transparent 35%, #000 75%); mask: linear-gradient(100deg, transparent 35%, #000 75%); }
+.band .stripe { position: absolute; left: 0; right: 0; top: 0; height: 8px;
+  background: linear-gradient(90deg, var(--navy) 0 33.3%, var(--yellow) 33.3% 66.6%, var(--red) 66.6% 100%); }
+.deco { position: absolute; color: var(--accent); }
+.deco.book { left: 604px; top: 186px; width: 66px; opacity: .30; }
+.deco.pencil { left: 690px; top: 178px; width: 22px; opacity: .32; transform: rotate(24deg); }
+.deco.star { width: 14px; color: var(--yellow); }
+
+header { position: relative; display: flex; justify-content: space-between; align-items: flex-start; height: 190px; }
+.titles { padding-top: 14px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 11.5px;
+  letter-spacing: 2.6px; color: var(--accent); background: #fff; padding: 7px 14px; border-radius: 99px;
+  box-shadow: 0 1px 0 rgba(21,42,92,.06), 0 4px 12px rgba(21,42,92,.06); }
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+h1 { margin-top: 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  font-size: 66px; line-height: .95; letter-spacing: .5px; color: var(--navy); white-space: nowrap; }
+h1.long { font-size: 58px; }
+h1 .yr { color: var(--accent); font-weight: 600; margin-left: 10px; }
+.tagline { margin-top: 12px; font-size: 17px; font-weight: 600; color: var(--muted); }
+.tagline::before { content: ''; display: inline-block; width: 22px; height: 3px; border-radius: 2px;
+  background: var(--yellow); vertical-align: middle; margin-right: 10px; }
+
+.logo-card { width: 170px; height: 128px; background: #fff; border-radius: 26px; display: flex;
+  align-items: center; justify-content: center; box-shadow: 0 2px 0 rgba(21,42,92,.05), 0 10px 26px rgba(21,42,92,.10); }
+.logo-card img { width: 140px; height: auto; display: block; }   /* aspect ratio preserved */
+
+/* calendar */
+.cal { position: relative; flex: 1; margin-top: 18px; background: #fff; border-radius: 24px;
+  border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(21,42,92,.08); padding: 14px 16px 16px;
+  display: flex; flex-direction: column; }
+.wd { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line); }
+.wd div { text-align: center; font-weight: 800; font-size: 15px; letter-spacing: 1px; color: var(--navy); padding: 4px 0; }
+.wd div.we { color: var(--accent); }
+.grid { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding-top: 10px; }
+.c { position: relative; border-radius: 12px; background: #F6F7FA; padding: 9px 11px; }
+.c.blank { background: transparent; }
+.c .n { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 24px; line-height: 1; color: var(--ink); }
+.c.we .n { color: var(--accent); }
+.c.cuti { background: var(--yellow-soft); box-shadow: inset 0 0 0 1.5px var(--yellow); }
+.c.cuti .n, .c.m5 .n { display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%; margin: -6px 0 0 -6px; padding-top: 3px; }
+.c.cuti .n { background: var(--yellow); color: var(--navy); }
+.c.m5 { background: var(--red-soft); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--red) 55%, transparent); }
+.c.m5 .n { background: var(--red); color: #fff; }
+.c .tag { position: absolute; left: 10px; right: 8px; bottom: 7px; font-size: 9.5px; font-weight: 800;
+  letter-spacing: .3px; line-height: 1.15; }
+.c.cuti .tag { color: #8A6200; }
+.c.m5 .tag { color: var(--red); }
+
+/* weeks */
+.sec { display: flex; align-items: center; gap: 9px; margin: 20px 0 12px; font-weight: 800; font-size: 15px; color: var(--navy); }
+.sec svg { width: 20px; color: var(--accent); }
+.sec::after { content: ''; flex: 1; height: 1.5px; background: var(--line); margin-left: 6px; }
+.weeks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.wk { position: relative; height: 96px; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 12px 12px 10px; overflow: hidden; }
+.wk::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent); }
+.wk .no { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--accent);
+  font-weight: 800; font-size: 12.5px; align-items: center; justify-content: center; vertical-align: middle; }
+.wk b { font-weight: 800; font-size: 13.5px; color: var(--navy); margin-left: 6px; vertical-align: middle; }
+.wk small { display: block; margin-top: 7px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.wk .badge { position: absolute; left: 12px; bottom: 9px; font-size: 10px; font-weight: 800; color: #7A5600;
+  background: var(--yellow-soft); border: 1px solid var(--yellow); border-radius: 99px; padding: 2px 8px; }
+.wk.w5 { background: var(--red); border-color: var(--red); }
+.wk.w5::before { background: rgba(255,255,255,.35); }
+.wk.w5 .no { background: #fff; color: var(--red); }
+.wk.w5 b, .wk.w5 small { color: #fff; }
+.wk.w5 .badge { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.55); color: #fff; }
+.wk.none { background: transparent; border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11.5px;
+  font-weight: 700; color: var(--muted); line-height: 1.35; }
+.wk.none::before { display: none; }
+
+/* holiday notes */
+.notes { margin-top: 14px; display: flex; gap: 18px; align-items: stretch; background: #fff; border: 1px solid var(--line);
+  border-radius: 16px; padding: 12px 18px; position: relative; overflow: hidden; }
+.notes::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--yellow); }
+.notes .ttl { min-width: 150px; font-weight: 800; font-size: 12.5px; letter-spacing: 1.2px; color: var(--navy); line-height: 1.3; padding-top: 2px; }
+.notes .ttl span { display: block; font-weight: 600; letter-spacing: 0; color: var(--muted); font-size: 11.5px; }
+.notes .items { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+.notes .it b { display: block; font-weight: 800; font-size: 13px; color: var(--ink); }
+.notes .it span { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+
+/* legend */
+footer { margin-top: 14px; display: flex; justify-content: center; gap: 26px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+footer span { display: inline-flex; align-items: center; gap: 7px; }
+footer i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+</style></head>
+<body><div class="page" style="--accent:#2C88C9;--tint:#E6F2FA" data-month="9">
+  <div class="band"><div class="dots"></div><div class="stripe"></div></div>
+  <div class="deco book"><svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8C24 3 12 2 4 4v34c8-2 20-1 28 4 8-5 20-6 28-4V4c-8-2-20-1-28 4z"/><path d="M32 8v34"/><path d="M10 13c5-1 11 0 16 2M10 21c5-1 11 0 16 2M38 15c5-2 11-3 16-2M38 23c5-2 11-3 16-2"/></svg></div><div class="deco pencil"><svg viewBox="0 0 24 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="4" width="14" height="42" rx="2"/><path d="M5 46l7 14 7-14"/><path d="M5 12h14"/></svg></div><div class="deco star" style="left:578px;top:196px;width:12px;opacity:0.9"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg></div><div class="deco star" style="left:728px;top:222px;width:9px;opacity:0.75"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg></div><div class="deco star" style="left:586px;top:228px;width:7px;opacity:0.6"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg></div>
+  <header>
+    <div class="titles">
+      <div class="eyebrow"><i></i>TAKWIM KELAS 2027</div>
+      <h1 style="font-size:48px">SEPTEMBER<span class="yr">2027</span></h1>
+      <div class="tagline">Setiap halaman, satu penemuan baharu.</div>
+    </div>
+    <div class="logo-card"><img src="../assets/logo.png" alt="Minda Optima"></div>
+  </header>
+  <section class="cal"><div class="wd"><div class="">I</div><div class="">S</div><div class="">R</div><div class="">K</div><div class="">J</div><div class="we">S</div><div class="we">A</div></div><div class="grid" style="grid-template-rows:repeat(5,1fr)"><div class="c blank"></div><div class="c blank"></div><div class="c" data-day="1" data-wd="2"><span class="n">1</span></div><div class="c" data-day="2" data-wd="3"><span class="n">2</span></div><div class="c" data-day="3" data-wd="4"><span class="n">3</span></div><div class="c we" data-day="4" data-wd="5"><span class="n">4</span></div><div class="c we" data-day="5" data-wd="6"><span class="n">5</span></div><div class="c" data-day="6" data-wd="0"><span class="n">6</span></div><div class="c" data-day="7" data-wd="1"><span class="n">7</span></div><div class="c" data-day="8" data-wd="2"><span class="n">8</span></div><div class="c" data-day="9" data-wd="3"><span class="n">9</span></div><div class="c" data-day="10" data-wd="4"><span class="n">10</span></div><div class="c we" data-day="11" data-wd="5"><span class="n">11</span></div><div class="c we" data-day="12" data-wd="6"><span class="n">12</span></div><div class="c" data-day="13" data-wd="0"><span class="n">13</span></div><div class="c" data-day="14" data-wd="1"><span class="n">14</span></div><div class="c" data-day="15" data-wd="2"><span class="n">15</span></div><div class="c cuti" data-day="16" data-wd="3"><span class="n">16</span><span class="tag">Cuti umum</span></div><div class="c" data-day="17" data-wd="4"><span class="n">17</span></div><div class="c we" data-day="18" data-wd="5"><span class="n">18</span></div><div class="c we" data-day="19" data-wd="6"><span class="n">19</span></div><div class="c" data-day="20" data-wd="0"><span class="n">20</span></div><div class="c" data-day="21" data-wd="1"><span class="n">21</span></div><div class="c" data-day="22" data-wd="2"><span class="n">22</span></div><div class="c" data-day="23" data-wd="3"><span class="n">23</span></div><div class="c" data-day="24" data-wd="4"><span class="n">24</span></div><div class="c we" data-day="25" data-wd="5"><span class="n">25</span></div><div class="c we" data-day="26" data-wd="6"><span class="n">26</span></div><div class="c" data-day="27" data-wd="0"><span class="n">27</span></div><div class="c" data-day="28" data-wd="1"><span class="n">28</span></div><div class="c m5" data-day="29" data-wd="2"><span class="n">29</span><span class="tag">Tiada kelas</span></div><div class="c m5" data-day="30" data-wd="3"><span class="n">30</span><span class="tag">Tiada kelas</span></div><div class="c blank"></div><div class="c blank"></div><div class="c blank"></div></div></section>
+  <div class="sec"><svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8C24 3 12 2 4 4v34c8-2 20-1 28 4 8-5 20-6 28-4V4c-8-2-20-1-28 4z"/><path d="M32 8v34"/><path d="M10 13c5-1 11 0 16 2M10 21c5-1 11 0 16 2M38 15c5-2 11-3 16-2M38 23c5-2 11-3 16-2"/></svg>Perjalanan bulan ini</div>
+  <div class="weeks"><div class="wk"><span class="no">1</span><b>Minggu 1</b><small>1 – 7 Sep</small></div><div class="wk"><span class="no">2</span><b>Minggu 2</b><small>8 – 14 Sep</small></div><div class="wk"><span class="no">3</span><b>Minggu 3</b><small>15 – 21 Sep</small><span class="badge">1 hari cuti</span></div><div class="wk"><span class="no">4</span><b>Minggu 4</b><small>22 – 28 Sep</small></div><div class="wk w5"><span class="no">5</span><b>Minggu 5</b><small>29 – 30 Sep</small><span class="badge">Rehat · tiada kelas</span></div></div>
+  <div class="notes"><div class="ttl">CUTI UMUM<span>(cuti berganti)</span></div><div class="items"><div class="it"><b>16 Sep (Kha)</b><span>Hari Malaysia</span></div></div></div>
+  <footer><span><i style="background:var(--yellow)"></i>Cuti umum (cuti berganti)</span>
+          <span><i style="background:var(--red)"></i>Minggu ke-5: tiada kelas</span></footer>
+</div></body></html>
