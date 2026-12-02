@@ -30,7 +30,7 @@ BULAN = [
 CUTI = {
     2: [(6, 7, "Tahun Baharu Cina")],
     3: [(9, 11, "Hari Raya Aidilfitri"), (13, 14, "Hari Raya Aidilfitri")],
-    5: [(1, 1, "Hari Pekerja"), (17, 17, "Hari Raya Haji")],
+    5: [(1, 1, "Hari Pekerja"), (15, 17, "Hari Raya Haji")],
     6: [(7, 7, "Hari Keputeraan YDP Agong")],
     9: [(16, 16, "Hari Malaysia")],
     10: [(28, 28, "Hari Deepavali")],
