@@ -33,5 +33,6 @@ cp png/v6-*.png final/png/
 - Halaman bulan dijana semula terus pada saiz templat (vektor), kandungan dalam kawasan selamat dan bawah zon lubang 12 mm.
 
 ```bash
-python3 src/build_typeA.py && node src/render_typeA.js && python3 src/assemble_typeA.py
+python3 src/build_typeA.py && node src/render_typeA.js && python3 src/assemble_typeA.py && python3 src/inject_into_ai.py
 ```
+- `typeA/calendar_blank_typeA_MindaOptima2027.ai`: **fail .ai pencetak itu sendiri**, 16 artboard; reka bentuk dalam lapisan `artwork`, lapisan `guideline` asal dikekalkan (ditanda tidak dicetak).
