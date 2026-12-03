@@ -83,24 +83,25 @@ const KEEP = 'Keep every character\'s face, hair and clothes identical in every 
 const STORIES = [
 {
   tab:'1 Menu Ayah', title:'Menu Ayah', hook:'AYAH ORDER "SATAY"… YANG SAMPAI SALAD 🥗',
-  premise:'Ayah tunjuk menu tanpa baca, dapat salad. Twist: Mama baca dulu, dapat satay, dan bagi pada Adik.',
-  cast:'Ayah, Adik, Mama, tangan pelayan',
+  premise:'v2 (lebih jelas). Ayah sebut dengan kuat dia nak satay, tapi jari dia tunjuk salad. Adik tegur, Ayah tak percaya. Salad sampai. Mama dan Adik, yang membaca, dapat satay.',
+  cast:'Ayah, Adik, Mama, Pelayan',
   shots:[
-    ['0–4s','Ayah, Adik dan Mama di meja restoran. Ayah yakin menunjuk kad menu kosong ke pelayan di luar frame. Mama sedang tenang membaca menu sendiri.','—','"SATAY?" (sticker, saat 2)'],
-    ['4–8s','Adik pandang menu, kemudian Ayah. Ayah buat-buat tak dengar, senyum yakin.','Adik: "Ayah, tu salad."','—'],
-    ['8–12s','Tangan pelayan letak pinggan salad depan Ayah. Close-up muka Ayah, hampa.','— (SFX "womp")','"SALAD" (sticker)'],
-    ['12–16s','Tangan pelayan letak pinggan satay depan Mama. Mata Ayah beralih ke satay, penuh harapan.','Mama: "Mama baca dulu."','—'],
-    ['16–20s','Mama tolak pinggan satay ke Adik. Adik gembira makan. Ayah kunyah salad perlahan, pandang kamera.','—','Logo + "Tanpa eja. Terus baca."']
+    ['0–4s','Shot lebar, kamera di hujung meja. Ayah duduk seorang di sebelah kiri. Mama dan Adik duduk bersebelahan di kanan. Pelayan berdiri di tepi meja. Ayah tunjuk menu dengan yakin.','Ayah: "Satay sepuluh cucuk!"','"Ayah nak SATAY 🍢" (sticker)'],
+    ['4–8s','Shot lebar sama. Adik jenguk menu Ayah, tunjuk. Ayah lambai tangan, yakin.','Adik: "Ayah, tu salad."','—'],
+    ['8–12s','Pelayan letak mangkuk salad besar depan Ayah. Ayah pandang salad, terkejut.','— (SFX "womp")','"SALAD 🥗" (sticker)'],
+    ['12–16s','Pelayan letak pinggan satay di tengah, antara Mama dan Adik. Mama senyum pada Ayah.','Mama: "Kami baca dulu."','—'],
+    ['16–20s','Shot lebar sama. Mama dan Adik makan satay gembira. Ayah kunyah sehelai daun salad perlahan, pandang kamera.','—','Logo + "Tanpa eja. Terus baca."']
   ],
-  prompt:()=>`Vertical 9:16, 20 seconds, realistic Malaysian family restaurant, warm natural light, steady medium shots.
-Characters: ${AYAH} ${ADIK} ${MAMA} ${KEEP}
-0-4s: The three sit at a table. Ayah confidently points a finger at a blank closed menu card (no writing) toward an off-screen waiter, grinning. Mama calmly reads her own blank menu.
-4-8s: Adik looks at the menu, then at Ayah, and says in Malay with clear pronunciation: "Ayah, tu salad." Ayah pretends not to hear, still smiling.
-8-12s: A waiter's hand sets a plain plate of green salad in front of Ayah. Close-up of Ayah's face: deadpan disappointment.
-12-16s: The waiter's hand sets a plate of chicken satay in front of Mama. Ayah's eyes slide hopefully to the satay. Mama says calmly in Malay: "Mama baca dulu."
-16-20s: Mama slides the satay plate to Adik, who happily starts eating. Ayah slowly chews a lettuce leaf and looks at the camera. Slow push-in on Ayah.
-Audio: soft restaurant ambience, comedic "womp" sting at 10s, light playful music at the end. Two spoken lines only: Adik, then Mama.
-${NEG}`,
+  prompt:()=>`Vertical 9:16, 20 seconds, realistic Malaysian family restaurant, warm natural light. ONE continuous wide shot from the end of the table, camera fixed, with only a slow push-in on Ayah in the last 3 seconds. All three family members are visible in frame the whole time.
+Seating (do not change): Ayah sits alone on the LEFT side of the table. Mama and Adik sit together, side by side, on the RIGHT side of the table, facing Ayah.
+Characters: ${AYAH} ${ADIK} ${MAMA} Pelayan: a young Malay waiter in a plain black apron with no text. ${KEEP}
+0-4s: The waiter stands beside the table holding a small notepad. Ayah confidently taps his finger on a blank open menu (no writing) and says loudly in Malay: "Satay sepuluh cucuk!" The waiter nods.
+4-8s: Adik leans across, looks at where Ayah's finger is, and says clearly in Malay: "Ayah, tu salad." Ayah waves his hand, confident and dismissive. Mama smiles quietly.
+8-12s: The waiter places a large bowl of plain green salad in front of Ayah. Ayah stares at it, shocked.
+12-16s: The waiter places a plate of chicken satay sticks in the middle between Mama and Adik. Mama smiles at Ayah and says calmly in Malay: "Kami baca dulu."
+16-20s: Mama and Adik happily eat satay. Ayah slowly chews one lettuce leaf and turns his eyes to the camera, deadpan. Slow push-in on Ayah.
+Audio: soft restaurant ambience, comedic "womp" sting at 9s, light playful music at the end. Exactly three spoken lines, in order: Ayah, then Adik, then Mama.
+${NEG} No camera cuts to close-ups, no characters changing seats.`,
   hooks:['Ayah order tanpa baca…','Mama baca dulu, Mama dapat satay 😂','Salad untuk Ayah, satay untuk yang membaca'],
   caption:`Order main tunjuk je, siapa pernah? 😂
 
@@ -110,7 +111,7 @@ Tag pasangan yang selalu order ikut agak 👇
 Korang team baca dulu ke team tunjuk terus?`,
   tags:'#PantasBaca #MindaOptima #AyahDanAdik #LawakParenting',
   pinned:'Sejak Adik pandai baca, menu restoran dia yang pegang 😄 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
-  watch:'Menu tiada tulisan. Pinggan salad hijau polos, pinggan satay jelas berbeza. Pelayan hanya tangan sahaja, jangan muka penuh.'
+  watch:'Masalah v1: Adik tak pernah nampak satu frame dengan Ayah dan Mama, penonton tak tahu Ayah nak satay, dan satay Mama nampak macam untuk Ayah. v2 betulkan dengan satu shot lebar, susunan tempat duduk tetap, dan Ayah sebut "satay" dengan kuat. Semak: Adik dan Mama sentiasa sebelah-menyebelah, satay diletak di tengah antara mereka, menu tiada tulisan.'
 },
 {
   tab:'2 Garam vs Gula', title:'Garam vs Gula', hook:'AYAH MASAK UNTUK MAMA… GARAM KE GULA? 🧂',
