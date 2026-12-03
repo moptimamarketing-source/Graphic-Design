@@ -80,7 +80,7 @@ const ADIK_PJ = 'Adik: a cheerful Malay girl about 7 years old, round face, blac
 const MAMA = 'Mama: a Malay woman in her early 30s, plain pastel-pink tudung, plain long-sleeved cream blouse.';
 const ATOK = 'Atok: an elderly Malay man, white hair, grey moustache, plain black songkok, plain white baju Melayu.';
 const GUARD = 'Pengawal: a middle-aged Malay security guard in a plain light-blue uniform shirt with no badge text, plain cap.';
-const KEEP = 'Keep every character\'s face, hair and clothes identical in every shot of this clip.';
+const KEEP = 'Keep every character\'s face, hair and clothes identical in every shot of this clip. All dialogue is in standard Malaysian Malay (Bahasa Melayu Malaysia) with clear Malaysian pronunciation, not Indonesian and not slang; pronounce every syllable fully, for example "pandai" as "pan-dai" and "baca" as "ba-ca".';
 
 const STORIES = [
 {
@@ -125,7 +125,7 @@ Korang team baca dulu ke team tunjuk terus?`,
     ['4–8s','Ayah tabur serbuk dari balang polos atas telur. Adik baca balang, muka risau, tarik lengan baju Ayah. Ayah senyum, "shh".','—','"Adik dah perasan… 😬" (sticker)'],
     ['8–12s','Meja makan. Ayah hidang dengan bangga. Mama rasa satu suap, mata terbeliak, cuba senyum sopan.','— (SFX "boing")','—'],
     ['12–16s','Adik angkat balang, pandang Ayah. Ayah rasa sendiri, muka berkerut. Mama ketawa kecil.','Adik: "Ayah, tu gula, bukan garam."','"GULA" (sticker pada balang)'],
-    ['16–20s','Muzik bertukar lembut. Ayah diam, pandang Adik, sedar anaknya dah boleh baca. Senyum bangga, peluk Adik. Mama senyum terharu.','Ayah: "Pandainya anak Ayah baca."','Logo + "Tanpa eja. Terus baca."']
+    ['16–20s','Muzik bertukar lembut. Ayah diam, pandang Adik, sedar anaknya dah boleh baca. Senyum bangga, peluk Adik. Mama senyum terharu.','Ayah: "Anak Ayah dah pandai baca!"','Logo + "Tanpa eja. Terus baca."']
   ],
   prompt:()=>`Vertical 9:16, 20 seconds, realistic cinematic style, bright Malaysian home with an open kitchen next to the dining table, so both are in the same room. Warm natural light. Steady medium shots; every line of dialogue is spoken by a character whose face is clearly visible.
 Characters: ${AYAH} He wears a plain green apron over the t-shirt. ${ADIK} ${MAMA} ${KEEP}
@@ -133,7 +133,7 @@ Characters: ${AYAH} He wears a plain green apron over the t-shirt. ${ADIK} ${MAM
 4-8s (doubt): Ayah grabs a plain glass jar (blank label, no writing), thinking it is salt, and sprinkles white powder over a fried egg. Adik looks closely at the jar, her smile fades into a worried face, and she tugs Ayah's sleeve. Ayah smiles and puts a finger to his lips, "shh".
 8-12s (suspense): At the dining table, Ayah proudly serves the plate to Mama. Mama takes one bite; her eyes go wide, then she forces a polite smile. Ayah waits hopefully.
 12-16s (embarrassed): Adik holds up the jar, looks at Ayah and says gently in Malay: "Ayah, tu gula, bukan garam." Ayah tastes the egg and squeezes his eyes shut. Mama covers her mouth, laughing softly.
-16-20s (touched, proud): The music turns soft and warm. Ayah goes quiet, looks at Adik, and slowly realises she just read the jar. His face softens into a proud, emotional smile. He hugs Adik and says warmly in Malay: "Pandainya anak Ayah baca." Mama watches with a touched smile. Slow push-in on the hug.
+16-20s (touched, proud): The music turns soft and warm. Ayah goes quiet, looks at Adik, and slowly realises she just read the jar. His face softens into a proud, emotional smile. He hugs Adik and says warmly in Malay: "Anak Ayah dah pandai baca!" Mama watches with a touched smile. Slow push-in on the hug.
 Audio: kitchen sizzle, playful music for 0-15s, "boing" sound at 9s, then gentle warm piano from 16s. Exactly three spoken lines in order: Ayah, Adik, Ayah.
 ${NEG}`,
   hooks:['Ayah masak untuk Mama… tapi tak baca balang','Garam ke gula? Adik dah tahu dari awal 😭','Masakan Ayah gagal, tapi Ayah dapat sesuatu yang lagi manis'],
