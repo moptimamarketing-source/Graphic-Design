@@ -1,0 +1,244 @@
+<title>Kit Cerita Seedance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: sticky story tabs on top, one story at a time as stacked sections: hook > shot table > prompt > caption > checks */
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --fg:#1d2a2c; --muted:#5d6b6d; --line:#dcd8cd;
+  --accent:#0f6b6f; --accent-fg:#ffffff; --hi:#f2b632; --hi-fg:#2b2000; --code:#10201f; --code-fg:#d9efe9; --warn:#a4452c;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Plus Jakarta Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1819; --surface:#162324; --fg:#e8efee; --muted:#9db0b0; --line:#2a3d3e;
+  --accent:#4fc3c7; --accent-fg:#06201f; --hi:#f2b632; --hi-fg:#2b2000; --code:#0a1213; --code-fg:#cfe9e4; --warn:#f0866a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1819; --surface:#162324; --fg:#e8efee; --muted:#9db0b0; --line:#2a3d3e;
+  --accent:#4fc3c7; --accent-fg:#06201f; --hi:#f2b632; --hi-fg:#2b2000; --code:#0a1213; --code-fg:#cfe9e4; --warn:#f0866a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-block:0 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+header{padding:28px 0 8px}
+h1{font-family:var(--display);font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+header p{color:var(--muted);margin:0;max-width:62ch}
+h2{font-family:var(--display);font-size:1.5rem;margin:0 0 4px;text-wrap:balance}
+h3{font-family:var(--display);font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:26px 0 8px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line);margin-top:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav button{flex:0 0 auto;font:inherit;font-weight:500;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.rules{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:18px 0}
+.rules ul{margin:6px 0 0;padding-left:20px} .rules li{margin:3px 0}
+.hook{display:inline-block;background:var(--hi);color:var(--hi-fg);font-family:var(--display);font-weight:700;padding:8px 12px;border-radius:6px;margin:10px 0 4px}
+.sub{color:var(--muted);margin:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+tr:last-child td{border-bottom:0} td:first-child{white-space:nowrap;font-family:var(--mono);font-size:13px}
+.promptbox{position:relative}
+pre{background:var(--code);color:var(--code-fg);font-family:var(--mono);font-size:12.5px;line-height:1.65;padding:16px;border-radius:10px;margin:0;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;font-weight:700;background:var(--hi);color:var(--hi-fg);border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+.cap{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap}
+.hooks{margin:0;padding-left:20px} .hooks li{margin:3px 0}
+.note{border-left:4px solid var(--warn);padding:6px 0 6px 12px;margin:10px 0;color:var(--fg)}
+.checks{list-style:none;padding:0;margin:0} .checks li{padding:4px 0}
+.checks input{margin-right:8px}
+.tag{font-family:var(--mono);font-size:12px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Kit Cerita Seedance</h1>
+  <p>5 cerita engagement 15 saat, siap dengan skrip shot, prompt Seedance 2.5, caption dan semakan kecacatan. Watak tetap: Ayah, Adik, Mama.</p>
+</header>
+<nav id="tabs" role="tablist" aria-label="Pilih cerita"></nav>
+
+<div class="rules">
+  <strong>Peraturan anti-kecacatan (semua klip)</strong>
+  <ul>
+    <li>Jangan suruh AI tulis teks. Sign, label dan kertas dibiar kosong; teks ditambah masa edit.</li>
+    <li>Satu ayat dialog, 6 patah perkataan atau kurang. Perkataan yang pernah salah sebut: rakam suara asing dan tampal.</li>
+    <li>Maksimum 2 orang dalam frame, satu aksi setiap shot, kamera statik atau slow push-in.</li>
+    <li>Tangan memegang objek besar sahaja; elak close-up jari menulis atau menaip.</li>
+    <li>Jana 3 variasi, pilih yang bersih. Lampirkan gambar rujukan Ayah (@image1), Adik (@image2), Mama (@image3).</li>
+    <li>Negative setiap prompt: no text, no letters, no logos, no watermark, no subtitles, no extra people, no extra fingers, no morphing, no flicker.</li>
+  </ul>
+</div>
+
+<main id="story"></main>
+</div>
+
+<script>
+const NEG = 'No text, no letters, no logos, no watermark, no subtitles, no extra people, no extra fingers, no morphing, no flicker, no face drift.';
+const STORIES = [
+{
+  tab:'1 Menu Ayah', title:'Menu Ayah', hook:'AYAH ORDER "SATAY"… YANG SAMPAI SALAD 🥗',
+  premise:'Ayah tunjuk menu tanpa baca. Adik baca betul-betul. Salad sampai.',
+  shots:[
+    ['0–4s','Ayah dan Adik duduk di meja restoran. Ayah yakin menunjuk kad menu kosong ke arah pelayan di luar frame. Adik pandang menu, kemudian Ayah.','—','"SATAY?" (sticker, saat 2)'],
+    ['4–8s','Adik tenang, bangga. Ayah beku di tengah menunjuk.','Adik: "Ayah, tu salad."','—'],
+    ['8–12s','Tangan pelayan letak pinggan salad. Close-up muka Ayah, mata terbeliak, hampa.','— (SFX "womp")','"SALAD" (sticker, saat 9)'],
+    ['12–15s','Adik senyum menang ke kamera. Ayah perlahan tunduk, kepala atas tangan. Slow push-in.','—','Logo + "Tanpa eja. Terus baca."']
+  ],
+  prompt:`Vertical 9:16, 15 seconds, realistic Malaysian family restaurant, warm natural light, steady medium shots. @image1 is Ayah (father), @image2 is Adik (7-year-old child). Keep faces, hair and clothes identical in every shot.
+0-4s: Ayah and Adik sit at a table. Ayah confidently points a finger at a blank closed menu card (no writing on it) toward an off-screen waiter, grinning. Adik looks at the menu, then at Ayah, eyebrows raised.
+4-8s: Adik, calm and proud, says in Malay with clear pronunciation: "Ayah, tu salad." Ayah freezes mid-point, smile fading.
+8-12s: A waiter's hand sets a plain plate of green salad on the table. Close-up of Ayah's face: eyes widen, deadpan disappointment.
+12-15s: Adik smiles smugly at the camera. Ayah slowly lowers his head onto his hand. Slow push-in.
+Audio: soft restaurant ambience, comedic "womp" sting at 10s. Only Adik speaks, one line.
+${NEG}`,
+  hooks:['Ayah order tanpa baca…','Pelayan pun tak tahan gelak 😂','Adik baca menu, Ayah kena salad'],
+  caption:`Order main tunjuk je, siapa pernah? 😂
+
+Anak dah pandai baca = menu pun ada auditor sendiri.
+
+Tag pasangan yang selalu order ikut agak 👇
+Korang team baca dulu ke team tunjuk terus?`,
+  tags:'#PantasBaca #MindaOptima #AyahDanAdik #LawakParenting',
+  pinned:'Sejak Adik pandai baca, menu restoran dia yang pegang 😄 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
+  watch:'Pinggan salad hanya hijau polos. Kad menu tiada tulisan. Tangan pelayan cuma masuk frame sekali.'
+},
+{
+  tab:'2 Garam vs Gula', title:'Garam vs Gula', hook:'AYAH MASAK SENDIRI… GARAM KE GULA? 🧂',
+  premise:'Ayah taburkan serbuk dari balang tanpa baca label. Adik baca.',
+  shots:[
+    ['0–4s','Dapur rumah terang. Ayah berapron menabur serbuk putih dari balang polos atas telur goreng sambil berhumming. Adik di atas bangku kecil, pegang sudu.','—','—'],
+    ['4–9s','Ayah rasa satu sudu. Muka berkerut, mata dipejam.','— (SFX "boing")','—'],
+    ['9–12s','Adik tengok balang, kemudian Ayah.','Adik: "Ayah, tu gula."','"GULA" (sticker pada balang)'],
+    ['12–15s','Ayah pandang kamera, pejam mata pasrah. Adik tepuk lengan Ayah.','—','Logo + "Tanpa eja. Terus baca."']
+  ],
+  prompt:`Vertical 9:16, 15 seconds, bright Malaysian home kitchen, medium two-shot, static camera with a slow push-in. @image1 is Ayah in an apron, @image2 is Adik standing on a small stool beside him. Keep faces and clothes identical.
+0-4s: Ayah confidently sprinkles white powder from a plain glass jar (blank label, no writing) over a fried egg in a pan, humming. Adik watches wide-eyed holding a spoon.
+4-9s: Ayah tastes a spoonful. His face scrunches, eyes squeezed shut, comedic grimace.
+9-12s: Adik looks at the blank jar, then at Ayah, and says calmly in Malay: "Ayah, tu gula."
+12-15s: Ayah looks at the camera and slowly closes his eyes in defeat. Adik pats his arm.
+Audio: sizzling pan, gentle kitchen ambience, small comedic "boing" at 5s. Only Adik speaks, one short line.
+${NEG}`,
+  hooks:['Ayah masak ikut agak…','Garam ke gula? Adik tahu 😭','Siapa suami yang masak tak baca label?'],
+  caption:`Masak ikut agak, hasilnya… 😭
+
+Adik baca label dulu sebelum Ayah rasa.
+
+Tag suami yang masak ikut firasat 👇
+Dapur rumah korang siapa yang jadi pemeriksa?`,
+  tags:'#PantasBaca #MindaOptima #AyahDanAdik #LawakParenting',
+  pinned:'Sejak Adik pandai baca, label balang dapur dia yang jaga 😄 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
+  watch:'Jari Ayah pegang balang, bukan menabur dengan jari halus. Label balang kosong. Telur dan serbuk jangan bertukar rupa antara shot.'
+},
+{
+  tab:'3 Zon Larangan', title:'Zon Larangan', hook:'AYAH PARKING DEPAN PAPAN… YANG DIA TAK BACA 🚗',
+  premise:'Ayah park selamba. Adik baca papan di tiang. Ayah patah balik.',
+  shots:[
+    ['0–4s','Dalam kereta. Ayah pusing stereng lancar, park, matikan enjin, senyum puas. Adik duduk sebelah, tali pinggang dipakai.','—','—'],
+    ['4–8s','Adik pandang luar tingkap ke papan tanda polos pada tiang, kemudian Ayah.','—','(tambah papan "DILARANG PARKING" masa edit)'],
+    ['8–11s','Senyum Ayah beku.','Adik: "Ayah, tu tulis dilarang parking."','—'],
+    ['11–15s','Ayah senyap hidupkan enjin, tukar gear, pandang kamera malu. Adik jongket bahu.','— (SFX "bonk")','Logo + "Tanpa eja. Terus baca."']
+  ],
+  prompt:`Vertical 9:16, 15 seconds, daytime Malaysian shop-lot street seen through a car windscreen and passenger window, stable shots. @image1 is Ayah driving, @image2 is Adik in the passenger seat wearing a seatbelt. Keep faces identical.
+0-4s: Interior front shot. Ayah turns the wheel smoothly, parks and switches off the engine with a satisfied smile.
+4-8s: Adik looks out of the window at a plain blank signboard (no writing at all) on a pole, then turns to Ayah.
+8-11s: Adik says in Malay, clear and gentle: "Ayah, tu tulis dilarang parking." Ayah's smile freezes.
+11-15s: Ayah silently restarts the engine, shifts gear, looks sheepishly at the camera. Adik shrugs with a tiny smile.
+Audio: engine start, soft street ambience, comedic "bonk" at 10s. One spoken line only.
+${NEG} No license plate characters, no shop signs with writing.`,
+  hooks:['Ayah park depan papan…','Papan tu tulis apa, Ayah?','Adik jadi GPS dan pegawai trafik 🚗'],
+  caption:`Park dulu, baca kemudian 😅
+
+Adik yang perasan papan tu.
+
+Tag kawan yang selalu park ikut hati 👇
+Korang team baca papan dulu ke team park dulu?`,
+  tags:'#PantasBaca #MindaOptima #AyahDanAdik #LawakParenting',
+  pinned:'Sejak Adik pandai baca, dia jadi pembaca papan tanda keluarga 😄 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
+  watch:'Latar kedai/papan: pastikan kabur tanpa tulisan. Plat kereta tiada huruf. Gerakan stereng dan gear jangan terlalu pantas.'
+},
+{
+  tab:'4 Bedtime', title:'Bedtime Cerita Ayah', hook:'AYAH BACA CERITA TIDUR… PENDEK 10 SAAT 📖',
+  premise:'Ayah mengantuk, selak muka surat laju. Adik perasan. Ayah tertidur dulu.',
+  shots:[
+    ['0–4s','Bilik tidur, lampu hangat. Ayah di tepi katil menguap dan selak buku bergambar laju. Adik berselimut, mata curiga.','—','—'],
+    ['4–8s','Adik duduk tegak.','Adik: "Ayah, tu muka surat dua."','—'],
+    ['8–12s','Ayah selak balik satu muka surat, baca dalam gumam mengantuk (tiada perkataan jelas), kelopak mata jatuh.','— (muzik kotak muzik)','—'],
+    ['12–15s','Adik pejam mata tenang. Kepala Ayah perlahan rebah ke bantal. Cahaya lampu malap sedikit.','— (dengkur halus saat 14)','Logo + "Tanpa eja. Terus baca."']
+  ],
+  prompt:`Vertical 9:16, 15 seconds, cozy Malaysian bedroom with a warm lamp, soft cinematic lighting, slow push-in. @image1 is Ayah sitting on the edge of the bed holding a picture book with illustrations only (no text on any page), @image2 is Adik in pyjamas under a blanket. Keep faces and clothes identical.
+0-4s: Ayah yawns and flips pages quickly. Adik watches with narrowed, suspicious eyes.
+4-8s: Adik sits up and says in Malay, clearly: "Ayah, tu muka surat dua." Ayah blinks, caught.
+8-12s: Ayah flips back one page and murmurs sleepily (no distinct words), eyelids drooping.
+12-15s: Adik closes his eyes peacefully. Ayah's head tilts slowly onto the pillow, asleep too. The lamp glow dims slightly.
+Audio: soft music-box tune, one spoken line, gentle snore at 14s.
+${NEG}`,
+  hooks:['Ayah baca cerita tidur… 10 saat','Siapa tertidur dulu daripada anak?','Adik tahu Ayah skip muka surat 😴'],
+  caption:`Baca cerita tidur, Ayah tidur dulu 😴
+
+Adik sempat kira muka surat yang Ayah skip.
+
+Tag mak ayah yang pernah tertidur dulu 👇
+Siapa yang selalu skip muka surat?`,
+  tags:'#PantasBaca #MindaOptima #AyahDanAdik #LawakParenting',
+  pinned:'Sejak Adik pandai baca, buku cerita tak boleh skip lagi 😄 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
+  watch:'Halaman buku bergambar sahaja, tiada tulisan. Tangan Ayah menyelak halaman; elak close-up jari. Jangan ada bayi atau orang ketiga dalam bilik.'
+},
+{
+  tab:'5 Jus Sudu', title:'Jus dan Sudu Kecil', hook:'AYAH TUANG IKUT FIRASAT… SUDU BESAR 🥄',
+  premise:'Versi selamat (tiada ubat). Ayah tuang jus ke senduk besar. Adik baca arahan.',
+  shots:[
+    ['0–4s','Dapur terang. Ayah tuang jus oren dari botol polos ke senduk besar sambil berhumming bangga.','—','—'],
+    ['4–8s','Adik tengok botol, kemudian Ayah.','Adik: "Ayah, tu tulis satu sudu kecil."','"1 SUDU KECIL" (sticker pada botol)'],
+    ['8–12s','Ayah pandang senduk, kemudian sudu teh kecil, muka kosong. Dia tukar sudu.','— (SFX "bonk")','—'],
+    ['12–15s','Adik minum dari sudu kecil, thumbs up. Ayah hembus lega.','—','Logo + "Tanpa eja. Terus baca."']
+  ],
+  prompt:`Vertical 9:16, 15 seconds, bright Malaysian home kitchen, static medium shot. @image1 is Ayah, @image2 is Adik. Keep faces and clothes identical.
+0-4s: Ayah pours orange juice from a plain bottle (blank label, no writing) into a very large ladle, humming proudly.
+4-8s: Adik looks at the bottle, then at Ayah, and says in Malay: "Ayah, tu tulis satu sudu kecil."
+8-12s: Ayah looks at the ladle, then at a tiny teaspoon, deadpan. He swaps them.
+12-15s: Adik sips from the small spoon and gives a thumbs up. Ayah exhales in relief.
+Audio: gentle kitchen ambience, comedic "bonk" at 9s. One spoken line only.
+${NEG}`,
+  hooks:['Ayah tuang ikut firasat…','Sudu besar vs sudu kecil 🥄','Adik baca arahan, Ayah tukar sudu'],
+  caption:`Sudu besar atau sudu kecil? Ayah: dua-dua boleh 😅
+
+Adik baca arahan dulu.
+
+Tag pasangan yang tak baca arahan 👇
+Korang team baca arahan atau team agak-agak?`,
+  tags:'#PantasBaca #MindaOptima #AyahDanAdik #LawakParenting',
+  pinned:'Sejak Adik pandai baca, arahan di rumah dia yang pegang 😄 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
+  watch:'Tema asal ubat sengaja ditukar kepada jus supaya selamat untuk polisi platform dan akaun parenting. Senduk besar dan sudu kecil mesti jelas beza saiz.'
+}
+];
+const CHECKS=['Tiada teks asing dalam frame (kecuali sticker yang ditambah masa edit)','Tangan dan jari normal, bibir sync dengan dialog','Muka Ayah dan Adik konsisten antara shot','Sebutan dialog lulus dengar; kalau ragu, tampal suara berasingan','Muka kanak-kanak AI: tiada data atau gambar sebenar anak pelajar digunakan','Pinned comment: ganti [ISI link] dengan pautan pendaftaran sebenar'];
+
+const tabs=document.getElementById('tabs'), box=document.getElementById('story');
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function section(label){return el('h3',null,label)}
+function render(i){
+  const s=STORIES[i]; box.replaceChildren();
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  box.append(el('h2',null,s.title), el('p','sub',s.premise), el('div','hook',s.hook));
+  box.append(section('Skrip shot'));
+  const w=el('div','tbl'), t=el('table'), hr=el('tr');
+  ['Masa','Visual','Suara','Teks atas skrin'].forEach(h=>hr.append(el('th',null,h)));
+  const th=el('thead');th.append(hr);t.append(th);const tb=el('tbody');
+  s.shots.forEach(r=>{const tr=el('tr');r.forEach(c=>tr.append(el('td',null,c)));tb.append(tr)});
+  t.append(tb);w.append(t);box.append(w);
+  box.append(section('Prompt Seedance 2.5'));
+  const pb=el('div','promptbox'), pre=el('pre',null,s.prompt), btn=el('button','copy','Salin');
+  btn.onclick=async()=>{try{await navigator.clipboard.writeText(s.prompt);btn.textContent='Disalin';}catch(e){const r=document.createRange();r.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent='Pilih & salin';}setTimeout(()=>btn.textContent='Salin',1800)};
+  pb.append(pre,btn);box.append(pb);
+  box.append(el('div','note','Semak sebelum guna: '+s.watch));
+  box.append(section('Caption'));
+  box.append(el('div','cap',s.caption+'\n\n'+s.tags));
+  box.append(section('3 variasi hook'));
+  const ol=el('ol','hooks');s.hooks.forEach(h=>ol.append(el('li',null,h)));box.append(ol);
+  box.append(section('Pinned comment'));
+  box.append(el('div','cap',s.pinned));
+  box.append(section('Semak sebelum publish'));
+  const ul=el('ul','checks');CHECKS.forEach((c,k)=>{const li=el('li'),id='c'+i+'_'+k,cb=el('input');cb.type='checkbox';cb.id=id;const lb=el('label',null,c);lb.htmlFor=id;li.append(cb,lb);ul.append(li)});
+  box.append(ul);
+  box.append(el('p','tag','Perlu isi: pautan pendaftaran [ISI link]. Visual: gambar rujukan Ayah, Adik, Mama. Waktu post: anggaran umum malam 8 hingga 10, semak Insights akaun sebenar.'));
+}
+STORIES.forEach((s,i)=>{const b=el('button',null,s.tab);b.setAttribute('role','tab');b.onclick=()=>render(i);tabs.append(b)});
+render(0);
+</script>
