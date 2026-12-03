@@ -2,9 +2,9 @@
 import calendar, datetime as dt
 Y=2027
 # xu=cuti umum, xg=cuti ganti, xt=cuti tambahan
-H={(1,1):'xu',(2,7):'xu',(2,8):'xg',(3,9):'xt',(3,10):'xu',(3,11):'xu',(3,12):'xt',(4,30):'xg',(5,1):'xu',(5,14):'xt',(5,17):'xu',
+H={(1,1):'xu',(2,5):'xg',(2,6):'xu',(2,7):'xu',(2,8):'xg',(3,9):'xt',(3,10):'xu',(3,11):'xu',(3,12):'xt',(4,30):'xg',(5,1):'xu',(5,14):'xt',(5,17):'xu',
    (6,7):'xu',(8,31):'xu',(9,16):'xu',(10,28):'xu',(12,10):'xg',(12,11):'xu',(12,24):'xg',(12,25):'xu'}
-SEN=[(1,"1","Jum","Tahun Baru","xu"),(2,"7","Ahd","Tahun Baru Cina","xu"),(2,"8","Isn","Cuti Ganti Tahun Baru Cina","xg"),
+SEN=[(1,"1","Jum","Tahun Baru","xu"),(2,"5","Jum","Cuti Ganti Tahun Baru Cina","xg"),(2,"6–7","Sab–Ahd","Tahun Baru Cina","xu"),(2,"8","Isn","Cuti Ganti Tahun Baru Cina","xg"),
  (3,"9","Sel","Cuti Tambahan Aidilfitri","xt"),(3,"10–11","Rab–Kha","Hari Raya Aidilfitri","xu"),(3,"12","Jum","Cuti Tambahan Aidilfitri","xt"),
  (4,"30","Jum","Cuti Ganti Hari Pekerja","xg"),(5,"1","Sab","Hari Pekerja","xu"),(5,"14","Jum","Cuti Tambahan Raya Haji","xt"),(5,"17","Isn","Hari Raya Aidiladha","xu"),
  (6,"7","Isn","Keputeraan Agong","xu"),(8,"31","Sel","Hari Kebangsaan","xu"),(9,"16","Kha","Hari Malaysia","xu"),(10,"28","Kha","Deepavali","xu"),
