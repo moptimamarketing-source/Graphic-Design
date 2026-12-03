@@ -61,6 +61,8 @@ pre{background:var(--code);color:var(--code-fg);font-family:var(--mono);font-siz
     <li>Jangan suruh AI tulis teks. Sign, label, menu dan kertas dibiar kosong; teks ditambah masa edit.</li>
     <li>Setiap dialog satu ayat, 6 patah perkataan atau kurang. Kalau sebutan lari, rakam suara asing dan tampal.</li>
     <li>Watak tambahan boleh, tapi setiap shot fokus pada 2 atau 3 orang sahaja. Satu aksi setiap shot, kamera statik atau slow push-in.</li>
+    <li>Kefahaman: niat watak disebut dengan kuat di awal, satu tempat sahaja, dan yang bercakap mesti nampak muka.</li>
+    <li>Emosi: setiap babak ada label perasaan dalam prompt, dan muzik bertukar lembut pada saat 16 untuk momen terharu.</li>
     <li>Tangan memegang objek besar sahaja; elak close-up jari menulis atau menaip.</li>
     <li>Jana 3 variasi, pilih yang bersih. Rupa watak boleh berbeza antara video; dalam satu klip ia patut kekal sama.</li>
     <li>Negative setiap prompt: no text, no letters, no logos, no watermark, no subtitles, no crowd, no extra fingers, no morphing, no flicker.</li>
@@ -114,128 +116,140 @@ Korang team baca dulu ke team tunjuk terus?`,
   watch:'Masalah v1: Adik tak pernah nampak satu frame dengan Ayah dan Mama, penonton tak tahu Ayah nak satay, dan satay Mama nampak macam untuk Ayah. v2 betulkan dengan satu shot lebar, susunan tempat duduk tetap, dan Ayah sebut "satay" dengan kuat. Semak: Adik dan Mama sentiasa sebelah-menyebelah, satay diletak di tengah antara mereka, menu tiada tulisan.'
 },
 {
-  tab:'2 Garam vs Gula', title:'Garam vs Gula', hook:'AYAH MASAK UNTUK MAMA… GARAM KE GULA? 🧂',
-  premise:'Ayah bangga hidang telur untuk Mama. Mama rasa dulu. Adik baca balang.',
+  tab:'2 Garam vs Gula', title:'Garam vs Gula', hook:'AYAH MASAK UNTUK MAMA… TAPI TAK BACA BALANG 🧂',
+  premise:'Ayah nak buat kejutan masak untuk Mama. Adik cuba tegur, Ayah tak dengar. Mama rasa, Ayah malu. Hujungnya Ayah sedar anak dia dah pandai baca, dan bangga.',
+  arc:'Teruja → ragu (Adik risau) → malu (Mama rasa) → terharu (Ayah bangga dengan Adik)',
   cast:'Ayah, Adik, Mama',
   shots:[
-    ['0–4s','Dapur terang. Ayah berapron menabur serbuk putih dari balang polos atas telur goreng sambil berhumming. Adik di atas bangku kecil pegang sudu.','—','—'],
-    ['4–8s','Ayah bangga hidang pinggan telur kepada Mama di meja makan, gaya chef.','—','"CHEF AYAH 👨‍🍳" (sticker)'],
-    ['8–12s','Mama rasa satu suap. Muka berkerut, cuba senyum sopan.','— (SFX "boing")','—'],
-    ['12–16s','Adik pegang balang, pandang Ayah.','Adik: "Ayah, tu gula."','"GULA" (sticker pada balang)'],
-    ['16–20s','Ayah rasa sendiri, mata terpejam. Mama dan Adik ketawa. Ayah pandang kamera pasrah.','—','Logo + "Tanpa eja. Terus baca."']
+    ['0–4s','Dapur. Ayah berapron, teruja, angkat kuali. Adik atas bangku kecil sebelah, tepuk tangan.','Ayah: "Hari ni Ayah masak untuk Mama!"','—'],
+    ['4–8s','Ayah tabur serbuk dari balang polos atas telur. Adik baca balang, muka risau, tarik lengan baju Ayah. Ayah senyum, "shh".','—','"Adik dah perasan… 😬" (sticker)'],
+    ['8–12s','Meja makan. Ayah hidang dengan bangga. Mama rasa satu suap, mata terbeliak, cuba senyum sopan.','— (SFX "boing")','—'],
+    ['12–16s','Adik angkat balang, pandang Ayah. Ayah rasa sendiri, muka berkerut. Mama ketawa kecil.','Adik: "Ayah, tu gula, bukan garam."','"GULA" (sticker pada balang)'],
+    ['16–20s','Muzik bertukar lembut. Ayah diam, pandang Adik, sedar anaknya dah boleh baca. Senyum bangga, peluk Adik. Mama senyum terharu.','Ayah: "Pandainya anak Ayah baca."','Logo + "Tanpa eja. Terus baca."']
   ],
-  prompt:()=>`Vertical 9:16, 20 seconds, bright Malaysian home kitchen and dining table, medium shots, static camera with slow push-ins.
+  prompt:()=>`Vertical 9:16, 20 seconds, realistic cinematic style, bright Malaysian home with an open kitchen next to the dining table, so both are in the same room. Warm natural light. Steady medium shots; every line of dialogue is spoken by a character whose face is clearly visible.
 Characters: ${AYAH} He wears a plain green apron over the t-shirt. ${ADIK} ${MAMA} ${KEEP}
-0-4s: Ayah confidently sprinkles white powder from a plain glass jar (blank label, no writing) over a fried egg in a pan, humming. Adik stands on a small stool beside him holding a spoon.
-4-8s: Ayah proudly serves the plate of fried egg to Mama at the dining table with a little chef bow.
-8-12s: Mama takes one bite. Her face scrunches, then she forces a polite smile.
-12-16s: Adik holds up the blank jar, looks at Ayah and says calmly in Malay: "Ayah, tu gula."
-16-20s: Ayah tastes the egg himself and squeezes his eyes shut. Mama and Adik laugh together. Ayah looks at the camera in defeat.
-Audio: sizzling pan, gentle home ambience, comedic "boing" at 10s, warm laughter at the end. Only Adik speaks, one short line.
+0-4s (excited): Medium shot in the kitchen. Ayah lifts a frying pan with a big proud grin and says in Malay: "Hari ni Ayah masak untuk Mama!" Adik stands on a small stool beside him, clapping happily.
+4-8s (doubt): Ayah grabs a plain glass jar (blank label, no writing), thinking it is salt, and sprinkles white powder over a fried egg. Adik looks closely at the jar, her smile fades into a worried face, and she tugs Ayah's sleeve. Ayah smiles and puts a finger to his lips, "shh".
+8-12s (suspense): At the dining table, Ayah proudly serves the plate to Mama. Mama takes one bite; her eyes go wide, then she forces a polite smile. Ayah waits hopefully.
+12-16s (embarrassed): Adik holds up the jar, looks at Ayah and says gently in Malay: "Ayah, tu gula, bukan garam." Ayah tastes the egg and squeezes his eyes shut. Mama covers her mouth, laughing softly.
+16-20s (touched, proud): The music turns soft and warm. Ayah goes quiet, looks at Adik, and slowly realises she just read the jar. His face softens into a proud, emotional smile. He hugs Adik and says warmly in Malay: "Pandainya anak Ayah baca." Mama watches with a touched smile. Slow push-in on the hug.
+Audio: kitchen sizzle, playful music for 0-15s, "boing" sound at 9s, then gentle warm piano from 16s. Exactly three spoken lines in order: Ayah, Adik, Ayah.
 ${NEG}`,
-  hooks:['Ayah masak untuk Mama…','Mama rasa dulu, Adik baca dulu 😭','Garam ke gula? Tanya yang pandai baca'],
-  caption:`Chef Ayah hidang telur istimewa… 😭
+  hooks:['Ayah masak untuk Mama… tapi tak baca balang','Garam ke gula? Adik dah tahu dari awal 😭','Masakan Ayah gagal, tapi Ayah dapat sesuatu yang lagi manis'],
+  caption:`Niat Ayah nak masak untuk Mama 😭
 
-Mama rasa. Adik baca label. Ayah terima nasib.
+Adik dah cuba tegur. Ayah cakap "shh".
+Mama rasa dulu. Ayah malu.
 
-Tag suami yang masak ikut firasat 👇
-Dapur rumah korang siapa yang jadi pemeriksa?`,
-  tags:'#PantasBaca #MindaOptima #AyahDanAdik #LawakParenting',
-  pinned:'Sejak Adik pandai baca, label balang dapur dia yang jaga 😄 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
-  watch:'Label balang kosong. Telur jangan bertukar rupa antara dapur dan meja. Reaksi Mama lucu tapi tidak menghina.'
+Tapi masa tu Ayah perasan: anak dia dah boleh baca sendiri 🥹
+
+Tag pasangan yang selalu masak ikut firasat 👇`,
+  tags:'#PantasBaca #MindaOptima #AyahDanAdik #AnakMembaca',
+  pinned:'Momen paling manis bukan telur tu, tapi bila dengar anak baca sendiri 🥹 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
+  watch:'Dapur dan meja makan mesti dalam satu ruang supaya penonton tak keliru tempat. Label balang kosong. Reaksi Mama lucu tapi tidak menghina. Pelukan hujung mesti jelas, inilah momen emosi.'
 },
 {
-  tab:'3 Zon Larangan', title:'Zon Larangan', hook:'AYAH PARKING DEPAN PAPAN… YANG DIA TAK BACA 🚗',
-  premise:'Ayah park selamba, Adik baca papan, Ayah buat tak tahu. Pengawal ketuk tingkap.',
+  tab:'3 Zon Larangan', title:'Zon Larangan', hook:'AYAH DAPAT PARKING DEPAN KEDAI… TERLALU BAGUS NAK JADI BENAR 🚗',
+  premise:'Ayah gembira dapat parking. Adik baca papan, Ayah tak percaya. Pengawal datang. Dalam perjalanan, Ayah sedar Adik yang selamatkan dia.',
+  arc:'Gembira → yakin → malu (pengawal) → bangga (Ayah puji Adik)',
   cast:'Ayah, Adik, Pengawal',
   shots:[
-    ['0–4s','Dalam kereta. Ayah pusing stereng, park, matikan enjin, senyum puas. Adik duduk sebelah, tali pinggang dipakai.','—','—'],
-    ['4–8s','Adik pandang luar tingkap ke papan tanda polos pada tiang.','—','(tambah papan "DILARANG PARKING" masa edit)'],
-    ['8–12s','Adik pusing ke Ayah. Ayah lambai tangan, tak kisah.','Adik: "Ayah, tu tulis dilarang parking."','—'],
-    ['12–16s','Ketukan pada tingkap Ayah. Pengawal senyum, tunjuk ke papan.','— (SFX "tok tok")','—'],
-    ['16–20s','Ayah senyum kelat, hidupkan enjin. Adik lambai kepada pengawal.','Ayah: "Okey, okey, gerak."','Logo + "Tanpa eja. Terus baca."']
+    ['0–4s','Dalam kereta. Ayah park depan kedai, tepuk stereng, gembira.','Ayah: "Yes! Parking depan kedai!"','—'],
+    ['4–8s','Adik pandang luar tingkap ke papan polos pada tiang, muka risau, pusing ke Ayah.','Adik: "Ayah, tu tulis dilarang parking."','(tambah papan "DILARANG PARKING" masa edit)'],
+    ['8–12s','Ayah ketawa kecil, lambai tangan, buka tali pinggang dengan yakin.','—','"Ayah tak percaya 🙄" (sticker)'],
+    ['12–16s','Tok tok di tingkap. Pengawal senyum mesra, tunjuk papan. Ayah terkaku, malu, tersenyum kelat.','— (SFX "tok tok")','—'],
+    ['16–20s','Kereta bergerak. Ayah pandang Adik, senyum bangga, usap kepala Adik. Adik tersenyum malu.','Ayah: "Nasib baik Adik pandai baca."','Logo + "Tanpa eja. Terus baca."']
   ],
-  prompt:()=>`Vertical 9:16, 20 seconds, daytime Malaysian shop-lot street seen from inside a car, stable shots.
-Characters: ${AYAH} He drives. ${ADIK} She sits in the passenger seat wearing a seatbelt. ${GUARD} ${KEEP}
-0-4s: Interior front shot. Ayah turns the wheel smoothly, parks and switches off the engine with a satisfied smile.
-4-8s: Adik looks out of her window at a plain blank signboard (no writing at all) on a pole.
-8-12s: Adik turns to Ayah and says in Malay, clearly: "Ayah, tu tulis dilarang parking." Ayah waves his hand casually, unbothered.
-12-16s: Knocking on Ayah's window. The security guard outside smiles politely and points toward the signboard. Ayah freezes.
-16-20s: Ayah gives an awkward smile, says in Malay: "Okey, okey, gerak." He restarts the engine. Adik waves cheerfully at the guard.
-Audio: engine sounds, soft street ambience, two clear knocks at 12s, comedic sting at 14s. Two spoken lines only: Adik, then Ayah.
+  prompt:()=>`Vertical 9:16, 20 seconds, realistic cinematic style, daytime Malaysian shop-lot street seen from inside a car. Stable shots; every line of dialogue is spoken by a character whose face is clearly visible.
+Characters: ${AYAH} He drives. ${ADIK} She sits in the front passenger seat wearing a seatbelt. ${GUARD} ${KEEP}
+0-4s (happy): Interior front shot of both. Ayah parks right in front of a shop, taps the steering wheel happily and says in Malay: "Yes! Parking depan kedai!"
+4-8s (worried): Adik looks out of her window at a plain blank signboard (no writing at all) on a pole. Her face turns worried. She turns to Ayah and says clearly in Malay: "Ayah, tu tulis dilarang parking."
+8-12s (overconfident): Ayah chuckles, waves his hand dismissively and unbuckles his seatbelt confidently.
+12-16s (embarrassed): Two knocks on Ayah's window. The security guard outside smiles kindly and points toward the signboard. Ayah freezes, then gives an awkward, embarrassed smile.
+16-20s (proud, warm): The car is moving again. Ayah glances at Adik, his face softening into a proud smile. He gently pats her head and says warmly in Malay: "Nasib baik Adik pandai baca." Adik smiles shyly. Soft golden light.
+Audio: engine sounds, street ambience, playful music for 0-15s, two clear knocks at 12s, then gentle warm music from 16s. Exactly three spoken lines in order: Ayah, Adik, Ayah.
 ${NEG} No license plate characters, no shop signs with writing.`,
-  hooks:['Ayah park depan papan…','Ayah buat tak tahu, pengawal tahu 😅','Papan tu tulis apa, Ayah?'],
-  caption:`Park dulu, baca kemudian 😅
+  hooks:['Ayah dapat parking depan kedai…','Adik dah baca papan, Ayah tak percaya 😅','Nasib baik ada anak yang pandai baca'],
+  caption:`Parking depan kedai? Terlalu bagus nak jadi benar 😅
 
-Adik dah baca papan tu. Ayah tak percaya. Pengawal pun datang.
+Adik dah baca papan tu. Ayah tak percaya.
+Pengawal pun datang ketuk tingkap.
 
-Tag kawan yang selalu park ikut hati 👇
+Dalam kereta, Ayah cuma mampu cakap: nasib baik Adik pandai baca 🥹
+
 Korang team baca papan dulu ke team park dulu?`,
-  tags:'#PantasBaca #MindaOptima #AyahDanAdik #LawakParenting',
-  pinned:'Sejak Adik pandai baca, dia jadi pembaca papan tanda keluarga 😄 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
-  watch:'Papan, plat kereta dan kedai tiada tulisan. Baju pengawal tiada lencana bertulis. Pengawal mesra, bukan marah.'
+  tags:'#PantasBaca #MindaOptima #AyahDanAdik #AnakMembaca',
+  pinned:'Sejak Adik pandai baca, dia jadi penyelamat keluarga 😄 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
+  watch:'Papan, plat kereta dan kedai tiada tulisan. Pengawal mesra, bukan marah. Shot hujung mesti tunjuk kereta bergerak dan Ayah usap kepala Adik dengan jelas.'
 },
 {
-  tab:'4 Bedtime', title:'Bedtime Cerita Ayah', hook:'AYAH BACA CERITA TIDUR… SIAPA TIDUR DULU? 📖',
-  premise:'Ayah selak laju, Adik perasan, Ayah tertidur. Adik baca sendiri. Mama jenguk.',
+  tab:'4 Bedtime', title:'Bedtime Cerita Ayah', hook:'AYAH PENAT, SKIP MUKA SURAT… TAPI ADIK BACA SENDIRI 🥹',
+  premise:'Ayah balik kerja penat, cuba bacakan cerita tapi skip. Adik perasan. Ayah tertidur. Adik bacakan untuk Ayah. Ayah terjaga dan terharu.',
+  arc:'Penat → kantoi (lucu) → sunyi (Ayah tidur) → terharu (Adik baca untuk Ayah)',
   cast:'Ayah, Adik, Mama',
   shots:[
-    ['0–4s','Bilik tidur, lampu hangat. Ayah di tepi katil menguap, selak buku bergambar laju. Adik berselimut, mata curiga.','—','—'],
-    ['4–8s','Adik duduk tegak.','Adik: "Ayah, tu muka surat dua."','—'],
-    ['8–12s','Ayah selak balik, membaca dalam gumam mengantuk, kepala terlentok ke bantal, tertidur.','— (dengkur halus)','—'],
-    ['12–16s','Adik ambil buku dari tangan Ayah, baca sendiri dengan senyap, bibir bergerak perlahan.','— (kotak muzik)','"Adik ambil alih 📖" (sticker)'],
-    ['16–20s','Mama jenguk di pintu. Adik letak jari di bibir. Mama senyum, geleng kepala, selimutkan Ayah.','—','Logo + "Tanpa eja. Terus baca."']
+    ['0–4s','Bilik tidur, lampu hangat. Ayah masih berkemeja kerja, penat. Adik hulur buku bergambar, mata bersinar.','Adik: "Ayah, bacakan cerita!"','—'],
+    ['4–8s','Ayah menguap, selak muka surat laju. Adik kecilkan mata, curiga.','Adik: "Ayah, tu muka surat dua."','"Kantoi 😆" (sticker)'],
+    ['8–12s','Ayah selak balik, membaca perlahan dalam gumam, mata tertutup, tertidur bersandar di kepala katil.','— (dengkur halus)','—'],
+    ['12–16s','Adik ambil buku perlahan, duduk sebelah Ayah, membaca dengan suara lembut sambil jari ikut gambar.','— (suara baca lembut, tiada perkataan jelas)','"Adik bacakan untuk Ayah 📖" (sticker)'],
+    ['16–20s','Ayah buka mata perlahan, dengar Adik membaca. Mata Ayah berkaca, senyum terharu. Mama di pintu tersentuh.','Ayah (berbisik): "Pandainya anak Ayah."','Logo + "Tanpa eja. Terus baca."']
   ],
-  prompt:()=>`Vertical 9:16, 20 seconds, cozy Malaysian bedroom with a warm lamp, soft cinematic lighting, slow push-ins.
-Characters: ${AYAH} He sits on the edge of the bed holding a picture book with illustrations only (no text on any page). ${ADIK_PJ} She lies under a blanket. ${MAMA} ${KEEP}
-0-4s: Ayah yawns and flips pages quickly. Adik watches with narrowed, suspicious eyes.
-4-8s: Adik sits up and says in Malay, clearly: "Ayah, tu muka surat dua." Ayah blinks, caught.
-8-12s: Ayah flips back one page and murmurs sleepily (no distinct words), then his head tilts onto the pillow and he falls asleep, softly snoring.
-12-16s: Adik gently takes the book from Ayah's hands and reads it quietly to herself, lips moving softly, no audible words.
-16-20s: Mama peeks in through the doorway. Adik puts a finger to her lips. Mama smiles, shakes her head and pulls the blanket over Ayah.
-Audio: soft music-box tune throughout, one spoken line from Adik, gentle snoring from 10s.
+  prompt:()=>`Vertical 9:16, 20 seconds, realistic cinematic style, cozy Malaysian bedroom with a warm bedside lamp, soft golden lighting, slow gentle camera movement. Every line of dialogue is spoken by a character whose face is clearly visible.
+Characters: ${AYAH} Tonight he still wears a plain light-grey work shirt and looks tired. ${ADIK_PJ} ${MAMA} ${KEEP}
+0-4s (eager): Ayah sits down heavily on the edge of the bed, tired. Adik, under a blanket, eagerly holds up a picture book with illustrations only (no text on any page) and says excitedly in Malay: "Ayah, bacakan cerita!"
+4-8s (caught, funny): Ayah yawns and flips several pages quickly. Adik narrows her eyes and says in Malay: "Ayah, tu muka surat dua." Ayah gives a guilty little smile.
+8-12s (quiet): Ayah flips back and murmurs sleepily (no distinct words). His eyes close and he falls asleep sitting against the headboard, softly snoring.
+12-16s (tender): Adik gently takes the book, sits up beside Ayah and reads aloud softly to him, her finger following the pictures, soft murmuring voice with no distinct words.
+16-20s (emotional): Ayah slowly opens his eyes and listens. His eyes become glassy and he smiles, deeply touched. He whispers in Malay: "Pandainya anak Ayah." Mama stands in the doorway, hand on her heart, smiling. Slow push-in on Ayah's face.
+Audio: soft music-box tune, gentle snoring from 9s to 15s, then soft emotional piano from 16s. Exactly three clear spoken lines in order: Adik, Adik, Ayah (whispered).
 ${NEG}`,
-  hooks:['Ayah baca cerita tidur…','Siapa tertidur dulu daripada anak? 😴','Akhirnya Adik yang baca untuk diri sendiri'],
-  caption:`Baca cerita tidur, Ayah tidur dulu 😴
+  hooks:['Ayah penat, skip muka surat…','Ayah tertidur, Adik yang bacakan 🥹','Momen yang semua mak ayah tunggu'],
+  caption:`Ayah balik kerja penat, cuba juga bacakan cerita 😴
 
-Adik sambung baca sendiri. Mama tolong selimutkan Ayah.
+Skip muka surat, kantoi.
+Tertidur, lagi sekali kantoi.
 
-Tag mak ayah yang pernah tertidur dulu 👇
-Rumah korang siapa yang selalu tidur dulu?`,
-  tags:'#PantasBaca #MindaOptima #AyahDanAdik #LawakParenting',
-  pinned:'Sejak Adik pandai baca, buku cerita tak boleh skip lagi 😄 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
-  watch:'Halaman buku bergambar sahaja. Buku mesti berpindah tangan dengan jelas (Ayah ke Adik). Mama hanya di pintu, bukan duduk atas katil.'
+Tapi bila buka mata, Adik yang sedang bacakan untuk Ayah 🥹
+
+Mak ayah, momen macam ni pernah jadi kat rumah korang?`,
+  tags:'#PantasBaca #MindaOptima #AyahDanAdik #AnakMembaca',
+  pinned:'Satu hari nanti, anak yang bacakan untuk kita 🥹 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
+  watch:'Halaman buku bergambar sahaja. Buku mesti berpindah tangan dengan jelas. Mata Ayah berkaca tapi tidak menangis teresak. Mama hanya di pintu.'
 },
 {
-  tab:'5 Jus Sudu', title:'Jus dan Sudu Kecil', hook:'AYAH TUANG IKUT FIRASAT… ATOK LAGI LEGEND 🥄',
-  premise:'Ayah tuang jus ke senduk besar, Adik baca arahan, Ayah tukar sudu. Twist: Atok minum terus dari senduk.',
+  tab:'5 Jus Sudu', title:'Jus dan Sudu Kecil', hook:'AYAH TUANG IKUT FIRASAT… ATOK LAGI PARAH 🥄',
+  premise:'Ayah tuang jus ke senduk besar, Adik baca arahan. Atok pun buat salah yang sama. Adik bacakan untuk Atok, dan Atok terharu cucu dah pandai baca.',
+  arc:'Bangga → malu (Ayah) → lucu (Atok) → terharu (Atok bangga dengan cucu)',
   cast:'Ayah, Adik, Atok',
   shots:[
-    ['0–4s','Dapur terang. Ayah tuang jus oren dari botol polos ke senduk besar sambil berhumming bangga.','—','—'],
-    ['4–8s','Adik tengok botol, kemudian Ayah.','Adik: "Ayah, tu tulis satu sudu kecil."','"1 SUDU KECIL" (sticker pada botol)'],
-    ['8–12s','Ayah pandang senduk, kemudian sudu teh kecil. Muka kosong. Dia tukar sudu dan suap Adik.','— (SFX "bonk")','—'],
-    ['12–16s','Atok masuk, ambil senduk besar penuh jus, minum terus dengan puas.','—','—'],
-    ['16–20s','Ayah dan Adik terkejut pandang Atok. Atok angkat bahu.','Atok: "Atok pun tak baca."','Logo + "Tanpa eja. Terus baca."']
+    ['0–4s','Dapur pagi. Ayah tuang jus oren dari botol polos ke senduk besar, bangga.','Ayah: "Jus istimewa untuk Adik!"','—'],
+    ['4–8s','Adik tengok botol, tarik baju Ayah.','Adik: "Ayah, tu tulis satu sudu kecil."','"1 SUDU KECIL" (sticker pada botol)'],
+    ['8–12s','Ayah pandang senduk, kemudian sudu kecil, malu. Tukar sudu, suap Adik.','— (SFX "bonk")','—'],
+    ['12–16s','Atok masuk, ambil senduk besar, nak minum terus. Adik cepat-cepat tunjuk botol pada Atok, Atok berhenti, terkejut.','—','"Atok pun sama 😂" (sticker)'],
+    ['16–20s','Atok pandang Adik, mata berkaca, senyum bangga, usap kepala cucu. Ayah ketawa kecil.','Atok: "Cucu Atok dah pandai baca."','Logo + "Tanpa eja. Terus baca."']
   ],
-  prompt:()=>`Vertical 9:16, 20 seconds, bright Malaysian home kitchen, static medium shots.
+  prompt:()=>`Vertical 9:16, 20 seconds, realistic cinematic style, bright Malaysian home kitchen in the morning, steady medium shots, all in the same kitchen. Every line of dialogue is spoken by a character whose face is clearly visible.
 Characters: ${AYAH} ${ADIK} ${ATOK} ${KEEP}
-0-4s: Ayah pours orange juice from a plain bottle (blank label, no writing) into a very large ladle, humming proudly.
-4-8s: Adik looks at the bottle, then at Ayah, and says in Malay: "Ayah, tu tulis satu sudu kecil."
-8-12s: Ayah looks at the ladle, then at a tiny teaspoon, deadpan. He swaps them and feeds Adik a small spoonful.
-12-16s: Atok walks in, picks up the big ladle full of juice and happily drinks it in one go.
-16-20s: Ayah and Adik stare at Atok, shocked. Atok shrugs and says in Malay with a cheeky grin: "Atok pun tak baca."
-Audio: gentle kitchen ambience, comedic "bonk" at 9s, satisfied "ahh" from Atok at 15s. Two spoken lines only: Adik, then Atok.
+0-4s (proud): Ayah pours orange juice from a plain bottle (blank label, no writing) into a very large ladle and says proudly in Malay: "Jus istimewa untuk Adik!"
+4-8s (helpful): Adik looks at the bottle, tugs Ayah's shirt and says clearly in Malay: "Ayah, tu tulis satu sudu kecil."
+8-12s (embarrassed): Ayah looks at the huge ladle, then at a tiny teaspoon, embarrassed. He swaps them and gently feeds Adik a small spoonful.
+12-16s (funny): Atok walks in, picks up the big ladle full of juice and is about to drink it all. Adik quickly holds the bottle up to Atok and points at it. Atok stops, surprised.
+16-20s (emotional): Atok looks at Adik, his eyes turning glassy, and smiles with deep pride. He strokes her head and says warmly in Malay: "Cucu Atok dah pandai baca." Ayah laughs softly behind them. Slow push-in on Atok and Adik.
+Audio: morning kitchen ambience, playful music for 0-15s, "bonk" sound at 9s, then gentle warm music from 16s. Exactly three spoken lines in order: Ayah, Adik, Atok.
 ${NEG}`,
-  hooks:['Ayah tuang ikut firasat…','Sudu besar vs sudu kecil 🥄','Atok pun tak baca 😂'],
-  caption:`Sudu besar atau sudu kecil? Ayah: agak je 😅
+  hooks:['Ayah tuang ikut firasat…','Atok pun hampir buat salah yang sama 😂','Atok terharu bila cucu baca sendiri'],
+  caption:`Ayah tuang jus pakai senduk 😅
 
-Adik baca arahan. Ayah tukar sudu. Atok… lain cerita.
+Adik baca arahan, Ayah tukar sudu.
+Atok masuk… hampir buat benda sama.
 
-Tag ahli keluarga yang tak pernah baca arahan 👇
-Rumah korang siapa paling legend?`,
-  tags:'#PantasBaca #MindaOptima #AyahDanAdik #LawakParenting',
-  pinned:'Sejak Adik pandai baca, arahan di rumah dia yang pegang 😄 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
-  watch:'Versi jus sengaja (bukan ubat) supaya selamat untuk polisi platform. Senduk besar dan sudu kecil mesti jelas beza saiz. Atok minum dengan gembira, jangan tersedak.'
+Tapi bila cucu bacakan untuk dia, Atok terus terharu 🥹
+
+Tag ahli keluarga yang tak pernah baca arahan 👇`,
+  tags:'#PantasBaca #MindaOptima #AtokDanCucu #AnakMembaca',
+  pinned:'Bagi Atok, cucu pandai baca tu hadiah paling besar 🥹 Nak anak pandai baca dengan Teknik Artikulasi, tanpa hafal suku kata? Daftar di sini: [ISI link]',
+  watch:'Versi jus sengaja (bukan ubat). Senduk besar dan sudu kecil jelas beza saiz. Atok tak sempat minum dari senduk, Adik halang dulu. Mata Atok berkaca, tidak menangis teresak.'
 }
 ];
 const CHECKS=['Tiada teks asing dalam frame (kecuali sticker yang ditambah masa edit)','Tangan dan jari normal, bibir sync dengan dialog','Dalam klip ini muka setiap watak kekal sama','Dialog betul orang: yang bercakap ialah watak yang ditulis','Sebutan dialog lulus dengar; kalau ragu, tampal suara berasingan','Pinned comment: ganti [ISI link] dengan pautan pendaftaran sebenar'];
@@ -246,7 +260,7 @@ function section(label){return el('h3',null,label)}
 function render(i){
   const s=STORIES[i], prompt=s.prompt(); box.replaceChildren();
   [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
-  box.append(el('h2',null,s.title), el('p','sub',s.premise), el('p','cast','Watak: '+s.cast), el('div','hook',s.hook));
+  box.append(el('h2',null,s.title), el('p','sub',s.premise), el('p','cast','Watak: '+s.cast)); if(s.arc) box.append(el('p','cast','Perjalanan emosi: '+s.arc)); box.append(el('div','hook',s.hook));
   box.append(section('Skrip shot · 20 saat'));
   const w=el('div','tbl'), t=el('table'), hr=el('tr');
   ['Masa','Visual','Suara','Teks atas skrin'].forEach(h=>hr.append(el('th',null,h)));
