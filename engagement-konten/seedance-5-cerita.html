@@ -50,7 +50,7 @@ pre{background:var(--code);color:var(--code-fg);font-family:var(--mono);font-siz
 <div class="wrap">
 <header>
   <h1>Kit Cerita Seedance</h1>
-  <p>5 cerita engagement 15 saat, siap dengan skrip shot, prompt Seedance 2.5, caption dan semakan kecacatan. Watak tetap: Ayah, Adik, Mama.</p>
+  <p>5 cerita engagement 15 saat, siap dengan skrip shot, prompt Seedance 2.5, caption dan semakan kecacatan. Watak diterangkan dalam teks setiap prompt, tanpa gambar rujukan.</p>
 </header>
 <nav id="tabs" role="tablist" aria-label="Pilih cerita"></nav>
 
@@ -61,7 +61,7 @@ pre{background:var(--code);color:var(--code-fg);font-family:var(--mono);font-siz
     <li>Satu ayat dialog, 6 patah perkataan atau kurang. Perkataan yang pernah salah sebut: rakam suara asing dan tampal.</li>
     <li>Maksimum 2 orang dalam frame, satu aksi setiap shot, kamera statik atau slow push-in.</li>
     <li>Tangan memegang objek besar sahaja; elak close-up jari menulis atau menaip.</li>
-    <li>Jana 3 variasi, pilih yang bersih. Lampirkan gambar rujukan Ayah (@image1), Adik (@image2), Mama (@image3).</li>
+    <li>Jana 3 variasi, pilih yang bersih. Tiada gambar rujukan: deskripsi watak dalam prompt kekalkan watak sama dalam satu klip. Antara video lain, rupa watak boleh berbeza sikit.</li>
     <li>Negative setiap prompt: no text, no letters, no logos, no watermark, no subtitles, no extra people, no extra fingers, no morphing, no flicker.</li>
   </ul>
 </div>
@@ -71,6 +71,9 @@ pre{background:var(--code);color:var(--code-fg);font-family:var(--mono);font-siz
 
 <script>
 const NEG = 'No text, no letters, no logos, no watermark, no subtitles, no extra people, no extra fingers, no morphing, no flicker, no face drift.';
+const AYAH = 'Ayah: a friendly Malay man in his mid-30s, short black hair, neat short beard, wearing a plain navy-blue t-shirt.';
+const ADIK = 'Adik: a cheerful Malay girl about 7 years old, round face, black hair in a single ponytail, wearing a plain yellow t-shirt.';
+const ADIK_PJ = 'Adik: a cheerful Malay girl about 7 years old, round face, black hair in a single ponytail, wearing plain light-blue pyjamas.';
 const STORIES = [
 {
   tab:'1 Menu Ayah', title:'Menu Ayah', hook:'AYAH ORDER "SATAY"… YANG SAMPAI SALAD 🥗',
@@ -81,7 +84,7 @@ const STORIES = [
     ['8–12s','Tangan pelayan letak pinggan salad. Close-up muka Ayah, mata terbeliak, hampa.','— (SFX "womp")','"SALAD" (sticker, saat 9)'],
     ['12–15s','Adik senyum menang ke kamera. Ayah perlahan tunduk, kepala atas tangan. Slow push-in.','—','Logo + "Tanpa eja. Terus baca."']
   ],
-  prompt:`Vertical 9:16, 15 seconds, realistic Malaysian family restaurant, warm natural light, steady medium shots. @image1 is Ayah (father), @image2 is Adik (7-year-old child). Keep faces, hair and clothes identical in every shot.
+  prompt:`Vertical 9:16, 15 seconds, realistic Malaysian family restaurant, warm natural light, steady medium shots. Characters: ${AYAH} ${ADIK} Keep both characters' faces, hair and clothes identical in every shot.
 0-4s: Ayah and Adik sit at a table. Ayah confidently points a finger at a blank closed menu card (no writing on it) toward an off-screen waiter, grinning. Adik looks at the menu, then at Ayah, eyebrows raised.
 4-8s: Adik, calm and proud, says in Malay with clear pronunciation: "Ayah, tu salad." Ayah freezes mid-point, smile fading.
 8-12s: A waiter's hand sets a plain plate of green salad on the table. Close-up of Ayah's face: eyes widen, deadpan disappointment.
@@ -108,7 +111,7 @@ Korang team baca dulu ke team tunjuk terus?`,
     ['9–12s','Adik tengok balang, kemudian Ayah.','Adik: "Ayah, tu gula."','"GULA" (sticker pada balang)'],
     ['12–15s','Ayah pandang kamera, pejam mata pasrah. Adik tepuk lengan Ayah.','—','Logo + "Tanpa eja. Terus baca."']
   ],
-  prompt:`Vertical 9:16, 15 seconds, bright Malaysian home kitchen, medium two-shot, static camera with a slow push-in. @image1 is Ayah in an apron, @image2 is Adik standing on a small stool beside him. Keep faces and clothes identical.
+  prompt:`Vertical 9:16, 15 seconds, bright Malaysian home kitchen, medium two-shot, static camera with a slow push-in. Characters: ${AYAH} He wears a plain green apron over the t-shirt. ${ADIK} She stands on a small stool beside him. Keep both characters' faces, hair and clothes identical in every shot.
 0-4s: Ayah confidently sprinkles white powder from a plain glass jar (blank label, no writing) over a fried egg in a pan, humming. Adik watches wide-eyed holding a spoon.
 4-9s: Ayah tastes a spoonful. His face scrunches, eyes squeezed shut, comedic grimace.
 9-12s: Adik looks at the blank jar, then at Ayah, and says calmly in Malay: "Ayah, tu gula."
@@ -135,7 +138,7 @@ Dapur rumah korang siapa yang jadi pemeriksa?`,
     ['8–11s','Senyum Ayah beku.','Adik: "Ayah, tu tulis dilarang parking."','—'],
     ['11–15s','Ayah senyap hidupkan enjin, tukar gear, pandang kamera malu. Adik jongket bahu.','— (SFX "bonk")','Logo + "Tanpa eja. Terus baca."']
   ],
-  prompt:`Vertical 9:16, 15 seconds, daytime Malaysian shop-lot street seen through a car windscreen and passenger window, stable shots. @image1 is Ayah driving, @image2 is Adik in the passenger seat wearing a seatbelt. Keep faces identical.
+  prompt:`Vertical 9:16, 15 seconds, daytime Malaysian shop-lot street seen through a car windscreen and passenger window, stable shots. Characters: ${AYAH} He drives. ${ADIK} She sits in the passenger seat wearing a seatbelt. Keep both characters' faces, hair and clothes identical in every shot.
 0-4s: Interior front shot. Ayah turns the wheel smoothly, parks and switches off the engine with a satisfied smile.
 4-8s: Adik looks out of the window at a plain blank signboard (no writing at all) on a pole, then turns to Ayah.
 8-11s: Adik says in Malay, clear and gentle: "Ayah, tu tulis dilarang parking." Ayah's smile freezes.
@@ -162,11 +165,11 @@ Korang team baca papan dulu ke team park dulu?`,
     ['8–12s','Ayah selak balik satu muka surat, baca dalam gumam mengantuk (tiada perkataan jelas), kelopak mata jatuh.','— (muzik kotak muzik)','—'],
     ['12–15s','Adik pejam mata tenang. Kepala Ayah perlahan rebah ke bantal. Cahaya lampu malap sedikit.','— (dengkur halus saat 14)','Logo + "Tanpa eja. Terus baca."']
   ],
-  prompt:`Vertical 9:16, 15 seconds, cozy Malaysian bedroom with a warm lamp, soft cinematic lighting, slow push-in. @image1 is Ayah sitting on the edge of the bed holding a picture book with illustrations only (no text on any page), @image2 is Adik in pyjamas under a blanket. Keep faces and clothes identical.
+  prompt:`Vertical 9:16, 15 seconds, cozy Malaysian bedroom with a warm lamp, soft cinematic lighting, slow push-in. Characters: ${AYAH} He sits on the edge of the bed holding a picture book with illustrations only (no text on any page). ${ADIK_PJ} She lies under a blanket. Keep both characters' faces, hair and clothes identical in every shot.
 0-4s: Ayah yawns and flips pages quickly. Adik watches with narrowed, suspicious eyes.
 4-8s: Adik sits up and says in Malay, clearly: "Ayah, tu muka surat dua." Ayah blinks, caught.
 8-12s: Ayah flips back one page and murmurs sleepily (no distinct words), eyelids drooping.
-12-15s: Adik closes his eyes peacefully. Ayah's head tilts slowly onto the pillow, asleep too. The lamp glow dims slightly.
+12-15s: Adik closes her eyes peacefully. Ayah's head tilts slowly onto the pillow, asleep too. The lamp glow dims slightly.
 Audio: soft music-box tune, one spoken line, gentle snore at 14s.
 ${NEG}`,
   hooks:['Ayah baca cerita tidur… 10 saat','Siapa tertidur dulu daripada anak?','Adik tahu Ayah skip muka surat 😴'],
@@ -189,7 +192,7 @@ Siapa yang selalu skip muka surat?`,
     ['8–12s','Ayah pandang senduk, kemudian sudu teh kecil, muka kosong. Dia tukar sudu.','— (SFX "bonk")','—'],
     ['12–15s','Adik minum dari sudu kecil, thumbs up. Ayah hembus lega.','—','Logo + "Tanpa eja. Terus baca."']
   ],
-  prompt:`Vertical 9:16, 15 seconds, bright Malaysian home kitchen, static medium shot. @image1 is Ayah, @image2 is Adik. Keep faces and clothes identical.
+  prompt:`Vertical 9:16, 15 seconds, bright Malaysian home kitchen, static medium shot. Characters: ${AYAH} ${ADIK} Keep both characters' faces, hair and clothes identical in every shot.
 0-4s: Ayah pours orange juice from a plain bottle (blank label, no writing) into a very large ladle, humming proudly.
 4-8s: Adik looks at the bottle, then at Ayah, and says in Malay: "Ayah, tu tulis satu sudu kecil."
 8-12s: Ayah looks at the ladle, then at a tiny teaspoon, deadpan. He swaps them.
@@ -237,7 +240,7 @@ function render(i){
   box.append(section('Semak sebelum publish'));
   const ul=el('ul','checks');CHECKS.forEach((c,k)=>{const li=el('li'),id='c'+i+'_'+k,cb=el('input');cb.type='checkbox';cb.id=id;const lb=el('label',null,c);lb.htmlFor=id;li.append(cb,lb);ul.append(li)});
   box.append(ul);
-  box.append(el('p','tag','Perlu isi: pautan pendaftaran [ISI link]. Visual: gambar rujukan Ayah, Adik, Mama. Waktu post: anggaran umum malam 8 hingga 10, semak Insights akaun sebenar.'));
+  box.append(el('p','tag','Perlu isi: pautan pendaftaran [ISI link]. Visual: watak dijana dari deskripsi teks, tanpa gambar rujukan. Waktu post: anggaran umum malam 8 hingga 10, semak Insights akaun sebenar.'));
 }
 STORIES.forEach((s,i)=>{const b=el('button',null,s.tab);b.setAttribute('role','tab');b.onclick=()=>render(i);tabs.append(b)});
 render(0);

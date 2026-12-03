@@ -1,7 +1,7 @@
 # 5 Cerita Engagement Baru — Prompt Seedance 2.5 (15 saat, 9:16)
 
 Formula (sama macam 14 cerita sedia ada): Ayah buat sesuatu tanpa baca → Adik (pandai baca) kantoi-kan → Ayah kena balik → hook komen "team mana?".
-Watak tetap: **Ayah**, **Adik**, **Mama** — letak gambar rujukan sebagai `@image1` (Ayah), `@image2` (Adik), `@image3` (Mama) dalam setiap generate supaya muka konsisten.
+Versi terkini (tanpa gambar rujukan, watak dalam teks): lihat seedance-5-cerita.html.
 
 ## Peraturan anti-kecacatan (guna untuk SEMUA klip)
 Berdasarkan masalah dalam nota folder lama:
