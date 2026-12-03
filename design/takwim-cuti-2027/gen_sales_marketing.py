@@ -25,7 +25,7 @@ def month(m):
             c=H.get((m,d)) or ("fr" if i>=5 else "")
             cells+=f'<i class="{c}"><span>{d}</span></i>'
     n=sum(W(k,v) for k,v in H.items() if k[0]==m)
-    return f'<div class="m"><h3>{BLN[m-1]}{f"<em>{fmt(n)} hari</em>" if n else ""}</h3><div class="g">{hd}{cells}</div></div>'
+    return f'<div class="m"><h3>{BLN[m-1]}</h3><div class="g">{hd}{cells}</div></div>'
 rows="".join(f'<li class="{c}"><span class="dt"><strong>{d}</strong> {BS[m-1]}</span><span class="nm">{n}</span><span class="hr">{h}</span></li>' for m,d,h,n,c in SEN)
 tot=sum(W(k,v) for k,v in H.items())
 html=f'''<!doctype html><html><head><meta charset="utf-8">
@@ -68,7 +68,7 @@ li.xg .dt strong{{color:var(--cg)}}li.xt .dt strong{{color:var(--ct)}}li.xk .dt 
 <div class="leg"><span><i class="dot xu"></i>Cuti Umum</span><span><i class="dot xg"></i>Cuti Ganti</span><span><i class="dot xt"></i>Cuti Tambahan</span>
 <span><i class="dot fr"></i>Sabtu / Ahad (cuti mingguan)</span></div></header>
 <main><div class="cals">{"".join(month(m) for m in range(1,13))}</div>
-<aside><h2>Senarai Cuti {Y}</h2><div class="tot"><b>{fmt(tot)}</b> hari cuti setahun</div><ul>{rows}</ul>
-<div class="note">Cuti umum yang jatuh pada Sabtu/Ahad tidak dikira — diganti dengan cuti ganti (hijau).</div></aside></main>
+<aside><h2>Senarai Cuti {Y}</h2><div class="tot"></div><ul>{rows}</ul>
+<div class="note">Cuti umum yang jatuh pada Sabtu/Ahad diganti dengan cuti ganti (hijau).</div></aside></main>
 </body></html>'''
 open("sales-marketing-2027.html","w").write(html)
