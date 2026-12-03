@@ -26,7 +26,7 @@ body{{padding:20px 30px;display:flex;flex-direction:column}}
 header{{padding-bottom:10px;border-bottom:3px solid var(--dark);margin-bottom:14px}}
 header small{{display:block;font-size:11.5px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--acc)}}
 header h1{{font-size:27px;line-height:1.1;font-weight:800;color:var(--dark)}}header h1 span{{color:var(--acc)}}
-.info{{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px}}
+.info{{margin-bottom:14px}}
 .card{{background:var(--soft);border-radius:10px;padding:11px 15px}}
 .card h3{{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--dark);margin-bottom:6px}}
 .row{{display:flex;font-size:11.5px;padding:3px 0;border-bottom:1px dashed var(--line)}}.row:last-child{{border:0}}.row b{{width:130px;flex:none;color:var(--dark)}}
@@ -47,9 +47,7 @@ footer{{font-size:9px;color:#8590a6;margin-top:8px;display:flex;justify-content:
 <div class="row"><b>Tahun</b><span>2027 (1 Januari – 31 Disember 2027)</span></div>
 <div class="row"><b>Waktu bekerja</b><span>{d["waktu"]}</span></div>
 <div class="row"><b>Rujukan</b><span>Kalendar Cuti Staff 2027 — muka surat 1</span></div></div>
-<div class="card"><h3>Ringkasan Cuti</h3><div class="sum">
-<div class="t"><strong>{tot}</strong><span>Jumlah hari</span></div><div><strong>{c["xu"]}</strong><span>Cuti umum</span></div>
-<div><strong>{c["xg"]}</strong><span>Cuti ganti</span></div><div><strong>{c["xt"]}</strong><span>Cuti tambahan</span></div></div></div></div>
+</div>
 <p class="pern">Dengan tandatangan di bawah, pihak-pihak berikut <b>mengesahkan dan meluluskan</b> Kalendar Cuti Staff 2027 bagi Jabatan {d["nama"].replace("&","&amp;")} seperti yang dinyatakan pada muka surat 1, termasuk cuti umum, cuti ganti dan cuti tambahan.</p>
 <div class="sgs">{boxes}</div><div class="cat"><h3>Catatan / Ulasan</h3><i></i><i></i></div>
 <footer><span>Minda Optima · Borang Pengesahan Kalendar Cuti Staff 2027</span><span>Muka surat 2 / 2</span></footer>
