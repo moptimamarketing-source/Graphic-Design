@@ -16,8 +16,8 @@ Hook: rakam ketiga-tiga, **H-A dulu**. Satu baris = satu take. Baris ✂ boleh d
 7. Kami guna cara ni sejak 1995. ✂
 8. Perkembangan anak dikemas kini berkala, jadi parents tahu dia dah sampai tahap mana. ✂
 
-**CTA-S:** Tunggu apa lagi, parents? Tekan butang bawah, isi borang ringkas.
-**CTA-J:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.
+**CTA-S:** Tunggu apa lagi, parents? Tekan butang bawah, isi borang ringkas.  
+**CTA-J:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.  
 
 ### T1 · Dah masuk 6 tahun, masih tak lancar
 - **H-A:** "Anak dah masuk 6 tahun, tapi masih tak lancar baca?"
@@ -48,8 +48,8 @@ Hook: rakam ketiga-tiga, **H-A dulu**. Satu baris = satu take. Baris ✂ boleh d
 8. Kami guna cara ni sejak 1995. ✂
 9. Perkembangan anak dikemas kini berkala, jadi parents tahu dia dah sampai tahap mana. ✂
 
-**CTA A:** Tekan butang bawah, isi borang ringkas.
-**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.
+**CTA A:** Tekan butang bawah, isi borang ringkas.  
+**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.  
 
 ---
 
@@ -69,8 +69,8 @@ Hook: rakam ketiga-tiga, **H-A dulu**. Satu baris = satu take. Baris ✂ boleh d
 7. Kami guna cara ni sejak 1995. ✂
 8. Perkembangan anak dikemas kini berkala, jadi parents tahu dia dah sampai tahap mana. ✂
 
-**CTA A:** Tekan butang bawah, isi borang ringkas.
-**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.
+**CTA A:** Tekan butang bawah, isi borang ringkas.  
+**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.  
 
 ---
 
@@ -96,8 +96,8 @@ Mula dengan **hook T1 & T2 versi luar** (ayat sama seperti Blok 1).
 7. Kami guna cara ni sejak 1995. ✂
 8. Perkembangan anak dikemas kini berkala, jadi parents tahu dia dah sampai tahap mana. ✂
 
-**CTA A:** Tekan butang bawah, semak jadual kelas di [kawasan].
-**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.
+**CTA A:** Tekan butang bawah, semak jadual kelas di [kawasan].  
+**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.  
 
 ### B2 · Hei parents [KAWASAN], jangan scroll
 - **H-A:** "HEI! Parents [KAWASAN], jangan scroll dulu!"
@@ -108,8 +108,8 @@ Mula dengan **hook T1 & T2 versi luar** (ayat sama seperti Blok 1).
 2. Anak masih eja satu-satu? Sini anak bunyikan, terus baca.
 3. Saya bimbing seorang demi seorang.
 
-**CTA A:** Tekan butang bawah, pilih [kawasan]. Jumpa sini!
-**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.
+**CTA A:** Tekan butang bawah, pilih [kawasan]. Jumpa sini!  
+**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.  
 
 ---
 
@@ -126,15 +126,15 @@ Mula dengan **hook T1 & T2 versi luar** (ayat sama seperti Blok 1).
 4. Cikgu duduk sebelah, ajar seorang-seorang. — Kertas 4: *Cikgu ajar SEORANG DEMI SEORANG*
 5. Seawal dua puluh dua hari, ikut kemampuan anak. — Kertas 5: *seawal 22 hari\**
 
-**CTA A:** Tekan butang bawah, isi borang ringkas. Team kami WhatsApp untuk pilih cawangan paling dekat.
-**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.
+**CTA A:** Tekan butang bawah, isi borang ringkas. Team kami WhatsApp untuk pilih cawangan paling dekat.  
+**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.  
 
 ---
 
 ## BLOK 6 · 15:15–16:15 · PILIHAN (studio, ikut siapa ada)
 CTA semua video blok ni:
-**CTA A:** Tekan butang bawah, isi borang ringkas. Team kami WhatsApp untuk pilih cawangan paling dekat.
-**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.
+**CTA A:** Tekan butang bawah, isi borang ringkas. Team kami WhatsApp untuk pilih cawangan paling dekat.  
+**CTA B:** Tekan butang bawah, semak jadual kelas dan cawangan paling dekat.  
 
 ### A1 · Jangan paksa *(cikgu perempuan)*
 - **H-A:** "JANGAN PAKSA anak membaca macam kita dulu."
