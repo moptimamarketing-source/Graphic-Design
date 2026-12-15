@@ -23,16 +23,8 @@
       <!-- Amanda: intai dari tepi kiri -->
       <div id="s3-peek" class="full" data-layout-ignore data-layout-allow-overflow>
         <div id="s3-am" data-layout-allow-overflow>
-          <div id="s3-breath" class="lyr">
-            <img src="assets/am-alas.png" alt="" />
-            <img src="assets/am-isi.png" alt="" />
-            <div id="s3-head" class="lyr">
-              <img src="assets/am-kepala.png" alt="Amanda" />
-              <img id="s3-kelip" src="assets/am-kelip.png" alt="" />
-            </div>
-            <img id="s3-arm" src="assets/am-lengan.png" alt="" />
-            <img src="assets/am-badan.png" alt="" />
-          </div>
+          <img src="assets/amanda.png" alt="Amanda" />
+          <img id="s3-kelip" src="assets/am-kelip.png" alt="" />
         </div>
       </div>
 
@@ -44,11 +36,7 @@
   <script>
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
-    const HEAD = "176px 290px";   // pangsi leher (koordinat kotak Amanda 418x508)
-    const ELBOW = "220px 522px";  // pangsi siku, tersorok di belakang bar telefon
 
-    tl.set("#s3-head", { transformOrigin: HEAD }, 0);
-    tl.set("#s3-arm", { transformOrigin: ELBOW }, 0);
     tl.set("#s3-peek", { transformOrigin: "0px 845px" }, 0);
     tl.set("#s3-slot", { transformOrigin: "205px 72px" }, 0);
 
@@ -61,15 +49,6 @@
 
     // ---------- Amanda mengintai dari kiri ----------
     tl.fromTo("#s3-peek", { x: -200, rotation: -5 }, { x: 0, rotation: 0, duration: 1.05, ease: "power2.out" }, 0.05);
-    tl.to("#s3-breath", { y: -3, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.1);
-    // senget kepala nakal, kemudian pandang ke arah QR
-    tl.to("#s3-head", { rotation: -2.5, duration: 0.5, ease: "sine.inOut" }, 1.0);
-    tl.to("#s3-head", { rotation: 2.2, x: 2, duration: 0.6, ease: "sine.inOut" }, 1.9);
-    // tunjuk ke QR (dua ketukan lembut)
-    tl.to("#s3-arm", { rotation: 1.8, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.25);
-    // kembali pandang kamera, senget kecil
-    tl.to("#s3-head", { rotation: -1.5, x: 0, duration: 0.6, ease: "sine.inOut" }, 3.8);
-    tl.to("#s3-head", { rotation: 0, duration: 0.7, ease: "sine.inOut" }, 5.0);
     // kelip mata
     [1.45, 3.35, 5.3].forEach((t) => { tl.set("#s3-kelip", { opacity: 1 }, t); tl.set("#s3-kelip", { opacity: 0 }, t + 0.11); });
 
