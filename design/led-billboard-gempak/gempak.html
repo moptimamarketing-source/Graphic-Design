@@ -1,0 +1,138 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1080px;overflow:hidden;background:#FFD23F}
+body{font-family:Fredoka,sans-serif;position:relative}
+.a{position:absolute;will-change:transform,opacity}
+.sc{position:absolute;inset:0;overflow:hidden}
+.bgfx{position:absolute;left:-440px;top:-260px;width:1600px;height:1600px;border-radius:50%}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 2.2px,transparent 2.6px);background-size:22px 22px}
+.w{left:0;right:0;margin:0 auto;width:max-content;text-align:center;font-weight:700;line-height:.95;letter-spacing:-1px}
+.stk{-webkit-text-stroke:12px #fff;paint-order:stroke fill}
+.stkb{-webkit-text-stroke:12px #0E2F8A;paint-order:stroke fill}
+.bub{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#E42222;
+ background:radial-gradient(circle at 32% 28%,#fff 0 7%,rgba(255,255,255,.35) 8% 24%,rgba(255,255,255,.12) 45%,rgba(140,220,255,.25) 72%,rgba(255,160,240,.55) 96%,#fff 100%);
+ box-shadow:inset 0 0 20px rgba(255,255,255,.6),0 10px 30px rgba(0,0,60,.25)}
+.bub span{-webkit-text-stroke:8px #fff;paint-order:stroke fill}
+.tag{font-weight:700;background:#fff;color:#1F55DA;border-radius:14px;padding:8px 20px;font-size:36px;white-space:nowrap;box-shadow:6px 7px 0 #0E2F8A}
+.tag.y{background:#FFD23F;color:#111}
+.tag.r{background:#E42222;color:#fff}
+.cf{position:absolute;width:14px;height:22px;border-radius:3px}
+#logoBox{left:250px;top:18px;width:220px;height:132px;background:#fff;border-radius:26px;box-shadow:0 8px 0 rgba(14,47,138,.35);display:flex;align-items:center;justify-content:center}
+#logoBox img{width:186px}
+#btn{right:0;bottom:0;width:410px;height:100px;background:#E42222;border-radius:46px 0 0 0;display:flex;align-items:center;justify-content:center;font-family:Poppins;font-weight:800;font-size:40px;color:#fff;transform-origin:100% 100%}
+</style></head><body>
+
+<!-- S1a kuning -->
+<div class="sc" id="S1a" style="background:#FFD23F">
+ <div class="dots"></div>
+ <div class="a w" id="w1" style="top:375px;font-size:140px;color:#1F55DA">TANPA</div>
+ <div class="a w stk" id="w2" style="top:525px;font-size:200px;color:#E42222">EJA.</div>
+</div>
+<!-- S1b biru -->
+<div class="sc" id="S1b" style="background:#1F55DA">
+ <div class="dots"></div>
+ <div class="a w" id="w3" style="top:375px;font-size:140px;color:#fff">TANPA</div>
+ <div class="a w stkb" id="w4" style="top:525px;font-size:180px;color:#FFD23F">HAFAL.</div>
+</div>
+<!-- S2 merah + sunburst -->
+<div class="sc" id="S2" style="background:#E42222">
+ <div class="bgfx" id="sb2" style="background:repeating-conic-gradient(#F03A3A 0 10deg,#E42222 10deg 20deg)"></div>
+ <div class="dots"></div>
+ <div class="a bub" id="bA" style="left:210px;top:420px;width:190px;height:190px;font-size:84px"><span>BA</span></div>
+ <div class="a bub" id="bB" style="left:320px;top:420px;width:190px;height:190px;font-size:84px"><span>CA</span></div>
+ <div class="a w stkb" id="wBACA" style="top:410px;font-size:196px;color:#FFD23F">BACA!</div>
+ <div class="a bub" id="bC" style="left:210px;top:420px;width:190px;height:190px;font-size:84px"><span>MA</span></div>
+ <div class="a bub" id="bD" style="left:320px;top:420px;width:190px;height:190px;font-size:84px"><span>TA</span></div>
+ <div class="a w stkb" id="wMATA" style="top:410px;font-size:186px;color:#FFD23F">MATA!</div>
+ <div class="a" id="cap2" style="left:0;right:0;margin:0 auto;width:max-content;top:700px"><div class="tag">Belajar bunyi, bukan mengeja</div></div>
+ <div id="cf2"></div>
+</div>
+<!-- S3 kuning + sunburst biru + Amanda -->
+<div class="sc" id="S3" style="background:#FFD23F">
+ <div class="bgfx" id="sb3" style="background:repeating-conic-gradient(#FFE27A 0 9deg,#FFD23F 9deg 18deg)"></div>
+ <div class="a w stk" id="h3" style="top:172px;font-size:92px;color:#1F55DA">Pantas Baca</div>
+ <div class="a" id="sub3" style="left:0;right:0;margin:0 auto;width:max-content;top:282px"><div class="tag r" style="font-size:34px;box-shadow:6px 7px 0 #8A1010">Program Bacaan Awal</div></div>
+ <img class="a" id="am3" src="assets/amanda.png" style="left:110px;top:400px;width:500px;transform-origin:50% 100%">
+ <div class="a" id="k1" style="left:24px;top:430px"><div class="tag" style="transform:rotate(-6deg)">Giliran 1-to-1</div></div>
+ <div class="a" id="k2" style="right:24px;top:660px"><div class="tag y" style="transform:rotate(5deg)">Maks. 8 pelajar</div></div>
+ <div class="a" id="k3" style="left:24px;top:750px"><div class="tag y" style="transform:rotate(4deg)">4 tahun +</div></div>
+ <div class="a" id="k4" style="right:24px;top:840px"><div class="tag" style="transform:rotate(-5deg)">Sejak 1995</div></div>
+</div>
+<!-- S4 biru: CTA -->
+<div class="sc" id="S4" style="background:#1F55DA">
+ <div class="bgfx" id="sb4" style="background:repeating-conic-gradient(#2A63E6 0 10deg,#1F55DA 10deg 20deg)"></div>
+ <div class="dots"></div>
+ <div class="a w stkb" id="h4" style="top:168px;font-size:100px;color:#FFD23F">Jom Daftar!</div>
+ <img class="a" id="hp4" src="assets/no-hp.png" style="left:40px;top:290px;width:640px">
+ <img class="a" id="am4" src="assets/amanda.png" style="left:10px;top:556px;width:380px;transform-origin:50% 100%">
+ <div class="a" id="qr4" style="right:34px;top:470px;width:270px;text-align:center">
+  <div style="background:#fff;border-radius:18px;padding:12px;box-shadow:0 8px 0 #0E2F8A"><img src="assets/qr.png" style="width:100%;display:block"></div>
+  <div style="margin-top:12px;color:#fff;font-weight:700;font-size:28px;line-height:1.1">Imbas &amp; WhatsApp<br>kami</div></div>
+ <div id="cf4"></div>
+</div>
+<!-- S5 kuning: kembali ke awal (loop) -->
+<div class="sc" id="S5" style="background:#FFD23F"><div class="dots"></div></div>
+
+<div class="a" id="logoBox"><img src="assets/logo.png"></div>
+<div class="a" id="btn">Daftar Sekarang</div>
+
+<script>
+const $=id=>document.getElementById(id),cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3),
+ eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,lerp=(a,b,k)=>a+(b-a)*k;
+const back=x=>{const c=1.9,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const T=(e,s)=>{e.style.transform=s};
+// wipe bulatan: scene muncul dari tengah
+const scenes=[['S1a',-1],['S1b',1.5],['S2',3.0],['S3',7.0],['S4',10.8],['S5',14.6]];
+function wipe(t){scenes.forEach(([id,a])=>{const k=eio(cl((t-a)/.45));const e=$(id);
+  e.style.clipPath=a<0?'none':`circle(${k*720}px at 50% 50%)`;e.style.visibility=(t>=a||a<0)?'visible':'hidden';});}
+// hentak (slam): besar -> saiz sebenar, dengan gegar
+function slam(e,t,a){const k=cl((t-a)/.2);const ms=Math.min(1.7,(712-2*Math.abs(0))/ (e.offsetWidth+20));const sh=t>a+.2&&t<a+.45?Math.sin((t-a)*90)*7*(1-(t-a-.2)/.25):0;
+  e.style.opacity=t>=a?1:0;T(e,`translateX(${sh}px) scale(${lerp(Math.max(1,ms),1,eo(k))})`);}
+// confetti deterministik
+const COL=['#FFD23F','#fff','#1F55DA','#4DD0E1','#FF7AB6','#7CCB5A'];
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function mkcf(holder,n,seed){for(let i=0;i<n;i++){const d=document.createElement('div');d.className='cf';d.style.background=COL[i%COL.length];d.dataset.i=seed+i;$(holder).appendChild(d);}}
+mkcf('cf2',46,0);mkcf('cf4',30,500);
+function burst(holder,t,tb,cx,cy,maxR){$(holder).querySelectorAll('.cf').forEach(d=>{const i=+d.dataset.i;const dt=t-tb-rnd(i+7)*.05;
+  if(dt<0||dt>1.3){d.style.opacity=0;return}const ang=rnd(i)*Math.PI*2,sp=maxR*(.45+.55*rnd(i+3));const k=eo(cl(dt/.9));
+  const x=cx+Math.cos(ang)*sp*k,y=cy+Math.sin(ang)*sp*k+60*dt*dt;d.style.opacity=1-cl((dt-.7)/.6);
+  T(d,`translate(${x-7}px,${y-11}px) rotate(${rnd(i+9)*720*dt+i*40}deg)`);});}
+function pop(e,t,a,b,last){const i=back(cl((t-a)/.4)),o=last?0:eo(cl((t-(b-.25))/.25)),on=t>=a&&t<b;
+  e.style.opacity=on?cl((t-a)/.15)*(1-o):0;T(e,`scale(${lerp(.3,1,i)*(1-o*.4)}) translateY(${Math.sin(t*2.2+a)*5}px)`);}
+window.setT=function(t){
+  wipe(t);
+  // S1
+  slam($('w1'),t,0.15);slam($('w2'),t,0.55);slam($('w3'),t,1.75);slam($('w4'),t,2.15);
+  // S2: BA + CA = BACA (3.0-5.0), MA + TA = MATA (5.0-7.0)
+  $('sb2').style.transform=`rotate(${t*18}deg)`;
+  function combo(L,R,W,a){const fly=eio(cl((t-a-.2)/.7));const hit=a+.9;
+    const on=t>=a&&t<hit; const app=back(cl((t-a-.05)/.35));
+    $(L).style.opacity=on?1:0;$(R).style.opacity=on?1:0;
+    T($(L),`translateX(${lerp(-160,-55,fly)}px) scale(${app}) rotate(${lerp(-20,0,fly)}deg)`);
+    T($(R),`translateX(${lerp(160,55,fly)}px) scale(${app}) rotate(${lerp(20,0,fly)}deg)`);
+    const wk=cl((t-hit)/.35),wo=eo(cl((t-(a+1.85))/.15)); const won=t>=hit&&t<a+2;
+    $(W).style.opacity=won?(1-wo):0;T($(W),`scale(${lerp(.2,1,back(wk))*(1+.04*Math.sin((t-hit)*8))}) rotate(${Math.sin((t-hit)*6)*2}deg)`);
+    return hit;}
+  const h1=combo('bA','bB','wBACA',3.15), h2=combo('bC','bD','wMATA',5.0);
+  const tb=t<h2?h1:h2; burst('cf2',t,tb,360,515,300);
+  const ck=back(cl((t-3.6)/.4));$('cap2').style.opacity=cl((t-3.6)/.2);T($('cap2'),`scale(${ck})`);
+  // S3
+  $('sb3').style.transform=`rotate(${-t*14}deg)`;
+  pop($('h3'),t,7.25,10.9,true);pop($('sub3'),t,7.45,10.9,true);
+  const ai=eo(cl((t-7.3)/.6));$('am3').style.opacity=cl((t-7.3)/.2);T($('am3'),`scale(${lerp(.8,1,ai)*(1+.01*Math.sin(t*2.4))})`);
+  [['k1',8.0],['k2',8.5],['k3',9.0],['k4',9.5]].forEach(([id,a])=>pop($(id),t,a,10.9,true));
+  // S4
+  $('sb4').style.transform=`rotate(${t*14}deg)`;
+  slam($('h4'),t,11.05);
+  const hk=back(cl((t-11.35)/.45));$('hp4').style.opacity=cl((t-11.35)/.15);T($('hp4'),`scale(${lerp(.3,1,hk)*(1+.025*Math.max(0,Math.sin((t-11.8)*5)))})`);
+  const a4=eo(cl((t-11.15)/.5));$('am4').style.opacity=cl((t-11.15)/.2);T($('am4'),`scale(${lerp(.85,1,a4)})`);
+  const q=back(cl((t-11.7)/.45));$('qr4').style.opacity=cl((t-11.7)/.15);T($('qr4'),`scale(${lerp(.3,1,q)}) rotate(${(1-eo(cl((t-11.7)/.45)))*-10}deg)`);
+  burst('cf4',t,11.4,360,380,260);
+  // global: logo & butang
+  T($('logoBox'),`scale(${1+.015*Math.sin(t*2*Math.PI/3)})`);
+  const pulse=1+.05*Math.max(0,Math.sin(t*2*Math.PI/1.5));T($('btn'),`scale(${pulse})`);
+};
+setT(0);
+</script></body></html>
