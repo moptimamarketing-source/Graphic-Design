@@ -49,8 +49,9 @@
     <!-- budak: kumpulan larian (bob + condong) -->
     <div id="s1-run" class="full">
       <div id="s1-runbob" class="full">
-        <img id="s1-body" class="full" src="assets/badan.png" alt="Amanda berlari" />
+        <!-- kepala di BELAKANG badan: leher sambungannya tersorok di bawah kolar -->
         <img id="s1-head" class="full" src="assets/kepala.png" alt="" />
+        <img id="s1-body" class="full" src="assets/badan.png" alt="Amanda berlari" />
         <img id="s1-arm"  class="full" src="assets/lengan-buku.png" alt="Buku Pantas Baca 1A" />
       </div>
     </div>
@@ -93,9 +94,9 @@
     }
 
     // ---------- kepala: geleng kiri-kanan slow-mo ----------
-    const HO = "365px 548px";
-    tl.fromTo("#s1-head", { rotation: 0, transformOrigin: HO }, { rotation: 5, duration: 0.6, ease: "sine.out" }, 0);
-    tl.to("#s1-head", { rotation: -5, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0.6);
+    const HO = "368px 572px"; // pangsi di leher
+    tl.fromTo("#s1-head", { rotation: 0, transformOrigin: HO }, { rotation: 4.5, duration: 0.6, ease: "sine.out" }, 0);
+    tl.to("#s1-head", { rotation: -4.5, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0.6);
     tl.to("#s1-head", { rotation: 0, duration: 0.6, ease: "sine.in" }, 0.6 + 3 * 1.2 > D ? D - 0.01 : 3.4);
 
     // ---------- tangan + buku: hayun kiri-kanan ----------
