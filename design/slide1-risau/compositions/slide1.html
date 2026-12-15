@@ -78,8 +78,8 @@
     // langkah: 0.19s turun/naik (≈ 2.6 langkah sesaat), condong kiri-kanan setiap langkah
     const STEP = 0.19, N = Math.floor(D / STEP);
     tl.fromTo("#s1-runbob", { y: 0 }, { y: 9, duration: STEP, ease: "sine.inOut", yoyo: true, repeat: N - 1 }, 0);
-    tl.fromTo("#s1-runbob", { rotation: -0.8, transformOrigin: "360px 800px" },
-      { rotation: 0.8, duration: STEP * 2, ease: "sine.inOut", yoyo: true, repeat: Math.floor(D / (STEP * 2)) - 1 }, 0);
+    tl.fromTo("#s1-runbob", { rotation: -1.6, transformOrigin: "360px 1000px" },
+      { rotation: 1.6, duration: STEP * 2, ease: "sine.inOut", yoyo: true, repeat: Math.floor(D / (STEP * 2)) - 1 }, 0);
     tl.fromTo("#s1-bg", { y: 0 }, { y: -4, duration: STEP, ease: "sine.inOut", yoyo: true, repeat: N - 1 }, 0);
 
     // garisan laju berkelip
@@ -95,9 +95,6 @@
 
     // ---------- kepala: geleng kiri-kanan slow-mo ----------
     const HO = "368px 572px"; // pangsi di leher
-    tl.fromTo("#s1-head", { rotation: 0, transformOrigin: HO }, { rotation: 4.5, duration: 0.6, ease: "sine.out" }, 0);
-    tl.to("#s1-head", { rotation: -4.5, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0.6);
-    tl.to("#s1-head", { rotation: 0, duration: 0.6, ease: "sine.in" }, 0.6 + 3 * 1.2 > D ? D - 0.01 : 3.4);
 
     // ---------- tangan + buku: hayun kiri-kanan ----------
     const AO = "445px 625px";

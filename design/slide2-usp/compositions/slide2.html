@@ -77,7 +77,6 @@
     toWow(0.25);
     tl.fromTo("#s2-u1", { scale: 0, opacity: 0, transformOrigin: "257px 127px" },
       { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.2)" }, 0.3);
-    tl.fromTo("#s2-nod", { y: 0 }, { y: -7, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 0.28);
     tl.fromTo("#s2-sway", { y: 0 }, { y: -6, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 0.3);
     spark("#k1", 0.75);
     blink(1.25, "wow");
@@ -86,25 +85,21 @@
     // ---------- SHOT 2 (1.85–3.55s): Teknik mudah & santai — pop; senyum + angguk ----------
     toSenyum(1.7);
     tl.fromTo("#s2-u2", { scale: 0, opacity: 0, transformOrigin: "197px 117px" }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.2)" }, 1.85);
-    tl.to("#s2-nod", { y: 4, rotation: 1.5, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.95);
     tl.to("#s2-sway", { rotation: 0.6, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.9);
     blink(2.95, "senyum");
     out("#s2-u2", 3.3);
 
     // ---------- SHOT 3 (3.6–5.25s): Sejak 1995 — pop; pandang atas kiri ----------
-    tl.to("#s2-look", { rotation: -3.5, x: -1, y: -1, duration: 0.6, ease: "power2.inOut" }, 3.45);
     tl.fromTo("#s2-u3", { scale: 0, opacity: 0, transformOrigin: "178px 104px" }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.2)" }, 3.6);
     spark("#k2", 4.2);
     out("#s2-u3", 5.0);
 
     // ---------- SHOT 4 (5.3–7s): 16 cawangan — pop; pandang & condong kanan, WOW ----------
-    tl.to("#s2-look", { rotation: 3.5, x: 1, y: -1, duration: 0.7, ease: "power2.inOut" }, 5.1);
     tl.to("#s2-sway", { rotation: 0.9, duration: 0.7, ease: "power2.inOut" }, 5.1);
     toWow(5.3);
     tl.fromTo("#s2-u4", { scale: 0, opacity: 0, transformOrigin: "229px 124px" }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.2)" }, 5.3);
     spark("#k3", 5.85); spark("#k4", 6.0);
     blink(6.1, "wow");
-    tl.to("#s2-look", { rotation: 0, x: 0, y: 0, duration: 0.5, ease: "power2.inOut" }, 6.45);
     tl.to("#s2-sway", { rotation: 0, duration: 0.5, ease: "power2.inOut" }, 6.45);
 
     // 7s asal dimampatkan ke 5s untuk video 15s
