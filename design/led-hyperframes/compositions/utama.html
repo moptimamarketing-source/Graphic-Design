@@ -1,0 +1,96 @@
+<template>
+  <style>
+    @font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Fredoka", sans-serif; color: #1F55DA; }
+    #u-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, #FFF8EA 0, #FFEFD2 75%); }
+    #u-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 250px; background: #4C7FF0; }
+    .u-c { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; text-align: center; }
+    .s3d { font-weight: 700; -webkit-text-stroke: 11px #fff; paint-order: stroke fill; line-height: .95; display: inline-block; }
+    #u-brand { top: 60px; display: flex; align-items: center; gap: 10px; font-family: Poppins; font-weight: 700; font-size: 22px; color: #4C7FF0; }
+    #u-bicon { width: 42px; height: 42px; border-radius: 50%; background: url("assets/maskot.png") center/cover; }
+    #u-bub { position: absolute; left: 60px; top: 150px; display: flex; align-items: center; gap: 14px; transform-origin: 0% 100%; }
+    #u-bub img { width: 104px; height: 104px; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 6px 16px rgba(30,60,140,.2); }
+    #u-bub .t { background: #E42222; color: #fff; font-weight: 700; font-size: 44px; padding: 14px 30px; border-radius: 40px 40px 40px 8px; box-shadow: 0 8px 0 #B51515; white-space: nowrap; }
+    #u-am { position: absolute; width: 560px; left: 80px; top: 300px; transform-origin: 50% 100%; }
+    #u-am img { width: 100%; display: block; }
+    .blk { position: absolute; width: 96px; height: 96px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+           font-weight: 700; font-size: 56px; color: #fff;
+           box-shadow: inset 0 -12px 0 rgba(0,0,0,.18), inset 0 8px 0 rgba(255,255,255,.25), 0 10px 14px rgba(20,40,120,.25); }
+    #u-pill { font-family: Poppins; font-weight: 700; font-size: 26px; color: #fff; background: #E42222; padding: 6px 22px; border-radius: 10px; box-shadow: 0 5px 0 #B51515; }
+    #u-lab { font-family: Poppins; font-weight: 800; font-size: 30px; color: #E42222; letter-spacing: 1px; }
+    #u-bigrow { display: flex; align-items: flex-end; gap: 12px; }
+    #u-gt { background: #E42222; color: #fff; font-family: Poppins; font-weight: 700; font-size: 26px; padding: 4px 14px; border-radius: 10px; margin-bottom: 22px; white-space: nowrap; }
+    #u-vlabel { display: inline-block; font-family: Poppins; font-weight: 700; font-size: 24px; color: #fff; background: #E42222; padding: 4px 20px; border-radius: 20px; }
+    #u-vbox { margin-top: 10px; background: #FFF8EA; border: 5px solid #E42222; border-radius: 16px; width: 440px; height: 92px;
+              display: flex; align-items: center; justify-content: center; font-family: Poppins; font-weight: 800; font-size: 50px; color: #E42222;
+              letter-spacing: 2px; box-shadow: 0 6px 0 rgba(181,21,21,.35); }
+    #u-caret { display: inline-block; width: 4px; height: 48px; background: #E42222; margin-left: 4px; }
+    #u-foot { bottom: 60px; font-family: Poppins; font-weight: 600; font-size: 24px; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="utama" data-width="720" data-height="1080">
+    <div id="u-bg"></div>
+    <div id="u-floor"></div>
+
+    <div id="u-brand" class="u-c"><span id="u-bicon"></span>Minda Optima × Pantas Baca</div>
+
+    <div id="u-hA" class="u-c" style="top:96px"><span class="s3d" style="font-size:36px;color:#E42222;font-family:Poppins;font-weight:800;-webkit-text-stroke:8px #fff">Minda Optima</span></div>
+    <div id="u-hB" class="u-c" style="top:132px;filter:drop-shadow(0 6px 0 #F2C56B)"><span class="s3d" style="font-size:70px;color:#C67E19">Kelas</span></div>
+    <div id="u-hC" class="u-c" style="top:196px;filter:drop-shadow(0 8px 0 #2F5FD0)"><span class="s3d" style="font-size:112px;color:#4C7FF0">MEMBACA!</span></div>
+    <div id="u-hD" class="u-c" style="top:326px"><div id="u-pill">4 tahun ke atas · BM &amp; English</div></div>
+
+    <div id="u-iA" class="u-c" style="top:400px">
+      <div id="u-lab">GILIRAN:</div>
+      <div id="u-bigrow"><span class="s3d" style="font-size:118px;color:#C67E19;filter:drop-shadow(0 7px 0 #F2C56B)">1-to-1</span><span id="u-gt">dengan guru</span></div>
+    </div>
+    <div id="u-iB" class="u-c" style="top:410px">
+      <div id="u-vlabel">WhatsApp kami</div>
+      <div id="u-vbox"><span id="u-typed" data-var-text="telefon">012 542 6056</span><span id="u-caret"></span></div>
+    </div>
+
+    <div id="u-am"><img id="u-amimg" src="assets/amanda.png" alt="Amanda dengan buku Pantas Baca" /></div>
+
+    <div id="u-k1" class="blk" style="left:60px;top:800px;background:#E42222">A</div>
+    <div id="u-k2" class="blk" style="left:110px;top:708px;background:#1F55DA">B</div>
+    <div id="u-k3" class="blk" style="left:166px;top:800px;background:#23874A">C</div>
+    <div id="u-k4" class="blk" style="left:458px;top:800px;background:#C4560A;width:120px;font-size:50px">BA</div>
+    <div id="u-k5" class="blk" style="left:548px;top:708px;background:#7445E0;width:110px;font-size:48px">CA</div>
+    <div id="u-k6" class="blk" style="left:584px;top:800px;background:#E42222">!</div>
+
+    <div id="u-bub"><img src="assets/maskot.png" alt="" /><div class="t" data-var-text="sapaan">Hai mak ayah! 👋</div></div>
+    <div id="u-foot" class="u-c">Sejak 1995 · Kelas fizikal &amp; online</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const OUT = 11.5; // semua keluar sebelum babak tamat (11.8)
+    const pop = (sel, at, out) => {
+      tl.fromTo(sel, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, at);
+      tl.to(sel, { opacity: 0, scale: 0.6, duration: 0.25, ease: "power2.in" }, out - 0.25);
+    };
+    // Babak 1: label jenama + sapaan + Amanda besar
+    tl.fromTo("#u-brand", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.6, duration: 0.25, ease: "power2.in" }, 2.35);
+    pop("#u-bub", 0.35, 2.5);
+    tl.set("#u-am", { opacity: 1, scale: 1, y: 0 }, 0);
+    // Amanda zoom keluar
+    tl.to("#u-am", { scale: 0.64, y: 40, duration: 0.9, ease: "power3.inOut" }, 2.4);
+    tl.fromTo("#u-amimg", { scale: 1 }, { scale: 1.015, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 4, transformOrigin: "50% 100%" }, 3.3);
+    tl.to("#u-am", { opacity: 0, duration: 0.25 }, OUT);
+    // Blok huruf meluncur dari tepi (kekal dalam bingkai)
+    const blocks = [["#u-k1", 2.7, -36, 0], ["#u-k2", 2.85, -86, -8], ["#u-k3", 3.0, -142, 0],
+                    ["#u-k4", 2.75, 106, 0], ["#u-k5", 2.9, 26, 7], ["#u-k6", 3.05, 0, 0]];
+    blocks.forEach(([s, at, dx, rot]) => {
+      tl.fromTo(s, { opacity: 0, x: dx, rotation: rot + (dx < 0 ? -20 : 20) },
+                   { opacity: 1, x: 0, rotation: rot, duration: 0.5, ease: "power3.out" }, at);
+      tl.to(s, { opacity: 0, duration: 0.25 }, OUT);
+    });
+    // Tajuk bertingkat
+    pop("#u-hA", 3.0, 11.75); pop("#u-hB", 3.15, 11.75); pop("#u-hC", 3.3, 11.75); pop("#u-hD", 3.6, 11.75);
+    // Info A (1-to-1) -> Info B (WhatsApp, ditaip)
+    pop("#u-iA", 4.6, 8.2);
+    pop("#u-iB", 8.3, 11.75);
+    tl.fromTo("#u-typed", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "steps(12)" }, 8.75);
+    tl.fromTo("#u-caret", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "steps(1)", yoyo: true, repeat: 7 }, 10.0);
+    tl.fromTo("#u-foot", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.6);
+    tl.to("#u-foot", { opacity: 0, duration: 0.25 }, OUT);
+    window.__timelines["utama"] = tl;
+  </script>
+</template>

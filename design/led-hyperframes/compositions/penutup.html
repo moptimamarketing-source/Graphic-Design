@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Fredoka", sans-serif; }
+    #p-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, #FFF8EA 0, #FFEFD2 75%); }
+    #p-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 250px; background: #4C7FF0; }
+    #p-am { position: absolute; width: 560px; left: 80px; top: 300px; }
+    #p-brand { top: 60px; display: flex; align-items: center; gap: 10px; font-family: Poppins; font-weight: 700; font-size: 22px; color: #4C7FF0; }
+    #p-bicon { width: 42px; height: 42px; border-radius: 50%; background: url("assets/maskot.png") center/cover; }
+    #p-rise { position: absolute; inset: 0; background: #4C7FF0; transform-origin: 50% 100%; }
+    .p-c { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; text-align: center; }
+    #p-logo { top: 300px; width: 400px; height: 280px; background: #fff; border-radius: 40px; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 0 #2F5FD0; }
+    #p-logo img { width: 340px; }
+    #p-tag { top: 630px; font-weight: 600; font-size: 46px; color: #fff; }
+    #p-qr { top: 720px; display: flex; align-items: center; gap: 18px; color: #fff; font-family: Poppins; font-weight: 700; font-size: 26px; line-height: 1.2; text-align: left; }
+    #p-qr img { width: 160px; background: #fff; padding: 8px; border-radius: 12px; }
+  </style>
+  <div id="root" data-composition-id="penutup" data-width="720" data-height="1080">
+    <div id="p-bg"></div>
+    <div id="p-floor"></div>
+    <img id="p-am" src="assets/amanda.png" alt="" />
+    <div id="p-brand" class="p-c"><span id="p-bicon"></span>Minda Optima × Pantas Baca</div>
+    <div id="p-rise"></div>
+    <div id="p-logo" class="p-c"><img src="assets/logo.png" alt="Minda Optima" /></div>
+    <div id="p-tag" class="p-c" data-var-text="hashtag">#BacaTanpaEja</div>
+    <div id="p-qr" class="p-c"><img src="assets/qr.png" alt="QR WhatsApp" /><div>Imbas &amp;<br />WhatsApp<br /><span data-var-text="telefon">012 542 6056</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Lantai biru naik memenuhi skrin, kemudian turun semula (supaya loop lancar)
+    tl.fromTo("#p-rise", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.inOut" }, 0);
+    [["#p-logo", 0.35], ["#p-tag", 0.5], ["#p-qr", 0.65]].forEach(([s, at]) => {
+      tl.fromTo(s, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, at);
+      tl.to(s, { opacity: 0, scale: 0.6, duration: 0.2, ease: "power2.in" }, 2.62);
+    });
+    // di bawah panel: Amanda & label jenama sedia (sama dengan frame 0) untuk loop lancar
+    tl.fromTo(["#p-am", "#p-brand"], { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.8);
+    tl.to("#p-rise", { scaleY: 0, duration: 0.36, ease: "power3.inOut" }, 2.82);
+    window.__timelines["penutup"] = tl;
+  </script>
+</template>
