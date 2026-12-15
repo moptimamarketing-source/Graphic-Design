@@ -6,7 +6,7 @@
     /* latar kelas dikaburkan supaya teks menonjol */
     #s2-bgimg { filter: blur(7px) saturate(1.05); }
     #s2-tint { background: linear-gradient(180deg, rgba(255,250,238,.35) 0%, rgba(255,250,238,0) 45%); }
-    .ubox { position: absolute; overflow: hidden; }
+    .ubox { position: absolute; }
     .ubox img { position: absolute; left: 0; top: 0; display: block; }
     .spark { position: absolute; width: 42px; height: 42px; opacity: 0; }
   </style>
@@ -32,7 +32,7 @@
     <div id="s2-tint" class="full"></div>
 
     <!-- 4 shot: satu USP pada satu masa, setiap satu dalam kotak sendiri (klip) -->
-    <div class="ubox" id="s2-b1" style="overflow:visible;left:102px;top:44px;width:515px;height:255px">
+    <div class="ubox" id="s2-b1" style="left:102px;top:44px;width:515px;height:255px">
       <img id="s2-u1" src="assets/usp-22hari.png" style="width:515px;height:255px" alt="Hasil dalam 22 hari — rekod terbaik, mengikut kemampuan anak" /></div>
     <div class="ubox" id="s2-b2" style="left:162px;top:52px;width:395px;height:234px">
       <img id="s2-u2" src="assets/usp-teknik.png" style="width:395px;height:234px" alt="Teknik mudah & santai" /></div>
@@ -81,25 +81,25 @@
     blink(1.25, "wow");
     out("#s2-u1", 1.55);
 
-    // ---------- SHOT 2 (1.85–3.55s): Teknik mudah & santai — luncur; senyum + angguk ----------
+    // ---------- SHOT 2 (1.85–3.55s): Teknik mudah & santai — pop; senyum + angguk ----------
     toSenyum(1.7);
-    tl.fromTo("#s2-u2", { xPercent: 100, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.75, ease: "power3.out" }, 1.85);
+    tl.fromTo("#s2-u2", { scale: 0, opacity: 0, transformOrigin: "197px 117px" }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.2)" }, 1.85);
     tl.to("#s2-nod", { y: 4, rotation: 1.5, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.95);
     tl.to("#s2-sway", { rotation: 0.6, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.9);
     blink(2.95, "senyum");
     out("#s2-u2", 3.3);
 
-    // ---------- SHOT 3 (3.6–5.25s): Sejak 1995 — dari atas kiri; pandang atas kiri ----------
+    // ---------- SHOT 3 (3.6–5.25s): Sejak 1995 — pop; pandang atas kiri ----------
     tl.to("#s2-look", { rotation: -6, x: -5, y: -3, duration: 0.6, ease: "power2.inOut" }, 3.45);
-    tl.fromTo("#s2-u3", { xPercent: -100, yPercent: -100, opacity: 0 }, { xPercent: 0, yPercent: 0, opacity: 1, duration: 0.75, ease: "power3.out" }, 3.6);
+    tl.fromTo("#s2-u3", { scale: 0, opacity: 0, transformOrigin: "178px 104px" }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.2)" }, 3.6);
     spark("#k2", 4.2);
     out("#s2-u3", 5.0);
 
-    // ---------- SHOT 4 (5.3–7s): 16 cawangan — dari atas kanan; pandang & condong kanan, WOW ----------
+    // ---------- SHOT 4 (5.3–7s): 16 cawangan — pop; pandang & condong kanan, WOW ----------
     tl.to("#s2-look", { rotation: 6, x: 5, y: -3, duration: 0.7, ease: "power2.inOut" }, 5.1);
     tl.to("#s2-sway", { rotation: 0.9, duration: 0.7, ease: "power2.inOut" }, 5.1);
     toWow(5.3);
-    tl.fromTo("#s2-u4", { xPercent: 100, yPercent: -100, opacity: 0 }, { xPercent: 0, yPercent: 0, opacity: 1, duration: 0.75, ease: "power3.out" }, 5.3);
+    tl.fromTo("#s2-u4", { scale: 0, opacity: 0, transformOrigin: "229px 124px" }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.2)" }, 5.3);
     spark("#k3", 5.85); spark("#k4", 6.0);
     blink(6.1, "wow");
     tl.to("#s2-look", { rotation: 0, x: 0, y: 0, duration: 0.5, ease: "power2.inOut" }, 6.45);
