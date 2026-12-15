@@ -70,7 +70,7 @@
 
   <script>
     const tl = gsap.timeline({ paused: true });
-    const D = 4; // slide 1 = 4 saat
+    const D = 3; // slide 1 = 3 saat
 
     // ---------- larian: kamera ----------
     tl.fromTo("#s1-bg", { scale: 1, transformOrigin: "350px 560px" }, { scale: 1.12, duration: D, ease: "none" }, 0);
@@ -111,7 +111,7 @@
     tl.to("#s1-title", { scale: 1, rotation: 0, duration: 0.25, ease: "power2.out" }, 0.67);
     tl.to("#s1-title", { scale: 1.03, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.2);
     tl.fromTo("#s1-sheen-bar", { x: 0 }, { x: 1000, duration: 0.7, ease: "power2.inOut" }, 1.05);
-    tl.fromTo("#s1-sheen-bar", { x: 0 }, { x: 1000, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 2.75);
+    tl.fromTo("#s1-sheen-bar", { x: 0 }, { x: 1000, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 2.1);
 
     // ---------- objek terapung ----------
     tl.fromTo("#s1-pencil", { y: 0, rotation: 0, transformOrigin: "80px 215px" }, { y: -6, rotation: -4, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 4 }, 0);

@@ -107,6 +107,10 @@
     tl.to("#s2-look", { rotation: 0, x: 0, y: 0, duration: 0.5, ease: "power2.inOut" }, 6.45);
     tl.to("#s2-sway", { rotation: 0, duration: 0.5, ease: "power2.inOut" }, 6.45);
 
-    window.__timelines["slide2"] = tl;
+    // 7s asal dimampatkan ke 5s untuk video 15s
+    tl.paused(false); tl.timeScale(7 / 5);
+    const outer = gsap.timeline({ paused: true });
+    outer.add(tl, 0);
+    window.__timelines["slide2"] = outer;
   </script>
 </template>
