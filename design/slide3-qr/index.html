@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1080" />
+    <title>Minda Optima — Slide 3: Slot Terhad</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 1080px; overflow: hidden; background: #F3E7CF; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7"
+         data-width="720" data-height="1080" data-fps="60">
+      <!-- Slide 3 (11–18s) daripada video 15s -->
+      <div id="slide3" data-composition-id="slide3" data-composition-src="compositions/slide3.html"
+           data-start="0" data-duration="7" data-track-index="1" data-track-kind="graphics"
+           data-width="720" data-height="1080"></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

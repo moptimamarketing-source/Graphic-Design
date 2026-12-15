@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F3E7CF; }
+    .full { position: absolute; left: 0; top: 0; width: 720px; height: 1080px; }
+    img { display: block; }
+    #s3-am { position: absolute; left: -10px; top: 337px; width: 418px; height: 508px; }
+    #s3-am img, #s3-am .lyr { position: absolute; left: 0; top: 0; width: 418px; height: 508px; }
+    #s3-slot { position: absolute; left: 150px; top: 200px; width: 410px; height: 145px; }
+    #s3-qr { position: absolute; left: 418px; top: 480px; width: 276px; height: 316px; }
+    #s3-tel { position: absolute; left: 10px; top: 814px; width: 700px; height: 126px; }
+    #s3-slot, #s3-qr, #s3-tel, #s3-kelip { opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="slide3" data-width="720" data-height="1080">
+    <!-- kamera koridor (papan tanda melekat pada dinding dalam imej) -->
+    <div id="s3-cam" class="full" data-layout-ignore data-layout-allow-overflow>
+      <img id="s3-bg" class="full" src="assets/koridor.jpg" alt="Koridor sekolah dengan papan tanda Minda Optima" />
+    </div>
+
+    <div id="s3-fg" class="full">
+      <img id="s3-slot" src="assets/slot-terhad.png" alt="SLOT TERHAD!" />
+
+      <!-- Amanda: intai dari tepi kiri -->
+      <div id="s3-peek" class="full" data-layout-ignore data-layout-allow-overflow>
+        <div id="s3-am" data-layout-allow-overflow>
+          <div id="s3-breath" class="lyr">
+            <img src="assets/am-alas.png" alt="" />
+            <img src="assets/am-isi.png" alt="" />
+            <div id="s3-head" class="lyr">
+              <img src="assets/am-kepala.png" alt="Amanda" />
+              <img id="s3-kelip" src="assets/am-kelip.png" alt="" />
+            </div>
+            <img id="s3-arm" src="assets/am-lengan.png" alt="" />
+            <img src="assets/am-badan.png" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <img id="s3-qr" src="assets/qr-kad.png" alt="Kod QR: imbas untuk daftar" />
+      <img id="s3-tel" src="assets/telefon.png" alt="012 542 6056" />
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const HEAD = "176px 290px";   // pangsi leher (koordinat kotak Amanda 418x508)
+    const ELBOW = "220px 522px";  // pangsi siku, tersorok di belakang bar telefon
+
+    tl.set("#s3-head", { transformOrigin: HEAD }, 0);
+    tl.set("#s3-arm", { transformOrigin: ELBOW }, 0);
+    tl.set("#s3-peek", { transformOrigin: "0px 845px" }, 0);
+    tl.set("#s3-slot", { transformOrigin: "205px 72px" }, 0);
+
+    // ---------- kamera: gerak perlahan sepanjang koridor ----------
+    tl.fromTo("#s3-cam", { scale: 1.0, x: 0, y: 0, transformOrigin: "534px 633px" },
+      { scale: 1.06, duration: 6.1, ease: "sine.inOut" }, 0);
+
+    // ---------- tajuk: pop-up lembut ----------
+    tl.fromTo("#s3-slot", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.3)" }, 0.15);
+
+    // ---------- Amanda mengintai dari kiri ----------
+    tl.fromTo("#s3-peek", { x: -200, rotation: -5 }, { x: 0, rotation: 0, duration: 1.05, ease: "power2.out" }, 0.05);
+    tl.to("#s3-breath", { y: -3, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.1);
+    // senget kepala nakal, kemudian pandang ke arah QR
+    tl.to("#s3-head", { rotation: -2.5, duration: 0.5, ease: "sine.inOut" }, 1.0);
+    tl.to("#s3-head", { rotation: 2.2, x: 2, duration: 0.6, ease: "sine.inOut" }, 1.9);
+    // tunjuk ke QR (dua ketukan lembut)
+    tl.to("#s3-arm", { rotation: 1.8, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.25);
+    // kembali pandang kamera, senget kecil
+    tl.to("#s3-head", { rotation: -1.5, x: 0, duration: 0.6, ease: "sine.inOut" }, 3.8);
+    tl.to("#s3-head", { rotation: 0, duration: 0.7, ease: "sine.inOut" }, 5.0);
+    // kelip mata
+    [1.45, 3.35, 5.3].forEach((t) => { tl.set("#s3-kelip", { opacity: 1 }, t); tl.set("#s3-kelip", { opacity: 0 }, t + 0.11); });
+
+    // ---------- QR: satu lantunan perlahan 1.4s, kemudian diam ----------
+    tl.set("#s3-qr", { y: 35 }, 0.4);
+    tl.to("#s3-qr", { opacity: 1, duration: 0.35, ease: "power1.out" }, 0.4);
+    tl.to("#s3-qr", { y: -7, duration: 0.8, ease: "sine.out" }, 0.4);
+    tl.to("#s3-qr", { y: 0, duration: 0.6, ease: "sine.inOut" }, 1.2);
+
+    // ---------- nombor telefon: naik licin ----------
+    tl.fromTo("#s3-tel", { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.75, ease: "power2.out" }, 0.9);
+
+    // ---------- peralihan ke taman permainan (Slide 4) ----------
+    tl.to("#s3-fg", { opacity: 0, duration: 0.55, ease: "power1.inOut" }, 6.3);
+    tl.to("#s3-cam", { scale: 1.7, x: -130, y: -60, duration: 0.9, ease: "power2.in" }, 6.1);
+
+    window.__timelines["slide3"] = tl;
+  </script>
+</template>
