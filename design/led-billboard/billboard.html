@@ -7,7 +7,7 @@ body{font-family:"Poppins",Arial,sans-serif;color:#fff;position:relative;
  background:radial-gradient(ellipse at 50% 45%,#2E6BF0 0,#1F55DA 45%,#1640B8 100%)}
 .a{position:absolute;will-change:transform,opacity}
 #logo{left:50%;top:30px;width:240px;margin-left:-120px}
-.h{left:0;right:0;text-align:center;font-family:"Fredoka",sans-serif;font-weight:700;color:#E8141B;
+.h{left:20px;right:20px;text-align:center;font-family:"Fredoka",sans-serif;font-weight:700;color:#E8141B;
  font-size:80px;line-height:1;letter-spacing:-.5px;
  -webkit-text-stroke:0;text-shadow:0 0 0 #fff;paint-order:stroke fill}
 .h span{-webkit-text-stroke:14px #fff;paint-order:stroke fill}
@@ -17,7 +17,7 @@ body{font-family:"Poppins",Arial,sans-serif;color:#fff;position:relative;
 .list{left:48px;right:20px}
 .li{display:flex;align-items:center;gap:16px;font-weight:700;font-size:38px;white-space:nowrap;line-height:1.15;margin-bottom:26px;text-shadow:0 3px 8px rgba(0,0,40,.35)}
 .li svg{flex:0 0 52px;height:52px}
-#budak{width:600px;left:60px;top:478px;transform-origin:50% 100%}
+#budak{width:600px;left:60px;top:473px;transform-origin:50% 100%}
 #qr{right:58px;top:690px;width:230px;background:#fff;padding:12px;border-radius:10px}
 #qr img{width:100%;display:block}
 #qrcap{right:58px;top:930px;width:230px;text-align:center;font-weight:700;font-size:22px}
@@ -60,9 +60,9 @@ const lerp=(a,b,k)=>a+(b-a)*k;
 function win(t,a,b,fi=.45,fo=.35){ // in/out factors
   return {i:cl((t-a)/fi), o:cl((t-(b-fo))/fo), on:t>=a&&t<b};}
 function pop(el,t,a,b,base='',last=false){
-  const w=win(t,a,b); const i=back(w.i), o=last?0:eo(w.o);
+  const w=win(t,a,b); const i=eo(w.i), o=last?0:eo(w.o);
   el.style.opacity=w.on?Math.min(1,w.i*2)*(1-o):0;
-  el.style.transform=`${base} scale(${lerp(.6,1,i)*(1-o*.2)})`;}
+  el.style.transform=`${base} scale(${lerp(.7,1,i)*(1-o*.2)})`;}
 function slide(el,t,a,b,base='',last=false){
   const w=win(t,a,b); const i=eo(w.i), o=last?0:eo(w.o);
   el.style.opacity=w.on?w.i*(1-o):0;
@@ -75,7 +75,7 @@ function list(el,t,a,b,last=false){
   el.style.opacity=(t>=a&&t<b)?1:0;
   el.querySelectorAll('.li').forEach(li=>{const d=a+ +li.dataset.i*0.45;
     const w=win(t,d,b,.4); const i=eo(w.i), o=last?0:eo(w.o);
-    li.style.opacity=w.i*(1-o); li.style.transform=`translateX(${(1-i)*-80}px)`;});}
+    li.style.opacity=w.i*(1-o); li.style.transform=`translateY(${(1-i)*30}px)`;});}
 window.setT=function(t){
   // logo: masuk 0-0.6, gerak perlahan
   const li=back(cl(t/0.6));
@@ -92,16 +92,16 @@ window.setT=function(t){
   const q=win(t,11.6,15.1); $('qr').style.opacity=cl(q.i*2);
   $('qr').style.transform=`scale(${q.on?lerp(.4,1,back(q.i)):.4}) rotate(${(1-eo(q.i))*-8}deg)`;
   // Budak: besar (babak1) -> kecil kiri bawah (babak 2-3)
-  const bi=back(cl((t-0.2)/0.7));
+  const bi=eo(cl((t-0.2)/0.6));
   const s=eo(cl((t-4.3)/0.8)); // kecutkan
-  const sc=lerp(1,0.6,s), x=lerp(0,-110,s), y=lerp(0,30,s);
-  const bob=Math.sin(t*2.2)*4;
+  const sc=lerp(1,0.6,s)*lerp(.92,1,bi), x=lerp(0,-110,s);
   $('budak').style.opacity=cl((t-0.2)/0.3);
-  $('budak').style.transform=`translate(${x}px,${y+bob+(1-bi)*300}px) scale(${sc})`;
+  $('budak').style.transform=`translateX(${x}px) scale(${sc})`;
   // Butang: masuk 0.8s, nadi bila babak 3
   const bt=eo(cl((t-0.8)/0.5));
   const pulse=t>10?1+0.05*Math.max(0,Math.sin((t-10)*5)):1;
-  $('btn').style.transform=`translateX(${(1-bt)*440}px) scale(${pulse})`;
+  $('btn').style.opacity=bt;
+  $('btn').style.transform=`scale(${lerp(.85,1,bt)*pulse})`;
   $('btn').style.transformOrigin='100% 100%';
 };
 setT(0);
