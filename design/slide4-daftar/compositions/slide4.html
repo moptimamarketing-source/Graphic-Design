@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #5FA83A; }
+    .full { position: absolute; left: 0; top: 0; width: 720px; height: 1080px; }
+    img { display: block; }
+    /* pentas ikut saiz poster asal 1024x1536, dipaparkan 720x1080 */
+    #s4-stage { position: absolute; left: 0; top: 0; width: 1024px; height: 1536px; transform: scale(0.703125); transform-origin: 0 0; }
+    #s4-stage img { position: absolute; }
+    #s4-padang, #s4-asal, #s4-amanda { left: 0; top: 0; width: 1024px; height: 1536px; }
+    #s4-kelas { left: 190px; top: 160px; width: 650px; height: 130px; }
+    #s4-daftar { left: 40px; top: 300px; width: 984px; height: 460px; }
+    #s4-sekarang { left: 0; top: 1060px; width: 1024px; height: 420px; }
+    #s4-kelas, #s4-daftar, #s4-sekarang, #s4-asal { opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="slide4" data-width="720" data-height="1080">
+    <div id="s4-cam" class="full" data-layout-ignore data-layout-allow-overflow>
+      <div id="s4-stage" data-layout-ignore data-layout-allow-overflow>
+        <img id="s4-padang" src="assets/padang.jpg" alt="Padang rumput sekolah" />
+        <img id="s4-daftar" src="assets/teks-daftar.png" alt="DAFTAR" />
+        <img id="s4-sekarang" src="assets/teks-sekarang.png" alt="SEKARANG" />
+        <img id="s4-kelas" src="assets/teks-kelas.png" alt="KELAS MEMBACA" />
+        <img id="s4-amanda" src="assets/amanda.png" alt="Amanda" />
+        <img id="s4-asal" src="assets/poster-asal.jpg" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // kamera: sambung dari zum Slide 3, mendarat lembut di padang, kemudian tolak perlahan
+    tl.fromTo("#s4-cam", { scale: 1.15, transformOrigin: "360px 540px" }, { scale: 1.0, duration: 1.3, ease: "power2.out" }, 0);
+    tl.to("#s4-cam", { scale: 1.03, duration: 2.7, ease: "sine.inOut" }, 1.3);
+
+    // KELAS MEMBACA: pop-up
+    tl.fromTo("#s4-kelas", { opacity: 0, scale: 0.6, transformOrigin: "322px 55px" },
+      { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.25);
+    // DAFTAR: terbuka dari tengah (di belakang Amanda, tiada herotan)
+    tl.fromTo("#s4-daftar", { opacity: 0, clipPath: "inset(0% 50% 0% 50%)" },
+      { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power2.out" }, 0.5);
+    // SEKARANG: pop-up
+    tl.fromTo("#s4-sekarang", { opacity: 0, scale: 0.7, transformOrigin: "517px 205px" },
+      { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.5)" }, 0.95);
+    // pegang pada poster asal yang tepat
+    tl.to("#s4-asal", { opacity: 1, duration: 0.4, ease: "sine.inOut" }, 1.7);
+
+    window.__timelines["slide4"] = tl;
+  </script>
+</template>
