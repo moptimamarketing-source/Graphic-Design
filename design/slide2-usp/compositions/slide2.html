@@ -3,20 +3,20 @@
     #root { position: absolute; inset: 0; overflow: hidden; background: #F3E7CF; }
     .full { position: absolute; left: 0; top: 0; width: 720px; height: 1080px; }
     img.full { display: block; }
-    .ubox { position: absolute; }
-    .ubox.clip { overflow: hidden; }
+    /* latar kelas dikaburkan supaya teks menonjol */
+    #s2-bgimg { filter: blur(7px) saturate(1.05); }
+    #s2-tint { background: linear-gradient(180deg, rgba(255,250,238,.35) 0%, rgba(255,250,238,0) 45%); }
+    .ubox { position: absolute; overflow: hidden; }
     .ubox img { position: absolute; left: 0; top: 0; display: block; }
-    .spark { position: absolute; width: 40px; height: 40px; opacity: 0; }
+    .spark { position: absolute; width: 42px; height: 42px; opacity: 0; }
   </style>
 
   <div id="root" data-composition-id="slide2" data-width="720" data-height="1080">
-    <!-- kelas: kamera tolak masuk perlahan -->
-    <div id="s2-bg" class="full" data-layout-ignore data-layout-allow-overflow>
-      <img class="full" src="assets/kelas.jpg" alt="Dalam kelas Minda Optima" />
-    </div>
-
-    <!-- Amanda: kepala di belakang badan (leher sambungan tersorok di bawah kolar) -->
-    <div id="s2-amanda" class="full">
+    <!-- kamera: kelas + Amanda, rapat pada muka -->
+    <div id="s2-cam" class="full" data-layout-ignore data-layout-allow-overflow>
+      <div id="s2-bg" class="full" data-layout-ignore data-layout-allow-overflow>
+        <img id="s2-bgimg" class="full" src="assets/kelas.jpg" alt="Dalam kelas Minda Optima" />
+      </div>
       <div id="s2-sway" class="full">
         <div id="s2-look" class="full">
           <div id="s2-nod" class="full">
@@ -29,22 +29,23 @@
         <img id="s2-body" class="full" src="assets/badan.png" alt="Amanda di meja dengan buku" />
       </div>
     </div>
+    <div id="s2-tint" class="full"></div>
 
-    <!-- USP: setiap teks dalam kotak sendiri (klip) supaya tak pernah keluar bingkai -->
-    <div class="ubox" id="s2-b1" style="left:30px;top:51px;width:298px;height:164px">
-      <img id="s2-u1" src="assets/usp-22hari.png" style="width:298px;height:164px" alt="Hasil dalam 22 hari — rekod terbaik, mengikut kemampuan anak" /></div>
-    <div class="ubox clip" id="s2-b2" style="left:406px;top:48px;width:263px;height:153px">
-      <img id="s2-u2" src="assets/usp-teknik.png" style="width:263px;height:153px" alt="Teknik mudah & santai" /></div>
-    <div class="ubox clip" id="s2-b3" style="left:24px;top:236px;width:210px;height:128px">
-      <img id="s2-u3" src="assets/usp-1995.png" style="width:210px;height:128px" alt="Sejak 1995" /></div>
-    <div class="ubox clip" id="s2-b4" style="left:444px;top:214px;width:266px;height:167px">
-      <img id="s2-u4" src="assets/usp-cawangan.png" style="width:266px;height:167px" alt="16 cawangan sekitar KL & Selangor" /></div>
+    <!-- 4 shot: satu USP pada satu masa, setiap satu dalam kotak sendiri (klip) -->
+    <div class="ubox" id="s2-b1" style="overflow:visible;left:102px;top:44px;width:515px;height:255px">
+      <img id="s2-u1" src="assets/usp-22hari.png" style="width:515px;height:255px" alt="Hasil dalam 22 hari — rekod terbaik, mengikut kemampuan anak" /></div>
+    <div class="ubox" id="s2-b2" style="left:162px;top:52px;width:395px;height:234px">
+      <img id="s2-u2" src="assets/usp-teknik.png" style="width:395px;height:234px" alt="Teknik mudah & santai" /></div>
+    <div class="ubox" id="s2-b3" style="left:181px;top:66px;width:357px;height:208px">
+      <img id="s2-u3" src="assets/usp-1995.png" style="width:357px;height:208px" alt="Sejak 1995" /></div>
+    <div class="ubox" id="s2-b4" style="left:131px;top:48px;width:458px;height:248px">
+      <img id="s2-u4" src="assets/usp-cawangan.png" style="width:458px;height:248px" alt="16 cawangan sekitar KL & Selangor" /></div>
 
     <!-- kilauan -->
-    <svg class="spark" id="k1" style="left:300px;top:60px" viewBox="0 0 46 46"><path d="M23 0 L28 18 L46 23 L28 28 L23 46 L18 28 L0 23 L18 18 Z" fill="#F8D010"/></svg>
-    <svg class="spark" id="k2" style="left:196px;top:228px" viewBox="0 0 46 46"><path d="M23 0 L28 18 L46 23 L28 28 L23 46 L18 28 L0 23 L18 18 Z" fill="#fff"/></svg>
-    <svg class="spark" id="k3" style="left:664px;top:338px" viewBox="0 0 46 46"><path d="M23 0 L28 18 L46 23 L28 28 L23 46 L18 28 L0 23 L18 18 Z" fill="#F8D010"/></svg>
-    <svg class="spark" id="k4" style="left:452px;top:206px" viewBox="0 0 46 46"><path d="M23 0 L28 18 L46 23 L28 28 L23 46 L18 28 L0 23 L18 18 Z" fill="#fff"/></svg>
+    <svg class="spark" id="k1" style="left:600px;top:70px" viewBox="0 0 46 46"><path d="M23 0 L28 18 L46 23 L28 28 L23 46 L18 28 L0 23 L18 18 Z" fill="#F8D010"/></svg>
+    <svg class="spark" id="k2" style="left:80px;top:250px" viewBox="0 0 46 46"><path d="M23 0 L28 18 L46 23 L28 28 L23 46 L18 28 L0 23 L18 18 Z" fill="#fff"/></svg>
+    <svg class="spark" id="k3" style="left:150px;top:60px" viewBox="0 0 46 46"><path d="M23 0 L28 18 L46 23 L28 28 L23 46 L18 28 L0 23 L18 18 Z" fill="#F8D010"/></svg>
+    <svg class="spark" id="k4" style="left:600px;top:240px" viewBox="0 0 46 46"><path d="M23 0 L28 18 L46 23 L28 28 L23 46 L18 28 L0 23 L18 18 Z" fill="#fff"/></svg>
   </div>
 
   <script>
@@ -52,60 +53,57 @@
     const D = 7;
     const PIV = "355px 668px"; // pangsi leher Amanda
 
-    // ---------- kamera: tolak masuk ke kelas (licin, tanpa gegar) ----------
-    tl.fromTo("#s2-bg", { scale: 1, transformOrigin: "385px 420px" }, { scale: 1.16, duration: D, ease: "power1.inOut" }, 0);
-    tl.fromTo("#s2-amanda", { scale: 1, transformOrigin: "360px 1080px" }, { scale: 1.05, duration: D, ease: "power1.inOut" }, 0);
+    // ---------- kamera: tolak masuk licin, rapat pada muka (tanpa gegar) ----------
+    tl.fromTo("#s2-bg", { scale: 1.06, transformOrigin: "360px 540px" }, { scale: 1.12, duration: D, ease: "none" }, 0);
+    tl.fromTo("#s2-cam", { scale: 1.18, transformOrigin: "360px 600px" }, { scale: 1.42, duration: D, ease: "power1.inOut" }, 0);
 
-    // keadaan awal
     tl.set(["#s2-h-wow", "#s2-k-senyum", "#s2-k-wow", "#s2-u1", "#s2-u2", "#s2-u3", "#s2-u4"], { opacity: 0 }, 0);
     tl.set(["#s2-look", "#s2-nod"], { transformOrigin: PIV }, 0);
     tl.set("#s2-sway", { transformOrigin: "360px 1080px" }, 0);
 
-    // ekspresi: crossfade kepala
     const toWow = (t) => tl.to("#s2-h-wow", { opacity: 1, duration: 0.18, ease: "power1.out" }, t);
     const toSenyum = (t) => tl.to("#s2-h-wow", { opacity: 0, duration: 0.22, ease: "power1.inOut" }, t);
-    // kelip mata (≈0.1s)
-    const blink = (t, which) => { tl.set(`#s2-k-${which}`, { opacity: 1 }, t); tl.set(`#s2-k-${which}`, { opacity: 0 }, t + 0.1); };
+    const blink = (t, w) => { tl.set(`#s2-k-${w}`, { opacity: 1 }, t); tl.set(`#s2-k-${w}`, { opacity: 0 }, t + 0.1); };
     const spark = (id, t) => {
       tl.fromTo(id, { scale: 0, rotation: 0, opacity: 1 }, { scale: 1, rotation: 90, duration: 0.3, ease: "back.out(3)" }, t);
       tl.to(id, { scale: 0, opacity: 0, duration: 0.25, ease: "power2.in" }, t + 0.4);
     };
+    const out = (id, t) => tl.to(id, { opacity: 0, scale: 0.92, duration: 0.25, ease: "power2.in" }, t);
 
-    // ---------- USP 1: Hasil dalam 22 hari — pop + lantun; Amanda WOW ----------
-    blink(0.15, "senyum");
-    toWow(0.38);
-    tl.fromTo("#s2-u1", { scale: 0, opacity: 0, transformOrigin: "149px 82px" },
-      { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.4)" }, 0.45);
-    tl.fromTo("#s2-nod", { y: 0 }, { y: -12, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 0.4);
-    tl.fromTo("#s2-sway", { y: 0 }, { y: -6, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 0.42);
-    spark("#k1", 0.85);
-    blink(1.45, "wow");
+    // ---------- SHOT 1 (0–1.8s): Hasil dalam 22 hari — pop + lantun; WOW ----------
+    blink(0.12, "senyum");
+    toWow(0.25);
+    tl.fromTo("#s2-u1", { scale: 0, opacity: 0, transformOrigin: "257px 127px" },
+      { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2.2)" }, 0.3);
+    tl.fromTo("#s2-nod", { y: 0 }, { y: -12, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 0.28);
+    tl.fromTo("#s2-sway", { y: 0 }, { y: -6, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 0.3);
+    spark("#k1", 0.75);
+    blink(1.25, "wow");
+    out("#s2-u1", 1.55);
 
-    // ---------- USP 2: Teknik mudah & santai — luncur masuk; senyum + angguk ----------
-    toSenyum(1.9);
-    tl.fromTo("#s2-u2", { xPercent: 100, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 2.0);
-    tl.to("#s2-nod", { y: 6, rotation: 1.5, duration: 0.32, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.15);
-    tl.to("#s2-sway", { rotation: 0.6, duration: 0.65, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.1);
-    blink(3.0, "senyum");
+    // ---------- SHOT 2 (1.85–3.55s): Teknik mudah & santai — luncur; senyum + angguk ----------
+    toSenyum(1.7);
+    tl.fromTo("#s2-u2", { xPercent: 100, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.75, ease: "power3.out" }, 1.85);
+    tl.to("#s2-nod", { y: 6, rotation: 1.5, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.95);
+    tl.to("#s2-sway", { rotation: 0.6, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.9);
+    blink(2.95, "senyum");
+    out("#s2-u2", 3.3);
 
-    // ---------- USP 3: Sejak 1995 — dari atas kiri; Amanda pandang atas kiri ----------
-    tl.to("#s2-look", { rotation: -6, x: -5, y: -3, duration: 0.6, ease: "power2.inOut" }, 3.35);
-    tl.fromTo("#s2-u3", { xPercent: -100, yPercent: -100, opacity: 0 }, { xPercent: 0, yPercent: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 3.5);
-    spark("#k2", 4.1);
+    // ---------- SHOT 3 (3.6–5.25s): Sejak 1995 — dari atas kiri; pandang atas kiri ----------
+    tl.to("#s2-look", { rotation: -6, x: -5, y: -3, duration: 0.6, ease: "power2.inOut" }, 3.45);
+    tl.fromTo("#s2-u3", { xPercent: -100, yPercent: -100, opacity: 0 }, { xPercent: 0, yPercent: 0, opacity: 1, duration: 0.75, ease: "power3.out" }, 3.6);
+    spark("#k2", 4.2);
+    out("#s2-u3", 5.0);
 
-    // ---------- USP 4: 16 cawangan — dari atas kanan; Amanda pandang & condong ke kanan ----------
-    tl.to("#s2-look", { rotation: 6, x: 5, y: -3, duration: 0.75, ease: "power2.inOut" }, 4.85);
-    tl.to("#s2-sway", { rotation: 0.9, duration: 0.75, ease: "power2.inOut" }, 4.85);
-    toWow(5.05);
-    tl.fromTo("#s2-u4", { xPercent: 100, yPercent: -100, opacity: 0 }, { xPercent: 0, yPercent: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 5.0);
-    spark("#k3", 5.6); spark("#k4", 5.75);
-    blink(5.9, "wow");
-
-    // ---------- penutup: kembali ke tengah, senyum ----------
-    tl.to("#s2-look", { rotation: 0, x: 0, y: 0, duration: 0.6, ease: "power2.inOut" }, 6.2);
-    tl.to("#s2-sway", { rotation: 0, duration: 0.6, ease: "power2.inOut" }, 6.2);
-    toSenyum(6.3);
-    blink(6.75, "senyum");
+    // ---------- SHOT 4 (5.3–7s): 16 cawangan — dari atas kanan; pandang & condong kanan, WOW ----------
+    tl.to("#s2-look", { rotation: 6, x: 5, y: -3, duration: 0.7, ease: "power2.inOut" }, 5.1);
+    tl.to("#s2-sway", { rotation: 0.9, duration: 0.7, ease: "power2.inOut" }, 5.1);
+    toWow(5.3);
+    tl.fromTo("#s2-u4", { xPercent: 100, yPercent: -100, opacity: 0 }, { xPercent: 0, yPercent: 0, opacity: 1, duration: 0.75, ease: "power3.out" }, 5.3);
+    spark("#k3", 5.85); spark("#k4", 6.0);
+    blink(6.1, "wow");
+    tl.to("#s2-look", { rotation: 0, x: 0, y: 0, duration: 0.5, ease: "power2.inOut" }, 6.45);
+    tl.to("#s2-sway", { rotation: 0, duration: 0.5, ease: "power2.inOut" }, 6.45);
 
     window.__timelines["slide2"] = tl;
   </script>
