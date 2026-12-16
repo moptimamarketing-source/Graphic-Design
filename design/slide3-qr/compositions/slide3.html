@@ -7,7 +7,6 @@
     #s3-am img, #s3-am .lyr { position: absolute; left: 0; top: 0; width: 418px; height: 508px; }
     #s3-slot { position: absolute; left: 150px; top: 200px; width: 410px; height: 145px; }
     #s3-qr { position: absolute; left: 418px; top: 480px; width: 276px; height: 316px; }
-    #s3-tel { position: absolute; left: 10px; top: 814px; width: 700px; height: 126px; }
     #s3-qr, #s3-kelip { opacity: 0; }
   </style>
 
@@ -29,7 +28,6 @@
       </div>
 
       <img id="s3-qr" src="assets/qr-kad.png" alt="Kod QR: imbas untuk daftar" />
-      <img id="s3-tel" src="assets/telefon.png" alt="012 542 6056" />
     </div>
   </div>
 
@@ -37,15 +35,14 @@
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
 
-    // 0–0.2s bertindih dengan pudar dari Slide 2. Papan tanda, tajuk & nombor telefon terus kelihatan.
+    // 0–0.2s bertindih dengan pudar dari Slide 2. Papan tanda, tajuk & teks terus kelihatan (nombor telefon kini lapisan tetap di video penuh).
     tl.set("#s3-peek", { transformOrigin: "0px 845px" }, 0);
 
     // kamera: gerak perlahan sepanjang koridor (tiada gegar)
     tl.fromTo("#s3-cam", { scale: 1.0, transformOrigin: "534px 633px" }, { scale: 1.04, duration: 5.2, ease: "sine.inOut" }, 0);
 
-    // Amanda mengintai dari kiri, serentak dengan bar telefon naik sedikit
+    // Amanda mengintai dari kiri
     tl.fromTo("#s3-peek", { x: -200, rotation: -5 }, { x: 0, rotation: 0, duration: 0.55, ease: "power2.out" }, 0);
-    tl.fromTo("#s3-tel", { y: 24 }, { y: 0, duration: 0.55, ease: "power2.out" }, 0);
     [1.7, 3.8].forEach((t) => { tl.set("#s3-kelip", { opacity: 1 }, t); tl.set("#s3-kelip", { opacity: 0 }, t + 0.11); });
 
     // QR asal: satu lantunan lembut (1.4s), kemudian diam sepenuhnya untuk diimbas

@@ -6,24 +6,26 @@
     /* pentas ikut saiz poster asal 1024x1536, dipaparkan 720x1080 */
     #s4-stage { position: absolute; left: 0; top: 0; width: 1024px; height: 1536px; transform: scale(0.703125); transform-origin: 0 0; }
     #s4-stage img { position: absolute; }
+    #s4-poster { position: absolute; left: 0; top: 0; width: 1024px; height: 1536px; transform: scale(0.89); transform-origin: 512px 0; }
     #s4-padang, #s4-asal, #s4-amanda { left: 0; top: 0; width: 1024px; height: 1536px; }
     #s4-kelas { left: 190px; top: 160px; width: 650px; height: 130px; }
     #s4-daftar { left: 40px; top: 300px; width: 984px; height: 460px; }
     #s4-sekarang { left: 0; top: 1060px; width: 1024px; height: 420px; }
-    #s4-tel { position: absolute; left: 164px; top: 1006px; width: 392px; height: 71px; display: block; }
   </style>
 
   <div id="root" data-composition-id="slide4" data-width="720" data-height="1080">
     <div id="s4-cam" class="full" data-layout-ignore data-layout-allow-overflow>
       <div id="s4-stage" data-layout-ignore data-layout-allow-overflow>
         <img id="s4-padang" src="assets/padang.jpg" alt="Padang rumput sekolah" />
+        <!-- poster dikecilkan sedikit supaya SEKARANG tidak bertindih bar telefon -->
+        <div id="s4-poster" data-layout-ignore data-layout-allow-overflow>
         <img id="s4-daftar" src="assets/teks-daftar.png" alt="DAFTAR" />
         <img id="s4-sekarang" src="assets/teks-sekarang.png" alt="SEKARANG" />
         <img id="s4-kelas" src="assets/teks-kelas.png" alt="KELAS MEMBACA" />
         <img id="s4-amanda" src="assets/amanda.png" alt="Amanda" />
+        </div>
       </div>
     </div>
-    <img id="s4-tel" src="assets/telefon.png" alt="012 542 6056" />
   </div>
 
   <script>
@@ -33,7 +35,7 @@
     // 0–0.2s bertindih dengan pudar dari Slide 3. Semua teks terus kelihatan.
     // Amanda dikecilkan sedikit (berpaksi pada kasut) supaya tidak menutup tajuk.
     tl.set("#s4-amanda", { scale: 0.86, transformOrigin: "496px 1112px" }, 0);
-    tl.fromTo("#s4-cam", { scale: 1.0, transformOrigin: "360px 540px" }, { scale: 1.025, duration: 2.6, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s4-cam", { scale: 1.0, transformOrigin: "360px 0px" }, { scale: 1.025, duration: 2.6, ease: "sine.inOut" }, 0);
 
     window.__timelines["slide4"] = tl;
   </script>
