@@ -8,7 +8,7 @@
     #s3-slot { position: absolute; left: 150px; top: 200px; width: 410px; height: 145px; }
     #s3-qr { position: absolute; left: 418px; top: 480px; width: 276px; height: 316px; }
     #s3-tel { position: absolute; left: 10px; top: 814px; width: 700px; height: 126px; }
-    #s3-slot, #s3-qr, #s3-tel, #s3-kelip { opacity: 0; }
+    #s3-qr, #s3-kelip { opacity: 0; }
   </style>
 
   <div id="root" data-composition-id="slide3" data-width="720" data-height="1080">
@@ -37,33 +37,22 @@
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
 
+    // 0–0.2s bertindih dengan pudar dari Slide 2. Papan tanda, tajuk & nombor telefon terus kelihatan.
     tl.set("#s3-peek", { transformOrigin: "0px 845px" }, 0);
-    tl.set("#s3-slot", { transformOrigin: "205px 72px" }, 0);
 
-    // ---------- kamera: gerak perlahan sepanjang koridor ----------
-    tl.fromTo("#s3-cam", { scale: 1.0, x: 0, y: 0, transformOrigin: "534px 633px" },
-      { scale: 1.05, duration: 3.6, ease: "sine.inOut" }, 0);
+    // kamera: gerak perlahan sepanjang koridor (tiada gegar)
+    tl.fromTo("#s3-cam", { scale: 1.0, transformOrigin: "534px 633px" }, { scale: 1.04, duration: 5.2, ease: "sine.inOut" }, 0);
 
-    // ---------- tajuk: pop-up lembut ----------
-    tl.fromTo("#s3-slot", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.3)" }, 0.15);
+    // Amanda mengintai dari kiri, serentak dengan bar telefon naik sedikit
+    tl.fromTo("#s3-peek", { x: -200, rotation: -5 }, { x: 0, rotation: 0, duration: 0.55, ease: "power2.out" }, 0);
+    tl.fromTo("#s3-tel", { y: 24 }, { y: 0, duration: 0.55, ease: "power2.out" }, 0);
+    [1.7, 3.8].forEach((t) => { tl.set("#s3-kelip", { opacity: 1 }, t); tl.set("#s3-kelip", { opacity: 0 }, t + 0.11); });
 
-    // ---------- Amanda mengintai dari kiri ----------
-    tl.fromTo("#s3-peek", { x: -200, rotation: -5 }, { x: 0, rotation: 0, duration: 1.05, ease: "power2.out" }, 0.05);
-    // kelip mata
-    [1.45, 2.9].forEach((t) => { tl.set("#s3-kelip", { opacity: 1 }, t); tl.set("#s3-kelip", { opacity: 0 }, t + 0.11); });
-
-    // ---------- QR: satu lantunan perlahan 1.4s, kemudian diam ----------
-    tl.set("#s3-qr", { y: 35 }, 0.4);
-    tl.to("#s3-qr", { opacity: 1, duration: 0.35, ease: "power1.out" }, 0.4);
-    tl.to("#s3-qr", { y: -7, duration: 0.8, ease: "sine.out" }, 0.4);
-    tl.to("#s3-qr", { y: 0, duration: 0.6, ease: "sine.inOut" }, 1.2);
-
-    // ---------- nombor telefon: naik licin ----------
-    tl.fromTo("#s3-tel", { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.75, ease: "power2.out" }, 0.9);
-
-    // ---------- peralihan ke taman permainan (Slide 4) ----------
-    tl.to("#s3-fg", { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 3.85);
-    tl.to("#s3-cam", { scale: 1.7, x: -130, y: -60, duration: 0.9, ease: "power2.in" }, 3.6);
+    // QR asal: satu lantunan lembut (1.4s), kemudian diam sepenuhnya untuk diimbas
+    tl.set("#s3-qr", { y: 35 }, 0.2);
+    tl.to("#s3-qr", { opacity: 1, duration: 0.25, ease: "power1.out" }, 0.2);
+    tl.to("#s3-qr", { y: -7, duration: 0.8, ease: "sine.out" }, 0.2);
+    tl.to("#s3-qr", { y: 0, duration: 0.6, ease: "sine.inOut" }, 1.0);
 
     window.__timelines["slide3"] = tl;
   </script>

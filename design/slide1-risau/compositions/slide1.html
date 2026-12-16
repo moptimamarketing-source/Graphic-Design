@@ -70,7 +70,7 @@
 
   <script>
     const tl = gsap.timeline({ paused: true });
-    const D = 3; // slide 1 = 3 saat
+    const D = 2.6; // 2.5s + 0.1s pudar ke Slide 2
 
     // ---------- larian: kamera ----------
     tl.fromTo("#s1-bg", { scale: 1, transformOrigin: "350px 560px" }, { scale: 1.12, duration: D, ease: "none" }, 0);
@@ -84,7 +84,7 @@
 
     // garisan laju berkelip
     gsap.utils.toArray("#s1-speed line").forEach((ln, i) => {
-      tl.fromTo(ln, { opacity: 0 }, { opacity: 0.55, duration: 0.16, ease: "power1.out", yoyo: true, repeat: 9 }, 0.05 + (i % 5) * 0.07);
+      tl.fromTo(ln, { opacity: 0 }, { opacity: 0.55, duration: 0.16, ease: "power1.out", yoyo: true, repeat: 5 }, 0.05 + (i % 5) * 0.07);
     });
 
     // habuk tiap langkah (kiri-kanan bergilir)
@@ -103,21 +103,18 @@
 
     // ---------- tajuk pop-up ----------
     const TO = "373px 190px";
-    tl.fromTo("#s1-title", { scale: 0, rotation: -8, opacity: 0, transformOrigin: TO },
-      { scale: 1.12, rotation: 2, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 0.25);
-    tl.to("#s1-title", { scale: 1, rotation: 0, duration: 0.25, ease: "power2.out" }, 0.67);
-    tl.to("#s1-title", { scale: 1.03, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.2);
-    tl.fromTo("#s1-sheen-bar", { x: 0 }, { x: 1000, duration: 0.7, ease: "power2.inOut" }, 1.05);
-    tl.fromTo("#s1-sheen-bar", { x: 0 }, { x: 1000, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 2.1);
+    tl.fromTo("#s1-title", { scale: 0.9, opacity: 0, transformOrigin: TO },
+      { scale: 1, opacity: 1, duration: 0.25, ease: "power2.out" }, 0);
+    tl.fromTo("#s1-sheen-bar", { x: 0 }, { x: 1000, duration: 0.45, ease: "power2.inOut" }, 0.35);
 
     // ---------- objek terapung ----------
     tl.fromTo("#s1-pencil", { y: 0, rotation: 0, transformOrigin: "80px 215px" }, { y: -6, rotation: -4, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 4 }, 0);
     tl.fromTo("#s1-eraser", { y: 0, rotation: 0, transformOrigin: "620px 880px" }, { y: 6, rotation: 5, duration: 0.95, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
 
     // ---------- kilauan ----------
-    [["#sp1", 1.5], ["#sp2", 1.75], ["#sp3", 2.6], ["#sp1", 3.2]].forEach(([id, t0], i) => {
-      tl.fromTo(id, { scale: 0, rotation: 0, opacity: 1 }, { scale: 1, rotation: 90, duration: 0.3, ease: "back.out(3)", immediateRender: i < 3 }, t0);
-      tl.to(id, { scale: 0, opacity: 0, duration: 0.25, ease: "power2.in" }, t0 + 0.35);
+    [["#sp1", 0.55], ["#sp3", 1.3]].forEach(([id, t0]) => {
+      tl.fromTo(id, { scale: 0, rotation: 0, opacity: 1 }, { scale: 1, rotation: 45, duration: 0.18, ease: "power2.out" }, t0);
+      tl.to(id, { scale: 0, opacity: 0, duration: 0.15, ease: "power2.in" }, t0 + 0.2);
     });
 
     window.__timelines["slide1"] = tl;
