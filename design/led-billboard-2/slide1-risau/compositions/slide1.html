@@ -3,7 +3,7 @@
     #root { position: absolute; inset: 0; overflow: hidden; background: #E9A45A; }
     .full { position: absolute; left: 0; top: 0; width: 720px; height: 1080px; }
     .full img, img.full { display: block; width: 720px; height: 1080px; }
-    #s1-kecil { transform: scale(0.82); transform-origin: 360px 345px; }
+    #s1-kecil { transform: scale(0.76); transform-origin: 360px 345px; }
     #s1-speed line { stroke: #fff; stroke-linecap: round; }
     .puff { position: absolute; width: 70px; height: 40px; border-radius: 50%;
             background: radial-gradient(ellipse at center, rgba(255,240,225,.85), rgba(255,240,225,0) 70%); opacity: 0; }
@@ -37,7 +37,8 @@
 
     <!-- objek terapung -->
     <img id="s1-pencil" class="full" src="assets/pencil.png" alt="" />
-    <img id="s1-eraser" class="full" src="assets/eraser.png" alt="" />
+    <!-- pemadam dinaikkan 90px supaya tidak bertindih kad QR -->
+    <img id="s1-eraser" class="full" src="assets/eraser.png" alt="" style="top:-90px" />
 
     <!-- habuk di kaki -->
     <!-- Amanda dikecilkan sedikit (paksi di kepala) supaya kaki tidak bertindih bar telefon -->
@@ -113,7 +114,7 @@
 
     // ---------- objek terapung ----------
     tl.fromTo("#s1-pencil", { y: 0, rotation: 0, transformOrigin: "80px 215px" }, { y: -6, rotation: -4, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 4 }, 0);
-    tl.fromTo("#s1-eraser", { y: 0, rotation: 0, transformOrigin: "620px 880px" }, { y: 6, rotation: 5, duration: 0.95, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+    tl.fromTo("#s1-eraser", { y: 0, rotation: 0, transformOrigin: "620px 970px" }, { y: 6, rotation: 5, duration: 0.95, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
 
     // ---------- kilauan ----------
     [["#sp1", 0.55], ["#sp3", 1.3]].forEach(([id, t0]) => {
