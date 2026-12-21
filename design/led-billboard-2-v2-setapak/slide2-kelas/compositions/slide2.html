@@ -44,21 +44,21 @@
     // Versi 15s penuh: klip 8.8s (0.1s pertama & terakhir bertindih dengan pudar silang).
     // Tulisan bertukar terus (yang lama hilang tepat sebelum yang baru muncul, tiada tindih) — setiap satu kekal ≈2.1–2.3s.
     const ZO = [1.06, -43, -20];                       // bingkai zoom keluar (cikgu + Amanda penuh)
+    // klip 8.2s (slot 8.0s dalam video 15s)
     tl.set("#s2-cam", { transformOrigin: "0px 0px", scale: 1.30, x: -147, y: -268 }, 0);
-    cam(0.00, 1.95, 1.38, -178, -298, "sine.out");     // A: paling dekat, tolak masuk perlahan
-    cam(1.95, 0.40, ...ZO, "sine.inOut");              //    zoom keluar
-    cam(2.35, 0.95, 1.32,  -56, -150, "power2.inOut"); // B: zoom masuk ke arah cikgu (kiri)
-    cam(3.30, 0.80, 1.34,  -62, -158, "sine.inOut");   //    hanyut perlahan semasa dibaca
-    cam(4.10, 0.40, ...ZO, "sine.inOut");              //    zoom keluar
-    cam(4.50, 0.95, 1.32, -230, -150, "power2.inOut"); // C: zoom masuk ke arah Amanda (kanan)
-    cam(5.45, 0.90, 1.34, -238, -158, "sine.inOut");   //    hanyut perlahan semasa dibaca
-    cam(6.35, 0.40, 1.06, -43, -60, "sine.inOut");     //    zoom keluar
-    cam(6.75, 0.95, 1.28, -139, -140, "power2.inOut"); // D: tolak masuk ke tengah
-    // 7.7–8.8: kamera stabil (pudar silang ke peta)
+    cam(0.00, 1.82, 1.38, -178, -298, "sine.out");     // A: paling dekat, tolak masuk perlahan
+    cam(1.82, 0.37, ...ZO, "sine.inOut");              //    zoom keluar
+    cam(2.19, 0.89, 1.32,  -56, -150, "power2.inOut"); // B: zoom masuk ke arah cikgu (kiri)
+    cam(3.08, 0.74, 1.34,  -62, -158, "sine.inOut");   //    hanyut perlahan semasa dibaca
+    cam(3.82, 0.37, ...ZO, "sine.inOut");              //    zoom keluar
+    cam(4.19, 0.89, 1.32, -230, -150, "power2.inOut"); // C: zoom masuk ke arah Amanda (kanan)
+    cam(5.08, 0.84, 1.34, -238, -158, "sine.inOut");   //    hanyut perlahan semasa dibaca
+    cam(5.92, 0.37, 1.06, -43, -60, "sine.inOut");     //    zoom keluar
+    cam(6.29, 0.89, 1.28, -139, -140, "power2.inOut"); // D: tolak masuk ke tengah
 
     const kelip = (id, t) => { tl.set(id, { opacity: 1 }, t); tl.set(id, { opacity: 0 }, t + 0.11); };
-    [0.9, 3.2, 5.8, 8.1].forEach(t => kelip("#s2-kc", t));
-    [1.5, 3.8, 6.2].forEach(t => kelip("#s2-ka", t));
+    [0.84, 2.98, 5.41, 7.55].forEach(t => kelip("#s2-kc", t));
+    [1.4, 3.54, 5.78].forEach(t => kelip("#s2-ka", t));
 
     const keluar = (id, t) => tl.to(id, { opacity: 0, scale: 0.95, duration: 0.25, ease: "power1.in" }, t);
     const pop = (id, t, s0, dx = 0) => {
@@ -68,13 +68,13 @@
     };
     tl.set("#b-kelas", { transformOrigin: "50% 50%" }, 0);
     tl.fromTo("#b-kelas", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 0.1);
-    keluar("#b-kelas", 1.9);                                   // KELAS MEMBACA  0.1–2.15
-    pop("#b-teknik", 2.15, 0.9, -110);  /* dari kiri */  keluar("#b-teknik", 4.05);   // TEKNIK         2.15–4.3
-    pop("#b-22hari", 4.3, 0.9, 110);  /* dari kanan */
-    tl.to("#b-22hari", { scale: 1.05, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 5.25);  // penekanan 22 HARI
-    keluar("#b-22hari", 6.3);                                  // 22 HARI        4.3–6.55
-    pop("#b-1995", 6.55, 0.78);                                // SEJAK 1995     6.55 → tamat
-    tl.set({}, {}, 8.8);
+    keluar("#b-kelas", 1.77);                                  // KELAS MEMBACA
+    pop("#b-teknik", 2.0, 0.9, -110);   keluar("#b-teknik", 3.77);   // TEKNIK (dari kiri)
+    pop("#b-22hari", 4.01, 0.9, 110);                          // 22 HARI (dari kanan)
+    tl.to("#b-22hari", { scale: 1.05, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 4.89);  // penekanan 22 HARI
+    keluar("#b-22hari", 5.87);
+    pop("#b-1995", 6.1, 0.78);                                 // SEJAK 1995 → tamat
+    tl.set({}, {}, 8.2);
 
     window.__timelines["slide2"] = tl;
   </script>

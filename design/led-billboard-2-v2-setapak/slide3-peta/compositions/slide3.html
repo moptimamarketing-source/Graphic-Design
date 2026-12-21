@@ -11,8 +11,9 @@
     #s3-nota { position: absolute; left: 21px; top: 998px; width: 679px; height: 48px; }
     #s3-fokus { position: absolute; left: 0; top: 0; width: 720px; height: 1080px; }
     #s3-sorot { position: absolute; left: 270px; top: 473px; width: 198px; height: 59px; border: 4px solid #FFD21F; border-radius: 12px; box-shadow: 0 0 14px rgba(255,210,31,.85); opacity: 0; }
-    #s3-putih { background: linear-gradient(180deg, rgba(246,248,251,.96) 0%, rgba(246,248,251,.9) 212px, rgba(246,248,251,0) 238px); opacity: 0; }
-    #s3-daftar  { position: absolute; left: 55px; top: 46px; width: 610px; height: 171px; opacity: 0; }
+    /* Slide 4: lapisan 720x1080 asal (Drive: Billboard LED 2 / Slide 4 / Layers_720x1080) */
+    .s4 { opacity: 0; }
+    #s4-cta { transform: translateY(-30px); } /* naik 30px supaya blob tidak bertindih jalur telefon + QR */
   </style>
 
   <div id="root" data-composition-id="slide3" data-width="720" data-height="1080">
@@ -22,7 +23,7 @@
     <!-- peta + label kawasan: zoom sinematik perlahan 100% → 105% -->
     <div id="s3-peta" class="full" data-layout-ignore data-layout-allow-overflow>
       <img id="s3-bgimg" class="full" style="height:1150px" src="assets/peta.jpg" alt="Peta ilustrasi KL, Selangor dan Putrajaya" />
-      <img class="full" src="assets/label-kawasan.png" alt="Selangor, Kuala Lumpur, Putrajaya" />
+      <img id="s3-kawasan" class="full" src="assets/label-kawasan.png" alt="Selangor, Kuala Lumpur, Putrajaya" />
     </div>
 
     <!-- susunan layer asal: connector → nama → pin -->
@@ -101,31 +102,40 @@
       <div id="s3-sorot"></div>
     </div>
     </div>
+    <!-- SLIDE 4: sambungan terus dari zoom peta (map_focus: anchor Setapak 486,542 → 340,405, skala 1.8) -->
+    <div id="s4" class="full" data-layout-ignore data-layout-allow-overflow>
+      <img id="s4-bg" class="full s4" src="assets/s4-peta-fokus.png" alt="Peta fokus Setapak" />
+      <img id="s4-ripple" class="full s4" src="assets/s4-ripple.png" alt="" />
+      <img id="s4-pin" class="full s4" src="assets/s4-pin.png" alt="Pin Setapak" />
+      <img id="s4-label" class="full s4" src="assets/s4-label.png" alt="Jalan Genting Klang" />
+      <div id="s4-cta" class="full">
+        <img id="s4-setapak" class="full s4" src="assets/s4-setapak.png" alt="SETAPAK" />
+        <img id="s4-blob" class="full s4" src="assets/s4-blob.png" alt="" />
+        <img id="s4-t1" class="full s4" src="assets/s4-pendaftaran.png" alt="PENDAFTARAN" />
+        <img id="s4-t2" class="full s4" src="assets/s4-2027-dibuka.png" alt="2027 DIBUKA" />
+      </div>
+    </div>
 
-    <div id="s3-putih" class="full"></div>
     <img id="s3-t1" src="assets/tajuk-16.png" alt="16 CAWANGAN" />
     <img id="s3-t2" src="assets/tajuk-kawasan.png" alt="KL • SELANGOR • PUTRAJAYA" />
     <img id="s3-nota" src="assets/nota.png" alt="Peta ilustrasi kawasan cawangan. Bukan panduan navigasi tepat" />
-    <img id="s3-daftar" src="assets/pendaftaran-dibuka.png" alt="PENDAFTARAN 2027 DIBUKA" />
   </div>
 
   <script>
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
-    const D = 4.3;
+    const D = 4.9;
 
-    // Babak 6 (10.8–15.0s dalam video penuh; klip 4.3s, 0.1s pertama bertindih pudar silang)
-    // 0.0–1.0 peta + pin | 1.0–1.7 fokus Setapak + SETAPAK | 1.7–4.3 PENDAFTARAN DIBUKA + kembali ke peta penuh
+    // Slide 3 → Slide 4 (10.2–15.0s dalam video penuh; klip 4.9s, 0.1s pertama bertindih pudar silang)
+    // 0.0–1.2 peta + 16 pin | 1.25–1.9 kamera zoom ke Setapak (terus jadi latar Slide 4)
+    // 1.9–3.75 pin, label, SETAPAK pop-up, PENDAFTARAN 2027 DIBUKA bounce | 3.75–4.9 tahan
 
-    // tajuk asal kelihatan terus, kemudian beri ruang kepada CTA
     tl.fromTo("#s3-t1", { opacity: 0, scale: 0.94, transformOrigin: "50% 60%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 0);
     tl.to("#s3-t2", { opacity: 1, duration: 0.3, ease: "power1.out" }, 0.1);
     tl.to("#s3-nota", { opacity: 1, duration: 0.3, ease: "power1.out" }, 0.1);
-    tl.to(["#s3-t1", "#s3-t2"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.0);
 
-    // 16 pin asal jatuh berturut-turut (pantas), nama muncul selepas pin mendarat
     const LOC = [[498,458],[368,293],[232,138],[604,614],[529,608],[416,268],[581,379],[486,370],[588,511],[620,522],[401,284],[599,587],[505,426],[566,459],[337,255],[163,80]];
-    const T0 = 0.05, GAP = 0.045, DROP = 0.2;
+    const T0 = 0.05, GAP = 0.05, DROP = 0.2;
     LOC.forEach(([ax, ncx], i) => {
       const k = String(i + 1).padStart(2, "0"), t = T0 + i * GAP, land = t + DROP;
       tl.fromTo(`#p${k}`, { y: -30, opacity: 0 }, { y: 0, duration: DROP, ease: "power2.in" }, t);
@@ -137,18 +147,35 @@
       const dx = ax > ncx ? 10 : -10;
       tl.fromTo(`#n${k}`, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.18, ease: "power2.out" }, land);
     });
+    tl.fromTo("#s3-sorot", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 1.0);
 
-    // kamera: fokus ke Setapak (pin 08), latar peta dikaburkan; label, telefon & QR kekal tajam
+    // kamera: zoom lancar terus ke Setapak dengan skala & anjakan sama seperti latar Slide 4
     tl.set("#s3-fokus", { transformOrigin: "0px 0px", scale: 1, x: 0, y: 0 }, 0);
-    tl.to("#s3-fokus", { scale: 1.45, x: -244, y: -96, duration: 0.7, ease: "power2.inOut" }, 1.0);
-    tl.fromTo("#s3-bgimg", { filter: "blur(0px)" }, { filter: "blur(4px)", duration: 0.7, ease: "power1.inOut" }, 1.0);
-    tl.to("#s3-putih", { opacity: 1, duration: 0.5, ease: "power1.out" }, 1.0);
-    tl.fromTo("#s3-sorot", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, 1.35);
-    // PENDAFTARAN 2027 DIBUKA
-    tl.fromTo("#s3-daftar", { opacity: 0, y: 18, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power2.out" }, 1.5);
-    // kembali ke peta penuh untuk tahan akhir (semua 16 lokasi boleh dilihat)
-    tl.to("#s3-fokus", { scale: 1, x: 0, y: 0, duration: 0.8, ease: "power2.inOut" }, 2.55);
-    tl.to("#s3-bgimg", { filter: "blur(0px)", duration: 0.8, ease: "power1.inOut" }, 2.55);
+    tl.to("#s3-fokus", { scale: 1.8, x: -534.8, y: -471.6, duration: 0.65, ease: "power2.inOut" }, 1.25);
+    tl.to(["#s3-t1", "#s3-t2"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.25);
+    tl.to(["#s3-conn", "#s3-nama", "#s3-pin", "#s3-sorot", "#s3-kawasan"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.55);
+    tl.to("#s4-bg", { opacity: 1, duration: 0.15, ease: "none" }, 1.85);
+
+    // SLIDE 4
+    const S = 1.9;
+    tl.fromTo("#s4-bg", { scale: 1, transformOrigin: "340px 405px" }, { scale: 1.05, duration: 4.9 - S, ease: "sine.inOut" }, S);
+    // pin merah jatuh + lantun kecil (pivot titik bawah)
+    tl.fromTo("#s4-pin", { y: -110, opacity: 0, transformOrigin: "340px 405px" }, { y: 0, duration: 0.32, ease: "power2.in" }, S);
+    tl.to("#s4-pin", { opacity: 1, duration: 0.1 }, S);
+    tl.to("#s4-pin", { scaleY: 0.9, scaleX: 1.06, duration: 0.08, ease: "power1.out" }, S + 0.32);
+    tl.to("#s4-pin", { scaleY: 1, scaleX: 1, y: -12, duration: 0.14, ease: "power1.out" }, S + 0.40);
+    tl.to("#s4-pin", { y: 0, duration: 0.16, ease: "power1.in" }, S + 0.54);
+    tl.fromTo("#s4-ripple", { opacity: 0, scale: 0.4, transformOrigin: "340px 408px" }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, S + 0.3);
+    tl.to("#s4-ripple", { scale: 1.12, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 2 }, S + 0.75);
+    // label Jalan Genting Klang dari kanan
+    tl.fromTo("#s4-label", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, S + 0.45);
+    // SETAPAK 3D pop-up 80% → 106% → 100%
+    tl.fromTo("#s4-setapak", { opacity: 0, scale: 0.8, transformOrigin: "362px 539px" }, { opacity: 1, scale: 1.06, duration: 0.3, ease: "power2.out" }, S + 0.6);
+    tl.to("#s4-setapak", { scale: 1, duration: 0.18, ease: "sine.inOut" }, S + 0.9);
+    // blob navy masuk, kemudian PENDAFTARAN & 2027 DIBUKA bounce (berperingkat)
+    tl.fromTo("#s4-blob", { opacity: 0, scale: 0.85, transformOrigin: "361px 731px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, S + 0.95);
+    tl.fromTo("#s4-t1", { opacity: 0, y: -55 }, { opacity: 1, y: 0, duration: 0.65, ease: "bounce.out" }, S + 1.1);
+    tl.fromTo("#s4-t2", { opacity: 0, y: -55 }, { opacity: 1, y: 0, duration: 0.65, ease: "bounce.out" }, S + 1.22);
     tl.set({}, {}, D);
 
     window.__timelines["slide3"] = tl;
