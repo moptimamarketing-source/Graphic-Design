@@ -10,10 +10,11 @@
     #s2-kc { left: 249px; top: 454px; width: 42px; height: 23px; }
     #s2-ka { left: 495px; top: 506px; width: 24px; height: 19px; }
     /* tipografi pada ruang skrin (bebas daripada kamera) */
-    #b-kelas  { left: 7px;   top: 0px;   width: 705px; height: 115px; }
-    #b-teknik { left: 6px;   top: 120px; width: 363px; height: 188px; }
-    #b-22hari { left: 349px; top: 120px; width: 365px; height: 187px; }
-    #b-1995   { left: 171px; top: 296px; width: 378px; height: 101px; }
+    /* tipografi pada ruang skrin; satu USP pada satu masa, dibesarkan untuk LED */
+    #b-kelas  { left: 25px;  top: 70px;  width: 670px; height: 109px; }
+    #b-teknik { left: 124px; top: 62px;  width: 472px; height: 244px; }
+    #b-22hari { left: 122px; top: 62px;  width: 475px; height: 243px; }
+    #b-1995   { left: 105px; top: 130px; width: 510px; height: 136px; }
   </style>
 
   <div id="root" data-composition-id="slide2" data-width="720" data-height="1080">
@@ -38,34 +39,39 @@
     const tl = gsap.timeline({ paused: true });
     const cam = (t, d, s, x, y, ease) => tl.to("#s2-cam", { scale: s, x, y, duration: d, ease }, t);
 
-    // KAMERA (transform-origin 0 0; kepala kekal di bawah tipografi, y ≥ ~380)
-    tl.set("#s2-cam", { transformOrigin: "0px 0px", scale: 1, x: 0, y: 0 }, 0);
-    cam(0.0, 1.2, 1.20, -100, -80, "power2.inOut");   // 1: zoom masuk ke cikgu & Amanda
-    cam(1.2, 1.3, 1.05,  -18, -12, "sine.inOut");     // 2: zoom keluar
-    cam(2.5, 1.3, 1.08,    0, -24, "sine.inOut");     // 3: gerak halus ke kiri
-    cam(3.8, 1.2, 1.14,  -76, -52, "sine.inOut");     // 4: tolak masuk sinematik
-    // 5 (5.0–6.5): kamera stabil
+    // KAMERA (transform-origin 0 0). Kepala sentiasa di bawah tulisan.
+    const ZO = [1.06, -43, -20];                       // bingkai zoom keluar (cikgu + Amanda penuh)
+    tl.set("#s2-cam", { transformOrigin: "0px 0px", scale: 1.30, x: -147, y: -268 }, 0);
+    cam(0.00, 1.50, 1.38, -178, -298, "power1.out");  // A: paling dekat, tolak masuk perlahan
+    cam(1.50, 0.45, ...ZO, "sine.inOut");              //    zoom keluar
+    cam(1.95, 1.05, 1.32,  -56, -180, "power2.inOut"); // B: zoom masuk ke arah cikgu (kiri)
+    cam(3.00, 0.45, ...ZO, "sine.inOut");              //    zoom keluar
+    cam(3.45, 1.05, 1.32, -230, -180, "power2.inOut"); // C: zoom masuk ke arah Amanda (kanan)
+    cam(4.50, 0.45, 1.06, -43, -60, "sine.inOut");     //    zoom keluar
+    cam(4.95, 1.05, 1.28, -139, -160, "power2.inOut"); // D: tolak masuk ke tengah
+    // 6.0–6.5: kamera stabil (sedia untuk peralihan ke peta)
 
     // kelipan mata semula jadi
     const kelip = (id, t) => { tl.set(id, { opacity: 1 }, t); tl.set(id, { opacity: 0 }, t + 0.11); };
-    [0.85, 3.25, 5.7].forEach(t => kelip("#s2-kc", t));
-    [1.75, 4.45, 6.15].forEach(t => kelip("#s2-ka", t));
+    [0.9, 2.6, 5.5].forEach(t => kelip("#s2-kc", t));
+    [1.2, 3.9, 6.05].forEach(t => kelip("#s2-ka", t));
 
-    // 1) KELAS MEMBACA masuk dari atas
-    tl.fromTo("#b-kelas", { y: -130, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.1);
-    // 2) HASIL DALAM 22 HARI (kanan): pop 85% → 105% → 100%
-    tl.set("#b-22hari", { transformOrigin: "50% 50%" }, 0);
-    tl.fromTo("#b-22hari", { scale: 0.85, opacity: 0 }, { scale: 1.05, opacity: 1, duration: 0.3, ease: "power2.out" }, 1.3);
-    tl.to("#b-22hari", { scale: 1, duration: 0.22, ease: "sine.inOut" }, 1.6);
-    // 3) TEKNIK MUDAH & SANTAI (kiri): gelongsor lembut + pop kecil
-    tl.set("#b-teknik", { transformOrigin: "50% 50%" }, 0);
-    tl.fromTo("#b-teknik", { x: -60, scale: 0.92, opacity: 0 }, { x: 0, scale: 1.03, opacity: 1, duration: 0.42, ease: "power3.out" }, 2.6);
-    tl.to("#b-teknik", { scale: 1, duration: 0.2, ease: "sine.inOut" }, 3.02);
-    // 4) SEJAK 1995 (tengah, bawah kedua-dua USP): scale-up menekankan 1995
-    tl.set("#b-1995", { transformOrigin: "50% 50%" }, 0);
-    tl.fromTo("#b-1995", { scale: 0.6, opacity: 0 }, { scale: 1.06, opacity: 1, duration: 0.38, ease: "power2.out" }, 3.9);
-    tl.to("#b-1995", { scale: 1, duration: 0.25, ease: "sine.inOut" }, 4.28);
-    // 5) semua tipografi kekal hingga 6.5s
+    const keluar = (id, t) => tl.to(id, { opacity: 0, scale: 0.9, duration: 0.25, ease: "power1.in" }, t);
+    const pop = (id, t, s0) => {
+      tl.set(id, { transformOrigin: "50% 50%" }, 0);
+      tl.fromTo(id, { scale: s0, opacity: 0 }, { scale: 1.05, opacity: 1, duration: 0.3, ease: "power2.out" }, t);
+      tl.to(id, { scale: 1, duration: 0.2, ease: "sine.inOut" }, t + 0.3);
+    };
+    // A) KELAS MEMBACA masuk dari atas, hilang semasa zoom keluar
+    tl.set("#b-kelas", { transformOrigin: "50% 50%" }, 0);
+    tl.fromTo("#b-kelas", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.05);
+    keluar("#b-kelas", 1.5);
+    // B) TEKNIK MUDAH & SANTAI pop
+    pop("#b-teknik", 1.95, 0.85); keluar("#b-teknik", 3.0);
+    // C) HASIL DALAM 22 HARI pop
+    pop("#b-22hari", 3.45, 0.85); keluar("#b-22hari", 4.5);
+    // D) SEJAK 1995 scale-up, kekal hingga tamat
+    pop("#b-1995", 4.95, 0.7);
     tl.set({}, {}, 6.5);
 
     window.__timelines["slide2"] = tl;
