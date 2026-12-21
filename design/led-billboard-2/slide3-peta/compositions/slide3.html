@@ -1,0 +1,130 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F4F7FA; }
+    .full { position: absolute; left: 0; top: 0; width: 720px; height: 1080px; }
+    img { display: block; }
+    .ly { position: absolute; }
+    .c, .n, .b, .p, #s3-t1, #s3-t2 { opacity: 0; }
+    #s3-t1 { position: absolute; left:120px;top:64px;width:477px;height:48px; }
+    #s3-t2 { position: absolute; left:168px;top:144px;width:386px;height:19px; }
+    /* nota dinaikkan 108px supaya tidak bertindih bar telefon tetap (y 966–1040) */
+    #s3-nota { position: absolute; left: 21px; top: 907px; width: 679px; height: 48px; }
+  </style>
+
+  <div id="root" data-composition-id="slide3" data-width="720" data-height="1080">
+    <!-- peta + label kawasan: zoom sinematik perlahan 100% → 105% -->
+    <div id="s3-peta" class="full" data-layout-ignore data-layout-allow-overflow>
+      <img class="full" src="assets/peta.jpg" alt="Peta ilustrasi KL, Selangor dan Putrajaya" />
+      <img class="full" src="assets/label-kawasan.png" alt="Selangor, Kuala Lumpur, Putrajaya" />
+    </div>
+
+    <!-- susunan layer asal: connector → nama → pin -->
+    <div id="s3-conn" class="full">
+      <img class="ly c" id="c01" src="assets/conn-01.png" style="left:496px;top:338px;width:4px;height:37px" alt="" />
+      <img class="ly c" id="c02" src="assets/conn-02.png" style="left:347px;top:353px;width:23px;height:12px" alt="" />
+      <img class="ly c" id="c03" src="assets/conn-03.png" style="left:231px;top:418px;width:4px;height:34px" alt="" />
+      <img class="ly c" id="c04" src="assets/conn-04.png" style="left:602px;top:373px;width:4px;height:33px" alt="" />
+      <img class="ly c" id="c05" src="assets/conn-05.png" style="left:527px;top:339px;width:12px;height:108px" alt="" />
+      <img class="ly c" id="c06" src="assets/conn-06.png" style="left:342px;top:387px;width:76px;height:63px" alt="" />
+      <img class="ly c" id="c07" src="assets/conn-07.png" style="left:454px;top:470px;width:129px;height:62px" alt="" />
+      <img class="ly c" id="c08" src="assets/conn-08.png" style="left:460px;top:512px;width:28px;height:4px" alt="" />
+      <img class="ly c" id="c09" src="assets/conn-09.png" style="left:583px;top:530px;width:8px;height:52px" alt="" />
+      <img class="ly c" id="c10" src="assets/conn-10.png" style="left:596px;top:596px;width:27px;height:21px" alt="" />
+      <img class="ly c" id="c11" src="assets/conn-11.png" style="left:373px;top:671px;width:30px;height:4px" alt="" />
+      <img class="ly c" id="c12" src="assets/conn-12.png" style="left:598px;top:794px;width:4px;height:43px" alt="" />
+      <img class="ly c" id="c13" src="assets/conn-13.png" style="left:478px;top:794px;width:29px;height:4px" alt="" />
+      <img class="ly c" id="c14" src="assets/conn-14.png" style="left:539px;top:703px;width:29px;height:9px" alt="" />
+      <img class="ly c" id="c15" src="assets/conn-15.png" style="left:311px;top:789px;width:28px;height:4px" alt="" />
+      <img class="ly c" id="c16" src="assets/conn-16.png" style="left:141px;top:554px;width:24px;height:4px" alt="" />
+    </div>
+    <div id="s3-nama" class="full">
+      <img class="ly n" id="n01" src="assets/nama-01.png" style="left:391px;top:309px;width:135px;height:32px" alt="Sri Gombak" />
+      <img class="ly n" id="n02" src="assets/nama-02.png" style="left:236px;top:309px;width:114px;height:48px" alt="Selayang (Paragon)" />
+      <img class="ly n" id="n03" src="assets/nama-03.png" style="left:16px;top:449px;width:244px;height:32px" alt="Bandar Sri Damansara" />
+      <img class="ly n" id="n04" src="assets/nama-04.png" style="left:521px;top:344px;width:186px;height:32px" alt="Taman Melawati" />
+      <img class="ly n" id="n05" src="assets/nama-05.png" style="left:536px;top:294px;width:145px;height:48px" alt="KL Traders (Jalan Gombak)" />
+      <img class="ly n" id="n06" src="assets/nama-06.png" style="left:191px;top:359px;width:155px;height:32px" alt="Maxim Sentul" />
+      <img class="ly n" id="n07" src="assets/nama-07.png" style="left:301px;top:529px;width:156px;height:48px" alt="Wangsa Maju (Seksyen 5)" />
+      <img class="ly n" id="n08" src="assets/nama-08.png" style="left:276px;top:479px;width:187px;height:48px" alt="Setapak (Jalan Genting Klang)" />
+      <img class="ly n" id="n09" src="assets/nama-09.png" style="left:436px;top:579px;width:150px;height:32px" alt="Setiawangsa" />
+      <img class="ly n" id="n10" src="assets/nama-10.png" style="left:446px;top:614px;width:153px;height:48px" alt="Ampang (Taman Dagang)" />
+      <img class="ly n" id="n11" src="assets/nama-11.png" style="left:191px;top:654px;width:185px;height:48px" alt="Seri Kembangan (Pinggiran Putra)" />
+      <img class="ly n" id="n12" src="assets/nama-12.png" style="left:491px;top:834px;width:192px;height:48px" alt="Bandar Seri Putra (Kajang)" />
+      <img class="ly n" id="n13" src="assets/nama-13.png" style="left:371px;top:774px;width:110px;height:48px" alt="Bangi (Seksyen 9)" />
+      <img class="ly n" id="n14" src="assets/nama-14.png" style="left:376px;top:709px;width:166px;height:48px" alt="Prima Saujana (Kajang)" />
+      <img class="ly n" id="n15" src="assets/nama-15.png" style="left:196px;top:769px;width:118px;height:48px" alt="Putrajaya (Presint 15)" />
+      <img class="ly n" id="n16" src="assets/nama-16.png" style="left:16px;top:534px;width:128px;height:48px" alt="Shah Alam (Seksyen 7)" />
+    </div>
+    <div id="s3-pin" class="full">
+      <img class="ly b" id="b01" src="assets/bayang-01.png" style="left:484px;top:391px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b02" src="assets/bayang-02.png" style="left:354px;top:380px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b03" src="assets/bayang-03.png" style="left:218px;top:438px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b04" src="assets/bayang-04.png" style="left:590px;top:422px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b05" src="assets/bayang-05.png" style="left:515px;top:464px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b06" src="assets/bayang-06.png" style="left:402px;top:467px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b07" src="assets/bayang-07.png" style="left:567px;top:492px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b08" src="assets/bayang-08.png" style="left:472px;top:534px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b09" src="assets/bayang-09.png" style="left:574px;top:552px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b10" src="assets/bayang-10.png" style="left:606px;top:620px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b11" src="assets/bayang-11.png" style="left:387px;top:697px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b12" src="assets/bayang-12.png" style="left:585px;top:821px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b13" src="assets/bayang-13.png" style="left:491px;top:822px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b14" src="assets/bayang-14.png" style="left:552px;top:729px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b15" src="assets/bayang-15.png" style="left:323px;top:817px;width:35px;height:18px" alt="" />
+      <img class="ly b" id="b16" src="assets/bayang-16.png" style="left:149px;top:577px;width:35px;height:18px" alt="" />
+      <img class="ly p" id="p01" src="assets/pin-01.png" style="left:481px;top:348px;width:34px;height:52px" alt="" />
+      <img class="ly p" id="p02" src="assets/pin-02.png" style="left:351px;top:338px;width:34px;height:51px" alt="" />
+      <img class="ly p" id="p03" src="assets/pin-03.png" style="left:214px;top:393px;width:36px;height:54px" alt="" />
+      <img class="ly p" id="p04" src="assets/pin-04.png" style="left:587px;top:378px;width:35px;height:53px" alt="" />
+      <img class="ly p" id="p05" src="assets/pin-05.png" style="left:511px;top:418px;width:36px;height:55px" alt="" />
+      <img class="ly p" id="p06" src="assets/pin-06.png" style="left:398px;top:421px;width:36px;height:55px" alt="" />
+      <img class="ly p" id="p07" src="assets/pin-07.png" style="left:563px;top:445px;width:37px;height:56px" alt="" />
+      <img class="ly p" id="p08" src="assets/pin-08.png" style="left:467px;top:486px;width:38px;height:57px" alt="" />
+      <img class="ly p" id="p09" src="assets/pin-09.png" style="left:569px;top:503px;width:38px;height:58px" alt="" />
+      <img class="ly p" id="p10" src="assets/pin-10.png" style="left:600px;top:568px;width:40px;height:61px" alt="" />
+      <img class="ly p" id="p11" src="assets/pin-11.png" style="left:380px;top:642px;width:42px;height:64px" alt="" />
+      <img class="ly p" id="p12" src="assets/pin-12.png" style="left:576px;top:761px;width:46px;height:69px" alt="" />
+      <img class="ly p" id="p13" src="assets/pin-13.png" style="left:482px;top:762px;width:46px;height:69px" alt="" />
+      <img class="ly p" id="p14" src="assets/pin-14.png" style="left:545px;top:673px;width:43px;height:65px" alt="" />
+      <img class="ly p" id="p15" src="assets/pin-15.png" style="left:315px;top:758px;width:45px;height:68px" alt="" />
+      <img class="ly p" id="p16" src="assets/pin-16.png" style="left:144px;top:527px;width:39px;height:59px" alt="" />
+    </div>
+
+    <img id="s3-t1" src="assets/tajuk-16.png" alt="16 CAWANGAN" />
+    <img id="s3-t2" src="assets/tajuk-kawasan.png" alt="KL • SELANGOR • PUTRAJAYA" />
+    <img id="s3-nota" src="assets/nota.png" alt="Peta ilustrasi kawasan cawangan. Bukan panduan navigasi tepat" />
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const D = 5;
+
+    // 1) peta: zoom perlahan 100% → 105%
+    tl.fromTo("#s3-peta", { scale: 1, transformOrigin: "430px 600px" }, { scale: 1.05, duration: D, ease: "sine.inOut" }, 0);
+
+    // 2) tajuk: scale-up lembut, subtajuk fade-in
+    tl.fromTo("#s3-t1", { opacity: 0, scale: 0.86, transformOrigin: "50% 60%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 0.05);
+    tl.to("#s3-t2", { opacity: 1, duration: 0.4, ease: "power1.out" }, 0.3);
+
+    // 3) 16 pin jatuh berturut-turut (jarak 0.12s), lantun kecil sekali
+    // 4) nama + garisan muncul sebaik pin mendarat, gelongsor pendek dari arah pin
+    const LOC = [[498,458],[368,293],[232,138],[604,614],[529,608],[416,268],[581,379],[486,370],[588,511],[620,522],[401,284],[599,587],[505,426],[566,459],[337,255],[163,80]]; // [anchor_x, pusat_label_x]
+    const T0 = 0.55, GAP = 0.12, DROP = 0.22;
+    LOC.forEach(([ax, ncx], i) => {
+      const k = String(i + 1).padStart(2, "0"), t = T0 + i * GAP, land = t + DROP;
+      tl.fromTo(`#p${k}`, { y: -38, opacity: 0 }, { y: 0, duration: DROP, ease: "power2.in" }, t);
+      tl.to(`#p${k}`, { opacity: 1, duration: 0.08, ease: "none" }, t);
+      tl.to(`#p${k}`, { y: -5, duration: 0.09, ease: "power1.out" }, land);
+      tl.to(`#p${k}`, { y: 0, duration: 0.11, ease: "power1.in" }, land + 0.09);
+      tl.fromTo(`#b${k}`, { opacity: 0, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: DROP, ease: "power1.in" }, t);
+      tl.to(`#c${k}`, { opacity: 1, duration: 0.15, ease: "power1.out" }, land);
+      const dx = ax > ncx ? 12 : -12;
+      tl.fromTo(`#n${k}`, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.22, ease: "power2.out" }, land);
+    });
+    // 5) semua kekal stabil hingga tamat (> 2s)
+    tl.set({}, {}, D);
+
+    window.__timelines["slide3"] = tl;
+  </script>
+</template>
