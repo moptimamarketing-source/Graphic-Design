@@ -40,42 +40,37 @@
     const cam = (t, d, s, x, y, ease) => tl.to("#s2-cam", { scale: s, x, y, duration: d, ease }, t);
 
     // KAMERA (transform-origin 0 0). Kepala sentiasa di bawah tulisan.
+    // Versi 15s penuh: klip 8.0s (0.1s pertama & terakhir bertindih dengan pudar silang)
     const ZO = [1.06, -43, -20];                       // bingkai zoom keluar (cikgu + Amanda penuh)
     tl.set("#s2-cam", { transformOrigin: "0px 0px", scale: 1.30, x: -147, y: -268 }, 0);
-    cam(0.00, 2.10, 1.38, -178, -298, "sine.out");     // A: paling dekat, tolak masuk perlahan
-    cam(2.10, 0.50, ...ZO, "sine.inOut");              //    zoom keluar
-    cam(2.60, 1.15, 1.32,  -56, -180, "power2.inOut"); // B: zoom masuk ke arah cikgu (kiri)
-    cam(3.75, 0.85, 1.34,  -62, -188, "sine.inOut");   //    hanyut perlahan semasa dibaca
-    cam(4.60, 0.50, ...ZO, "sine.inOut");              //    zoom keluar
-    cam(5.10, 1.15, 1.32, -230, -180, "power2.inOut"); // C: zoom masuk ke arah Amanda (kanan)
-    cam(6.25, 1.35, 1.34, -238, -188, "sine.inOut");   //    hanyut perlahan semasa dibaca
-    cam(7.60, 0.50, 1.06, -43, -60, "sine.inOut");     //    zoom keluar
-    cam(8.10, 1.15, 1.28, -139, -160, "power2.inOut"); // D: tolak masuk ke tengah
-    // 9.25–10.0: kamera stabil (sedia untuk peralihan ke peta)
+    cam(0.00, 1.85, 1.38, -178, -298, "sine.out");     // A: paling dekat, tolak masuk perlahan
+    cam(1.85, 0.40, ...ZO, "sine.inOut");              //    zoom keluar
+    cam(2.25, 1.00, 1.32,  -56, -180, "power2.inOut"); // B: zoom masuk ke arah cikgu (kiri)
+    cam(3.25, 0.70, 1.34,  -62, -188, "sine.inOut");   //    hanyut perlahan semasa dibaca
+    cam(3.95, 0.40, ...ZO, "sine.inOut");              //    zoom keluar
+    cam(4.35, 1.00, 1.32, -230, -180, "power2.inOut"); // C: zoom masuk ke arah Amanda (kanan)
+    cam(5.35, 0.85, 1.34, -238, -188, "sine.inOut");   //    hanyut perlahan semasa dibaca
+    cam(6.20, 0.40, 1.06, -43, -60, "sine.inOut");     //    zoom keluar
+    cam(6.60, 1.00, 1.28, -139, -160, "power2.inOut"); // D: tolak masuk ke tengah
+    // 7.6–8.0: kamera stabil (pudar silang ke peta)
 
-    // kelipan mata semula jadi
     const kelip = (id, t) => { tl.set(id, { opacity: 1 }, t); tl.set(id, { opacity: 0 }, t + 0.11); };
-    [1.0, 3.6, 6.6, 9.2].forEach(t => kelip("#s2-kc", t));
-    [1.6, 4.3, 7.1, 9.6].forEach(t => kelip("#s2-ka", t));
+    [0.9, 3.05, 5.6, 7.5].forEach(t => kelip("#s2-kc", t));
+    [1.45, 3.6, 6.0].forEach(t => kelip("#s2-ka", t));
 
-    // tulisan masuk lembut dan kekal lama supaya sempat dibaca (≈2–2.5s setiap satu)
-    const keluar = (id, t) => tl.to(id, { opacity: 0, scale: 0.94, duration: 0.35, ease: "power1.in" }, t);
+    const keluar = (id, t) => tl.to(id, { opacity: 0, scale: 0.94, duration: 0.3, ease: "power1.in" }, t);
     const pop = (id, t, s0) => {
       tl.set(id, { transformOrigin: "50% 50%" }, 0);
-      tl.fromTo(id, { scale: s0, opacity: 0 }, { scale: 1.04, opacity: 1, duration: 0.45, ease: "power2.out" }, t);
-      tl.to(id, { scale: 1, duration: 0.3, ease: "sine.inOut" }, t + 0.45);
+      tl.fromTo(id, { scale: s0, opacity: 0 }, { scale: 1.04, opacity: 1, duration: 0.4, ease: "power2.out" }, t);
+      tl.to(id, { scale: 1, duration: 0.25, ease: "sine.inOut" }, t + 0.4);
     };
-    // A) KELAS MEMBACA masuk dari atas (0.1–2.1s)
     tl.set("#b-kelas", { transformOrigin: "50% 50%" }, 0);
-    tl.fromTo("#b-kelas", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 0.1);
-    keluar("#b-kelas", 2.1);
-    // B) TEKNIK MUDAH & SANTAI (2.65–4.6s)
-    pop("#b-teknik", 2.65, 0.88); keluar("#b-teknik", 4.6);
-    // C) HASIL DALAM 22 HARI + nota (5.15–7.6s, paling lama sebab teks paling banyak)
-    pop("#b-22hari", 5.15, 0.88); keluar("#b-22hari", 7.6);
-    // D) SEJAK 1995 (8.15s → tamat)
-    pop("#b-1995", 8.15, 0.75);
-    tl.set({}, {}, 10);
+    tl.fromTo("#b-kelas", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 0.1);
+    keluar("#b-kelas", 1.85);                          // KELAS MEMBACA ≈1.75s
+    pop("#b-teknik", 2.3, 0.88); keluar("#b-teknik", 3.95);   // TEKNIK ≈1.65s
+    pop("#b-22hari", 4.4, 0.88); keluar("#b-22hari", 6.2);    // 22 HARI ≈1.8s
+    pop("#b-1995", 6.6, 0.75);                         // SEJAK 1995 → tamat
+    tl.set({}, {}, 8);
 
     window.__timelines["slide2"] = tl;
   </script>
