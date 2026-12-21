@@ -10,3 +10,6 @@ Nombor telefon + QR (dari Drive) ditindih sebagai SATU lapisan tetap `kenalan/ke
 
 ## Video penuh 15s
 `video-15s/minda-optima-led2-15s-720x1080.mp4`: Slide 1 (0–2.2s, klip dipotong 2.3s) → Slide 2 (2.2–10.8s) → Slide 3 (10.8–15s), pudar silang 0.2s (xfade offset 2.1 & 10.7), lapisan telefon + QR ditindih sekali di atas cantuman (statik 0–15s). Slide 4 belum ada.
+
+## Eksport HD
+Setiap slide dirender tanpa kehilangan (CRF 0), kemudian dicantum dan dikod SEKALI: H.264 High@4.2, CRF 10, ~10 Mbps, keyframe setiap 1s, BT.709, 720×1080, 60fps, 15.000s. Blob Slide 2 disediakan pada saiz paparan sebenar (Lanczos + tajam ringan), bukan diregang pelayar.
