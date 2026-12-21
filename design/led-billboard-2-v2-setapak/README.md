@@ -20,4 +20,4 @@ Perlu disahkan sebelum tayangan: status pendaftaran 2027 cawangan Setapak.
 
 Masa video penuh: Slide 1 0–2.2s, Slide 2 2.2–9.8s (klip 7.8s), Peta → Slide 4 9.8–15.0s (klip 5.3s; peta 0–1.55s, zoom 1.6–2.25s); pudar silang 0.2s (offset 2.1 & 9.7).
 
-Logo Minda Optima (Drive: MindaOptima logo latest.png) di kanan atas (≈106×75 px, x608 y4), stroke putih ikut bentuk logo tanpa plat; sebahagian lapisan tetap `kenalan/kenalan-overlay-logo.png` bersama telefon + QR, 0–15s. Blob USP Slide 2 diturunkan 20–50px dan kamera B/C/D direndahkan supaya tidak bertindih logo. Nota "Peta ilustrasi kawasan" dibuang atas arahan.
+Logo Minda Optima (Drive: MindaOptima logo latest.png) di kanan atas, lebar logo 140 px (147×99 termasuk stroke, x565 y6), stroke putih nipis 1.6 px ikut bentuk logo, tiada bayang, tiada plat; sebahagian lapisan tetap `kenalan/kenalan-overlay-logo.png` bersama telefon + QR, 0–15s. Untuk memberi ruang: tajuk Slide 1 dikecilkan 89% (paksi bawah-tengah), blob USP Slide 2 diturunkan 45–75px (kamera B/C/D direndahkan), tajuk peta Slide 3 diturunkan 45px. Nota "Peta ilustrasi kawasan" dibuang. Label Shah Alam kini navy seperti label lain.

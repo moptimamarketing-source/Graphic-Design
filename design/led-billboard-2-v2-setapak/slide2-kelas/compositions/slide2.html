@@ -11,11 +11,11 @@
     #s2-ka { left: 495px; top: 506px; width: 24px; height: 19px; }
     /* tipografi pada ruang skrin (bebas daripada kamera) */
     /* tipografi pada ruang skrin; satu USP pada satu masa, dibesarkan untuk LED */
-    /* blob diturunkan 20–50px supaya tidak bertindih logo (kanan atas). tipografi ikut storyboard final: blob navy organik besar, tulisan putih Poppins ExtraBold rapat */
-    #b-kelas  { left: 13px; top: 75px; width: 691px; height: 128px; }
-    #b-teknik { left: 43px; top: 68px; width: 630px; height: 312px; }
-    #b-22hari { left: 44px; top: 67px; width: 628px; height: 316px; }
-    #b-1995   { left: 45px; top: 102px; width: 626px; height: 274px; }
+    /* blob diturunkan 45–75px supaya tidak bertindih logo (kanan atas). tipografi ikut storyboard final: blob navy organik besar, tulisan putih Poppins ExtraBold rapat */
+    #b-kelas  { left: 13px; top: 100px; width: 691px; height: 128px; }
+    #b-teknik { left: 43px; top: 93px; width: 630px; height: 312px; }
+    #b-22hari { left: 44px; top: 92px; width: 628px; height: 316px; }
+    #b-1995   { left: 45px; top: 127px; width: 626px; height: 274px; }
   </style>
 
   <div id="root" data-composition-id="slide2" data-width="720" data-height="1080">
@@ -48,13 +48,13 @@
     tl.set("#s2-cam", { transformOrigin: "0px 0px", scale: 1.30, x: -147, y: -268 }, 0);
     cam(0.00, 1.73, 1.38, -178, -298, "sine.out");     // A: paling dekat, tolak masuk perlahan
     cam(1.73, 0.35, ...ZO, "sine.inOut");              //    zoom keluar
-    cam(2.08, 0.85, 1.32,  -56, -125, "power2.inOut"); // B: zoom masuk ke arah cikgu (kiri)
-    cam(2.93, 0.70, 1.34,  -62, -133, "sine.inOut");   //    hanyut perlahan semasa dibaca
+    cam(2.08, 0.85, 1.32,  -56, -100, "power2.inOut"); // B: zoom masuk ke arah cikgu (kiri)
+    cam(2.93, 0.70, 1.34,  -62, -108, "sine.inOut");   //    hanyut perlahan semasa dibaca
     cam(3.63, 0.35, ...ZO, "sine.inOut");              //    zoom keluar
-    cam(3.99, 0.85, 1.32, -230, -125, "power2.inOut"); // C: zoom masuk ke arah Amanda (kanan)
-    cam(4.83, 0.80, 1.34, -238, -133, "sine.inOut");   //    hanyut perlahan semasa dibaca
+    cam(3.99, 0.85, 1.32, -230, -100, "power2.inOut"); // C: zoom masuk ke arah Amanda (kanan)
+    cam(4.83, 0.80, 1.34, -238, -108, "sine.inOut");   //    hanyut perlahan semasa dibaca
     cam(5.63, 0.35, 1.06, -43, -60, "sine.inOut");     //    zoom keluar
-    cam(5.98, 0.85, 1.28, -139, -115, "power2.inOut"); // D: tolak masuk ke tengah
+    cam(5.98, 0.85, 1.28, -139, -90, "power2.inOut"); // D: tolak masuk ke tengah
 
     const kelip = (id, t) => { tl.set(id, { opacity: 1 }, t); tl.set(id, { opacity: 0 }, t + 0.11); };
     [0.80, 2.83, 5.15, 7.18].forEach(t => kelip("#s2-kc", t));
