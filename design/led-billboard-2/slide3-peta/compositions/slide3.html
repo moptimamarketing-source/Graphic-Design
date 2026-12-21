@@ -8,13 +8,15 @@
     #s3-t1 { position: absolute; left:120px;top:64px;width:477px;height:48px; }
     #s3-t2 { position: absolute; left:168px;top:144px;width:386px;height:19px; }
     /* nota dialih ke ruang putih bawah tajuk; bahagian bawah untuk bar telefon + QR tetap */
-    #s3-nota { position: absolute; left: 21px; top: 196px; width: 679px; height: 48px; }
+    #s3-nota { position: absolute; left: 21px; top: 178px; width: 679px; height: 48px; }
   </style>
 
   <div id="root" data-composition-id="slide3" data-width="720" data-height="1080">
+    <!-- seluruh peta (latar, label, garisan, nama, pin) dinaikkan 55px secara seragam supaya bawah kosong untuk telefon + QR -->
+    <div id="s3-angkat" class="full" data-layout-ignore data-layout-allow-overflow style="transform: translateY(-55px)">
     <!-- peta + label kawasan: zoom sinematik perlahan 100% → 105% -->
     <div id="s3-peta" class="full" data-layout-ignore data-layout-allow-overflow>
-      <img class="full" src="assets/peta.jpg" alt="Peta ilustrasi KL, Selangor dan Putrajaya" />
+      <img class="full" style="height:1150px" src="assets/peta.jpg" alt="Peta ilustrasi KL, Selangor dan Putrajaya" />
       <img class="full" src="assets/label-kawasan.png" alt="Selangor, Kuala Lumpur, Putrajaya" />
     </div>
 
@@ -88,6 +90,8 @@
       <img class="ly p" id="p14" src="assets/pin-14.png" style="left:545px;top:673px;width:43px;height:65px" alt="" />
       <img class="ly p" id="p15" src="assets/pin-15.png" style="left:315px;top:758px;width:45px;height:68px" alt="" />
       <img class="ly p" id="p16" src="assets/pin-16.png" style="left:144px;top:527px;width:39px;height:59px" alt="" />
+    </div>
+
     </div>
 
     <img id="s3-t1" src="assets/tajuk-16.png" alt="16 CAWANGAN" />
