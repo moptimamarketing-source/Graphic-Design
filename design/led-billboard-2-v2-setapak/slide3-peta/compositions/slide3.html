@@ -7,8 +7,8 @@
     .c, .n, .b, .p, #s3-t1, #s3-t2, #s3-nota { opacity: 0; }
     #s3-t1 { position: absolute; left:120px;top:64px;width:477px;height:48px; }
     #s3-t2 { position: absolute; left:168px;top:144px;width:386px;height:19px; }
-    /* nota di bawah jalur telefon + QR (ruang atas untuk SETAPAK + PENDAFTARAN DIBUKA) */
-    #s3-nota { position: absolute; left: 21px; top: 998px; width: 679px; height: 48px; }
+    /* nota peta di bawah tajuk; naik ke atas skrin semasa zoom ke Slide 4 (bawah untuk telefon, QR & logo) */
+    #s3-nota { position: absolute; left: 21px; top: 178px; width: 679px; height: 48px; }
     #s3-fokus { position: absolute; left: 0; top: 0; width: 720px; height: 1080px; }
     #s3-sorot { position: absolute; left: 270px; top: 473px; width: 198px; height: 59px; border: 4px solid #FFD21F; border-radius: 12px; box-shadow: 0 0 14px rgba(255,210,31,.85); opacity: 0; }
     /* Slide 4: lapisan 720x1080 asal (Drive: Billboard LED 2 / Slide 4 / Layers_720x1080) */
@@ -124,18 +124,18 @@
   <script>
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
-    const D = 4.9;
+    const D = 5.3;
 
-    // Slide 3 → Slide 4 (10.2–15.0s dalam video penuh; klip 4.9s, 0.1s pertama bertindih pudar silang)
-    // 0.0–1.2 peta + 16 pin | 1.25–1.9 kamera zoom ke Setapak (terus jadi latar Slide 4)
-    // 1.9–3.75 pin, label, SETAPAK pop-up, PENDAFTARAN 2027 DIBUKA bounce | 3.75–4.9 tahan
+    // Slide 3 → Slide 4 (9.8–15.0s dalam video penuh; klip 5.3s, 0.1s pertama bertindih pudar silang)
+    // 0.0–1.55 peta + 16 pin | 1.6–2.25 kamera zoom ke Setapak (terus jadi latar Slide 4)
+    // 2.25–4.1 pin, label, SETAPAK pop-up, PENDAFTARAN 2027 DIBUKA bounce | 4.1–5.3 tahan
 
     tl.fromTo("#s3-t1", { opacity: 0, scale: 0.94, transformOrigin: "50% 60%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 0);
     tl.to("#s3-t2", { opacity: 1, duration: 0.3, ease: "power1.out" }, 0.1);
     tl.to("#s3-nota", { opacity: 1, duration: 0.3, ease: "power1.out" }, 0.1);
 
     const LOC = [[498,458],[368,293],[232,138],[604,614],[529,608],[416,268],[581,379],[486,370],[588,511],[620,522],[401,284],[599,587],[505,426],[566,459],[337,255],[163,80]];
-    const T0 = 0.05, GAP = 0.05, DROP = 0.2;
+    const T0 = 0.05, GAP = 0.065, DROP = 0.2;
     LOC.forEach(([ax, ncx], i) => {
       const k = String(i + 1).padStart(2, "0"), t = T0 + i * GAP, land = t + DROP;
       tl.fromTo(`#p${k}`, { y: -30, opacity: 0 }, { y: 0, duration: DROP, ease: "power2.in" }, t);
@@ -147,17 +147,18 @@
       const dx = ax > ncx ? 10 : -10;
       tl.fromTo(`#n${k}`, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.18, ease: "power2.out" }, land);
     });
-    tl.fromTo("#s3-sorot", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 1.0);
+    tl.fromTo("#s3-sorot", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 1.3);
 
     // kamera: zoom lancar terus ke Setapak dengan skala & anjakan sama seperti latar Slide 4
     tl.set("#s3-fokus", { transformOrigin: "0px 0px", scale: 1, x: 0, y: 0 }, 0);
-    tl.to("#s3-fokus", { scale: 1.8, x: -534.8, y: -471.6, duration: 0.65, ease: "power2.inOut" }, 1.25);
-    tl.to(["#s3-t1", "#s3-t2"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.25);
-    tl.to(["#s3-conn", "#s3-nama", "#s3-pin", "#s3-sorot", "#s3-kawasan"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.55);
-    tl.to("#s4-bg", { opacity: 1, duration: 0.15, ease: "none" }, 1.85);
+    tl.to("#s3-fokus", { scale: 1.8, x: -534.8, y: -471.6, duration: 0.65, ease: "power2.inOut" }, 1.6);
+    tl.to("#s3-nota", { y: -170, duration: 0.65, ease: "power2.inOut" }, 1.6);
+    tl.to(["#s3-t1", "#s3-t2"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.6);
+    tl.to(["#s3-conn", "#s3-nama", "#s3-pin", "#s3-sorot", "#s3-kawasan"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.9);
+    tl.to("#s4-bg", { opacity: 1, duration: 0.15, ease: "none" }, 2.2);
 
     // SLIDE 4
-    const S = 1.9;
+    const S = 2.25;
     tl.fromTo("#s4-bg", { scale: 1, transformOrigin: "340px 405px" }, { scale: 1.05, duration: 4.9 - S, ease: "sine.inOut" }, S);
     // pin merah jatuh + lantun kecil (pivot titik bawah)
     tl.fromTo("#s4-pin", { y: -110, opacity: 0, transformOrigin: "340px 405px" }, { y: 0, duration: 0.32, ease: "power2.in" }, S);
