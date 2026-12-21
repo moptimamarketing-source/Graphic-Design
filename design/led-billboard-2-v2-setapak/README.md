@@ -9,7 +9,7 @@ Dibina daripada `../led-billboard-2/` (v1 tidak diubah) mengikut handoff "Minda 
 | 03 | 4.4–6.5s | TEKNIK MUDAH & SANTAI | Blob pop-up dari **kiri** |
 | 04 | 6.5–8.6s | HASIL DALAM 22 HARI + nota kelayakan | Blob pop-up dari **kanan** + penekanan (denyut 105%) |
 | 05 | 8.6–10.8s | SEJAK 1995, tolak masuk tengah | Tiada |
-| 06 | 10.8–15.0s | Peta asal 16 lokasi (`slide3-peta/`) | Pin pantas (0.045s) → fokus kamera ke Setapak (latar peta kabur, label tajam, sorotan kuning label Setapak) → **SETAPAK** 3D (putih, garis navy, pin merah asal) → **PENDAFTARAN 2027 DIBUKA** → kembali ke peta penuh. Tajuk 16 CAWANGAN beri ruang kepada CTA; nota peta di bawah jalur telefon + QR |
+| 06 | 10.8–15.0s | Peta asal 16 lokasi (`slide3-peta/`) | Pin pantas (0.045s) → fokus kamera ke Setapak (latar peta kabur, label tajam, sorotan kuning label Setapak) → **PENDAFTARAN 2027 DIBUKA** (tajuk SETAPAK 3D dibuang atas arahan) → kembali ke peta penuh. Tajuk 16 CAWANGAN beri ruang kepada CTA; nota peta di bawah jalur telefon + QR |
 
 Tipografi USP (Scene 02–05) dibina semula ikut storyboard final: blob navy organik lebih besar (≈585×270 px), tulisan putih Poppins ExtraBold rapat (TEKNIK 63/81/79 px, 22 HARI 104 px + nota 30/27 px, 1995 120 px). Skrip: blob dijana dengan bentuk bucu bulat + tepi beralun.
 
