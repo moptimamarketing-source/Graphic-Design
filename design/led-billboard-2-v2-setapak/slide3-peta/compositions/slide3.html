@@ -4,11 +4,9 @@
     .full { position: absolute; left: 0; top: 0; width: 720px; height: 1080px; }
     img { display: block; }
     .ly { position: absolute; }
-    .c, .n, .b, .p, #s3-t1, #s3-t2, #s3-nota { opacity: 0; }
+    .c, .n, .b, .p, #s3-t1, #s3-t2,
     #s3-t1 { position: absolute; left:120px;top:64px;width:477px;height:48px; }
     #s3-t2 { position: absolute; left:168px;top:144px;width:386px;height:19px; }
-    /* nota peta di bawah tajuk; naik ke atas skrin semasa zoom ke Slide 4 (bawah untuk telefon, QR & logo) */
-    #s3-nota { position: absolute; left: 21px; top: 178px; width: 679px; height: 48px; }
     #s3-fokus { position: absolute; left: 0; top: 0; width: 720px; height: 1080px; }
     #s3-sorot { position: absolute; left: 270px; top: 473px; width: 198px; height: 59px; border: 4px solid #FFD21F; border-radius: 12px; box-shadow: 0 0 14px rgba(255,210,31,.85); opacity: 0; }
     /* Slide 4: lapisan 720x1080 asal (Drive: Billboard LED 2 / Slide 4 / Layers_720x1080) */
@@ -118,7 +116,6 @@
 
     <img id="s3-t1" src="assets/tajuk-16.png" alt="16 CAWANGAN" />
     <img id="s3-t2" src="assets/tajuk-kawasan.png" alt="KL • SELANGOR • PUTRAJAYA" />
-    <img id="s3-nota" src="assets/nota.png" alt="Peta ilustrasi kawasan cawangan. Bukan panduan navigasi tepat" />
   </div>
 
   <script>
@@ -132,7 +129,6 @@
 
     tl.fromTo("#s3-t1", { opacity: 0, scale: 0.94, transformOrigin: "50% 60%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 0);
     tl.to("#s3-t2", { opacity: 1, duration: 0.3, ease: "power1.out" }, 0.1);
-    tl.to("#s3-nota", { opacity: 1, duration: 0.3, ease: "power1.out" }, 0.1);
 
     const LOC = [[498,458],[368,293],[232,138],[604,614],[529,608],[416,268],[581,379],[486,370],[588,511],[620,522],[401,284],[599,587],[505,426],[566,459],[337,255],[163,80]];
     const T0 = 0.05, GAP = 0.065, DROP = 0.2;
@@ -152,7 +148,6 @@
     // kamera: zoom lancar terus ke Setapak dengan skala & anjakan sama seperti latar Slide 4
     tl.set("#s3-fokus", { transformOrigin: "0px 0px", scale: 1, x: 0, y: 0 }, 0);
     tl.to("#s3-fokus", { scale: 1.8, x: -534.8, y: -471.6, duration: 0.65, ease: "power2.inOut" }, 1.6);
-    tl.to("#s3-nota", { y: -170, duration: 0.65, ease: "power2.inOut" }, 1.6);
     tl.to(["#s3-t1", "#s3-t2"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.6);
     tl.to(["#s3-conn", "#s3-nama", "#s3-pin", "#s3-sorot", "#s3-kawasan"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.9);
     tl.to("#s4-bg", { opacity: 1, duration: 0.15, ease: "none" }, 2.2);
