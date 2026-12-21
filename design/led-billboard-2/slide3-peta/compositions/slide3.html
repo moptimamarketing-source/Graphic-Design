@@ -102,7 +102,7 @@
   <script>
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
-    const D = 4.8;
+    const D = 4.3;
 
     // 1) peta: zoom perlahan 100% → 105%
     tl.fromTo("#s3-peta", { scale: 1, transformOrigin: "430px 600px" }, { scale: 1.05, duration: D, ease: "sine.inOut" }, 0);
@@ -115,7 +115,7 @@
     // 3) 16 pin jatuh berturut-turut (jarak 0.12s), lantun kecil sekali
     // 4) nama + garisan muncul sebaik pin mendarat, gelongsor pendek dari arah pin
     const LOC = [[498,458],[368,293],[232,138],[604,614],[529,608],[416,268],[581,379],[486,370],[588,511],[620,522],[401,284],[599,587],[505,426],[566,459],[337,255],[163,80]]; // [anchor_x, pusat_label_x]
-    const T0 = 0.4, GAP = 0.12, DROP = 0.22;
+    const T0 = 0.3, GAP = 0.12, DROP = 0.22;
     LOC.forEach(([ax, ncx], i) => {
       const k = String(i + 1).padStart(2, "0"), t = T0 + i * GAP, land = t + DROP;
       tl.fromTo(`#p${k}`, { y: -38, opacity: 0 }, { y: 0, duration: DROP, ease: "power2.in" }, t);
