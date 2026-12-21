@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #E9EBF2; }
+    .full { position: absolute; left: 0; top: 0; width: 720px; height: 1080px; }
+    img { display: block; }
+    .ly { position: absolute; }
+    /* kedalaman medan: latar kelas lebih kabur, cikgu & Amanda kekal tajam */
+    #s2-bg { filter: blur(2.5px); transform: scale(1.02); transform-origin: 360px 540px; }
+    #s2-kc, #s2-ka, .blob { opacity: 0; }
+    #s2-kc { left: 249px; top: 454px; width: 42px; height: 23px; }
+    #s2-ka { left: 495px; top: 506px; width: 24px; height: 19px; }
+    /* tipografi pada ruang skrin (bebas daripada kamera) */
+    #b-kelas  { left: 7px;   top: 0px;   width: 705px; height: 115px; }
+    #b-teknik { left: 6px;   top: 120px; width: 363px; height: 188px; }
+    #b-22hari { left: 349px; top: 120px; width: 365px; height: 187px; }
+    #b-1995   { left: 171px; top: 296px; width: 378px; height: 101px; }
+  </style>
+
+  <div id="root" data-composition-id="slide2" data-width="720" data-height="1080">
+    <!-- kamera: latar + bayang lantai + cikgu + Amanda bergerak bersama -->
+    <div id="s2-cam" class="full" data-layout-ignore data-layout-allow-overflow>
+      <img id="s2-bg" class="full" src="assets/kelas.jpg" alt="Kelas Minda Optima" />
+      <img class="full" src="assets/bayang-lantai.png" alt="" />
+      <img class="full" src="assets/cikgu.png" alt="Cikgu membimbing bacaan" />
+      <img class="full" src="assets/amanda.png" alt="Amanda" />
+      <img id="s2-kc" class="ly" src="assets/kelip-cikgu.png" alt="" />
+      <img id="s2-ka" class="ly" src="assets/kelip-amanda.png" alt="" />
+    </div>
+
+    <img id="b-kelas"  class="ly blob" src="assets/blob-kelas.png"  alt="KELAS MEMBACA" />
+    <img id="b-teknik" class="ly blob" src="assets/blob-teknik.png" alt="Teknik mudah &amp; santai" />
+    <img id="b-22hari" class="ly blob" src="assets/blob-22hari.png" alt="Hasil dalam 22 hari — rekod terbaik, mengikut kemampuan anak" />
+    <img id="b-1995"   class="ly blob" src="assets/blob-1995.png"   alt="Sejak 1995" />
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const cam = (t, d, s, x, y, ease) => tl.to("#s2-cam", { scale: s, x, y, duration: d, ease }, t);
+
+    // KAMERA (transform-origin 0 0; kepala kekal di bawah tipografi, y ≥ ~380)
+    tl.set("#s2-cam", { transformOrigin: "0px 0px", scale: 1, x: 0, y: 0 }, 0);
+    cam(0.0, 1.2, 1.20, -100, -80, "power2.inOut");   // 1: zoom masuk ke cikgu & Amanda
+    cam(1.2, 1.3, 1.05,  -18, -12, "sine.inOut");     // 2: zoom keluar
+    cam(2.5, 1.3, 1.08,    0, -24, "sine.inOut");     // 3: gerak halus ke kiri
+    cam(3.8, 1.2, 1.14,  -76, -52, "sine.inOut");     // 4: tolak masuk sinematik
+    // 5 (5.0–6.5): kamera stabil
+
+    // kelipan mata semula jadi
+    const kelip = (id, t) => { tl.set(id, { opacity: 1 }, t); tl.set(id, { opacity: 0 }, t + 0.11); };
+    [0.85, 3.25, 5.7].forEach(t => kelip("#s2-kc", t));
+    [1.75, 4.45, 6.15].forEach(t => kelip("#s2-ka", t));
+
+    // 1) KELAS MEMBACA masuk dari atas
+    tl.fromTo("#b-kelas", { y: -130, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.1);
+    // 2) HASIL DALAM 22 HARI (kanan): pop 85% → 105% → 100%
+    tl.set("#b-22hari", { transformOrigin: "50% 50%" }, 0);
+    tl.fromTo("#b-22hari", { scale: 0.85, opacity: 0 }, { scale: 1.05, opacity: 1, duration: 0.3, ease: "power2.out" }, 1.3);
+    tl.to("#b-22hari", { scale: 1, duration: 0.22, ease: "sine.inOut" }, 1.6);
+    // 3) TEKNIK MUDAH & SANTAI (kiri): gelongsor lembut + pop kecil
+    tl.set("#b-teknik", { transformOrigin: "50% 50%" }, 0);
+    tl.fromTo("#b-teknik", { x: -60, scale: 0.92, opacity: 0 }, { x: 0, scale: 1.03, opacity: 1, duration: 0.42, ease: "power3.out" }, 2.6);
+    tl.to("#b-teknik", { scale: 1, duration: 0.2, ease: "sine.inOut" }, 3.02);
+    // 4) SEJAK 1995 (tengah, bawah kedua-dua USP): scale-up menekankan 1995
+    tl.set("#b-1995", { transformOrigin: "50% 50%" }, 0);
+    tl.fromTo("#b-1995", { scale: 0.6, opacity: 0 }, { scale: 1.06, opacity: 1, duration: 0.38, ease: "power2.out" }, 3.9);
+    tl.to("#b-1995", { scale: 1, duration: 0.25, ease: "sine.inOut" }, 4.28);
+    // 5) semua tipografi kekal hingga 6.5s
+    tl.set({}, {}, 6.5);
+
+    window.__timelines["slide2"] = tl;
+  </script>
+</template>
