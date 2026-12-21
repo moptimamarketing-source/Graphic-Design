@@ -11,6 +11,8 @@ Dibina daripada `../led-billboard-2/` (v1 tidak diubah) mengikut handoff "Minda 
 | 05 | 8.6–10.8s | SEJAK 1995, tolak masuk tengah | Tiada |
 | 06 | 10.8–15.0s | Peta asal 16 lokasi (`slide3-peta/`) | Pin pantas (0.045s) → fokus kamera ke Setapak (latar peta kabur, label tajam, sorotan kuning label Setapak) → **SETAPAK** 3D (putih, garis navy, pin merah asal) → **PENDAFTARAN 2027 DIBUKA** → kembali ke peta penuh. Tajuk 16 CAWANGAN beri ruang kepada CTA; nota peta di bawah jalur telefon + QR |
 
+Tipografi USP (Scene 02–05) dibina semula ikut storyboard final: blob navy organik lebih besar (≈585×270 px), tulisan putih Poppins ExtraBold rapat (TEKNIK 63/81/79 px, 22 HARI 104 px + nota 30/27 px, 1995 120 px). Skrip: blob dijana dengan bentuk bucu bulat + tepi beralun.
+
 Telefon + QR: lapisan skrin tetap `kenalan/kenalan-overlay.png`, 0–15s.
 Eksport: `video-15s/minda-optima-led2-v2-setapak-15s-720x1080.mp4` — H.264 High, CRF 10 (~9.6 Mbps), BT.709, tanpa audio.
 
