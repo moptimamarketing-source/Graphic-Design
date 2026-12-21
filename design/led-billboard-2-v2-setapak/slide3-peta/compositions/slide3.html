@@ -8,7 +8,6 @@
     #s3-t1 { position: absolute; left:120px;top:109px;width:477px;height:48px; }
     #s3-t2 { position: absolute; left:168px;top:189px;width:386px;height:19px; }
     #s3-fokus { position: absolute; left: 0; top: 0; width: 720px; height: 1080px; }
-    #s3-sorot { position: absolute; left: 270px; top: 473px; width: 198px; height: 59px; border: 4px solid #FFD21F; border-radius: 12px; box-shadow: 0 0 14px rgba(255,210,31,.85); opacity: 0; }
     /* Slide 4: lapisan 720x1080 asal (Drive: Billboard LED 2 / Slide 4 / Layers_720x1080) */
     .s4 { opacity: 0; }
     #s4-cta { transform: translateY(-30px); } /* naik 30px supaya blob tidak bertindih jalur telefon + QR */
@@ -95,9 +94,6 @@
       <img class="ly p" id="p15" src="assets/pin-15.png" style="left:315px;top:758px;width:45px;height:68px" alt="" />
       <img class="ly p" id="p16" src="assets/pin-16.png" style="left:144px;top:527px;width:39px;height:59px" alt="" />
     </div>
-
-      <!-- sorotan kuning label Setapak (Jalan Genting Klang) -->
-      <div id="s3-sorot"></div>
     </div>
     </div>
     <!-- SLIDE 4: sambungan terus dari zoom peta (map_focus: anchor Setapak 486,542 → 340,405, skala 1.8) -->
@@ -143,13 +139,12 @@
       const dx = ax > ncx ? 10 : -10;
       tl.fromTo(`#n${k}`, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.18, ease: "power2.out" }, land);
     });
-    tl.fromTo("#s3-sorot", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 1.3);
 
     // kamera: zoom lancar terus ke Setapak dengan skala & anjakan sama seperti latar Slide 4
     tl.set("#s3-fokus", { transformOrigin: "0px 0px", scale: 1, x: 0, y: 0 }, 0);
     tl.to("#s3-fokus", { scale: 1.8, x: -534.8, y: -471.6, duration: 0.65, ease: "power2.inOut" }, 1.6);
     tl.to(["#s3-t1", "#s3-t2"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.6);
-    tl.to(["#s3-conn", "#s3-nama", "#s3-pin", "#s3-sorot", "#s3-kawasan"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.9);
+    tl.to(["#s3-conn", "#s3-nama", "#s3-pin", "#s3-kawasan"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 1.9);
     tl.to("#s4-bg", { opacity: 1, duration: 0.15, ease: "none" }, 2.2);
 
     // SLIDE 4
