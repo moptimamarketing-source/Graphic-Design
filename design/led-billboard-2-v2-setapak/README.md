@@ -9,9 +9,9 @@ Dibina daripada `../led-billboard-2/` (v1 tidak diubah) mengikut handoff "Minda 
 | 03 | 4.4–6.5s | TEKNIK MUDAH & SANTAI | Blob pop-up dari **kiri** |
 | 04 | 6.5–8.6s | HASIL DALAM 22 HARI + nota kelayakan | Blob pop-up dari **kanan** + penekanan (denyut 105%) |
 | 05 | 8.6–10.8s | SEJAK 1995, tolak masuk tengah | Tiada |
-| 06 | 10.8–15.0s | Peta asal 16 lokasi (`slide3-peta/`) | Pin pantas (0.045s) → fokus kamera ke Setapak (latar peta kabur, label tajam, sorotan kuning label Setapak) → **SETAPAK** 3D (putih, garis navy, pin merah asal) → **PENDAFTARAN DIBUKA** → kembali ke peta penuh. Tajuk 16 CAWANGAN beri ruang kepada CTA; nota peta di bawah jalur telefon + QR |
+| 06 | 10.8–15.0s | Peta asal 16 lokasi (`slide3-peta/`) | Pin pantas (0.045s) → fokus kamera ke Setapak (latar peta kabur, label tajam, sorotan kuning label Setapak) → **SETAPAK** 3D (putih, garis navy, pin merah asal) → **PENDAFTARAN 2027 DIBUKA** → kembali ke peta penuh. Tajuk 16 CAWANGAN beri ruang kepada CTA; nota peta di bawah jalur telefon + QR |
 
 Telefon + QR: lapisan skrin tetap `kenalan/kenalan-overlay.png`, 0–15s.
 Eksport: `video-15s/minda-optima-led2-v2-setapak-15s-720x1080.mp4` — H.264 High, CRF 10 (~9.6 Mbps), BT.709, tanpa audio.
 
-Perlu disahkan sebelum tayangan: status pendaftaran cawangan Setapak.
+Perlu disahkan sebelum tayangan: status pendaftaran 2027 cawangan Setapak.
